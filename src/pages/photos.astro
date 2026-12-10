@@ -21,7 +21,7 @@ import { photos, type Photo } from "../data/photos";
           data-date={photo.date || ""}
           aria-label={`查看照片：${photo.title}`}
         >
-          <img src={photo.src} alt={photo.title} loading={i < 4 ? "eager" : "lazy"} decoding="async" />
+          <img src={photo.thumb || photo.src} alt={photo.title} loading={i < 4 ? "eager" : "lazy"} decoding="async" />
           <span class="photo-overlay">
             <span class="photo-title">{photo.title}</span>
             {(photo.place || photo.date) && <span class="photo-meta">{photo.place || photo.date}</span>}
