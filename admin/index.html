@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
   <title>内容管理 · 青椒的小站</title>
-  <link rel="preload" href="./decap-cms.js" as="script" />
+  <link rel="preconnect" href="https://cdn.npmmirror.com" crossorigin />
   <style>
     html, body { margin: 0; height: 100%; background: #fff; }
     /* 首屏加载动画：脚本再慢也不会是一片空白 */
@@ -56,7 +56,7 @@
   <div id="cms-splash">
     <div class="cms-spinner"></div>
     <div id="cms-splash-text">正在加载内容管理后台…</div>
-    <div class="cms-splash-note">编辑器脚本约 1.4 MB，网络慢时可能要等十几秒</div>
+    <div class="cms-splash-note">编辑器脚本有点大，第一次打开通常要几秒</div>
   </div>
 
   <div id="cms-fallback">
@@ -104,26 +104,50 @@
   </script>
 
   <script>
-    // 本地脚本失败时（例如 CDN/Pages 抖动），自动换一个源重试
+    // 依次尝试多个源：国内镜像优先，本地文件兜底（GitHub Pages 在国内经常很慢）
     (function () {
-      var FALLBACK = 'https://cdn.jsdelivr.net/npm/decap-cms@3.17.1/dist/decap-cms.js';
-      var local = document.createElement('script');
-      local.src = './decap-cms.js';
-      local.onerror = function () {
+      var SOURCES = [
+        'https://cdn.npmmirror.com/packages/decap-cms/3.17.1/files/dist/decap-cms.js',
+        './decap-cms.js',
+        'https://unpkg.com/decap-cms@3.17.1/dist/decap-cms.js'
+      ];
+      var idx = 0, booted = false;
+
+      function settip(text) {
         var t = document.getElementById('cms-splash-text');
-        if (t) t.textContent = '本地脚本没加载出来，正在换备用线路…';
-        var alt = document.createElement('script');
-        alt.src = FALLBACK;
-        alt.onload = boot;
-        alt.onerror = function () {
-          showError('decap-cms.js 加载失败：本地和备用 CDN 都没能下下来。请检查网络，或稍后点“重新加载”。');
+        if (t && !booted) t.textContent = text;
+      }
+
+      function tryNext() {
+        if (booted) return;
+        if (idx >= SOURCES.length) return; // 全部尝试完，交给 25 秒兜底提示
+        var src = SOURCES[idx++];
+        var s = document.createElement('script');
+        var done = false;
+        if (idx > 1) settip('第一个源有点慢，正在同时尝试备用线路…');
+        s.src = src;
+        s.onload = function () {
+          if (done || booted) return;
+          done = true;
+          boot();
         };
-        document.body.appendChild(alt);
-      };
-      local.onload = boot;
-      document.body.appendChild(local);
+        s.onerror = function () {
+          if (done || booted) return;
+          done = true;
+          tryNext();
+        };
+        document.body.appendChild(s);
+        // 8 秒还没加载完就并行启用下一个源，谁先到用谁
+        window.setTimeout(function () {
+          if (done || booted) return;
+          done = true;
+          tryNext();
+        }, 8000);
+      }
+      tryNext();
 
       function boot() {
+        booted = true;
         if (!window.CMS) {
           showError('CMS 脚本已下载但 window.CMS 不存在，可能文件损坏。请重新部署 /admin/decap-cms.js。');
           return;
@@ -151,7 +175,7 @@
         var rendered = root && root.childElementCount > 0;
         var bodyText = (document.body.innerText || '').trim();
         if (!rendered && bodyText.length < 120) {
-          showError('25 秒内还没渲染出界面。多半是 decap-cms.js（约 1.4 MB）在这网络下太慢，或者 Decap Turbo 站点的 Repo/Admin URL 没配对。');
+          showError('25 秒内还没渲染出界面。多半是编辑器脚本在这网络下太慢，或者 Decap Turbo 站点的 Repo/Admin URL 没配对。');
         }
       }, 25000);
     })();
