@@ -1,5 +1,5 @@
-site_url: https://ildpulaoyy.github.io/lyy-blog/
-display_url: https://ildpulaoyy.github.io/lyy-blog/
+site_url: https://imlyy.online/
+display_url: https://imlyy.online/
 
 backend:
   name: turbo-github
@@ -8,7 +8,7 @@ backend:
   turbo_site_id: 70a7d597-ce9f-477a-bf7e-4dcdbf6a0079
 
 media_folder: "public/images/uploads"
-public_folder: "/lyy-blog/images/uploads"
+public_folder: "/images/uploads"
 
 collections:
   - name: "posts"
