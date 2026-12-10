@@ -48,3 +48,25 @@ collections:
         hint: "可选。上传自己的图片作封面，建议横图（约 16:9）。留空就用上面的预设封面。"
       - { label: "置顶", name: "featured", widget: "boolean", default: false }
       - { label: "正文", name: "body", widget: "markdown" }
+
+  - name: "gallery"
+    label: "摄影墙"
+    label_singular: "照片"
+    files:
+      - name: "photos"
+        label: "照片列表"
+        file: "src/data/photos.json"
+        fields:
+          - label: "照片列表"
+            name: "photos"
+            widget: "list"
+            summary: "{{title}} · {{date}}"
+            fields:
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "拍摄时间（YYYY-MM）", name: "iso", widget: "string", hint: "用于时间轴排序，例如 2026-07" }
+              - { label: "时间显示", name: "date", widget: "string", required: false, hint: "页面上显示的文字，例如 2026 夏" }
+              - { label: "地点 / 描述", name: "place", widget: "string", required: false }
+              - { label: "大图", name: "src", widget: "image", hint: "点开查看的原图" }
+              - { label: "缩略图", name: "thumb", widget: "image", required: false, hint: "网格里显示的小图，不填则直接用大图" }
+              - { label: "Live 实况视频", name: "live", widget: "file", required: false, hint: "可选。上传 iOS 导出的 .mov 视频，照片会有 LIVE 标记并可播放" }
+              - { label: "ID", name: "id", widget: "string", required: false, hint: "留空即可" }
