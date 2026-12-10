@@ -22,7 +22,7 @@ const canonical = new URL(Astro.url.pathname, siteInfo.url);
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="keywords" content={siteInfo.keywords.join(", ")} />
-    <meta name="theme-color" content="#fff1f1" />
+    <meta name="theme-color" content="#f5f5f7" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={article ? "article" : "website"} />
@@ -30,7 +30,6 @@ const canonical = new URL(Astro.url.pathname, siteInfo.url);
     <meta property="og:image" content={new URL(withBase("/images/hero.webp"), siteInfo.url)} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title="青椒的小站 RSS" href={withBase("/rss.xml")} />
-    <link rel="preload" href={withBase("/fonts/ZaoZiGongFangYueYuan.woff2")} as="font" type="font/woff2" crossorigin />
     <title>{pageTitle}</title>
     <script is:inline>
       (() => {
@@ -49,8 +48,8 @@ const canonical = new URL(Astro.url.pathname, siteInfo.url);
       <main id="main-content" tabindex="-1"><slot /></main>
     </MainContainer>
     <footer class="site-footer">
-      <a href={withBase("/")} class="footer-mark"><span class="accent">✿</span> 青椒.</a>
-      <p>在这里，记录每一次心动与成长。</p>
+      <a href={withBase("/")} class="footer-mark">青椒<span class="accent">.</span></a>
+      <p>记录每一次心动与成长。</p>
       <p>© {new Date().getFullYear()} 青椒 (im lyy) · Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> &amp; <span class="accent">♥</span> · <a href={withBase("/rss.xml")}>RSS 订阅</a> · <a href={withBase("/about/")}>关于本站</a></p>
     </footer>
     <button class="back-top" id="back-top" aria-label="回到顶部" hidden><span class="icon-[lucide--arrow-up]"></span></button>

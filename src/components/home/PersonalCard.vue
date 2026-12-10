@@ -6,7 +6,7 @@ const props = defineProps<{ posts: PostSummary[] }>();
 </script>
 <template>
   <section class="card profile-card">
-    <div class="profile-top"><span class="profile-flower">✿</span><span class="eyebrow">NICE TO MEET YOU</span><span class="profile-spark">✧</span></div>
+    <div class="profile-top"><span class="eyebrow">NICE TO MEET YOU</span></div>
     <a :href="withBase('/about/')" class="avatar-link"><img :src="personalInfo.avatar" :alt="personalInfo.name" width="80" height="80" /><span class="online-dot" title="持续记录中"></span></a>
     <h2>{{ personalInfo.name }}</h2><p class="profile-role">{{ personalInfo.role }}</p>
     <p class="profile-bio">{{ personalInfo.bio }}</p>
@@ -17,25 +17,23 @@ const props = defineProps<{ posts: PostSummary[] }>();
 </template>
 <style scoped>
 .profile-card { text-align: center; padding: 0 19px 16px; overflow: hidden; }
-.profile-top { margin: 0 -19px; height: 60px; display: flex; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(115deg, var(--accent-soft), var(--card)); color: var(--accent); }
-.profile-top .eyebrow { font-size: 8px; letter-spacing: .14em; }
-.profile-flower { font-size: 24px; opacity: .55; }
-.profile-spark { font-size: 22px; opacity: .7; }
-.avatar-link { position: relative; display: block; width: 83px; margin: -5px auto 10px; }
-.avatar-link img { width: 83px; height: 83px; border-radius: 26px; border: 4px solid var(--card); box-shadow: 0 3px 10px #98637a15; object-fit: cover; transition: transform .3s; }
-.avatar-link:hover img { transform: rotate(-5deg); }
-.online-dot { position: absolute; bottom: 3px; right: 3px; width: 13px; height: 13px; border-radius: 50%; border: 3px solid var(--card); background: #96bf99; }
-h2 { margin: 7px 0 1px; font-size: 20px; font-weight: 600; letter-spacing: .04em; }
+.profile-top { margin: 0 -22px; height: 54px; display: flex; align-items: center; justify-content: center; background: linear-gradient(115deg, var(--accent-soft), var(--card)); color: var(--accent); }
+.profile-top .eyebrow { font-size: 10px; letter-spacing: .2em; }
+.avatar-link { position: relative; display: block; width: 82px; margin: -4px auto 12px; }
+.avatar-link img { width: 82px; height: 82px; border-radius: 50%; border: 4px solid var(--card); box-shadow: 0 6px 20px rgba(0,0,0,.08); object-fit: cover; transition: transform .3s; }
+.avatar-link:hover img { transform: scale(1.05); }
+.online-dot { position: absolute; bottom: 3px; right: 3px; width: 13px; height: 13px; border-radius: 50%; border: 3px solid var(--card); background: #34c759; }
+h2 { margin: 6px 0 2px; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
 .profile-role { margin: 0; color: var(--accent); font-size: 11px; }
-.profile-bio { margin: 15px 0; color: var(--muted); font-size: 11px; line-height: 1.9; }
-.profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 0 14px; border-bottom: 1px dashed var(--line); }
+.profile-bio { margin: 14px 0; color: var(--muted); font-size: 11px; line-height: 1.9; }
+.profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 0 16px; border-bottom: 1px solid var(--line); }
 .profile-stats a { display: flex; flex-direction: column; gap: 2px; }
 .profile-stats a:hover { color: var(--accent); }
-.profile-stats strong { font: 19px "Oxanium-Medium", sans-serif; }
+.profile-stats strong { font: 650 20px var(--font-ui); letter-spacing: -.02em; }
 .profile-stats span { color: var(--muted); font-size: 10px; }
-.profile-social { display: flex; align-items: center; justify-content: center; gap: 17px; margin: 15px 0; }
-.profile-social a { background: var(--accent-soft); color: var(--accent); width: 31px; height: 31px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; }
+.profile-social { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 16px 0; }
+.profile-social a { background: var(--accent-soft); color: var(--accent); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; }
 .profile-social a:hover { transform: translateY(-3px); }
-.profile-status { border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 9px; padding: 7px 4px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+.profile-status { border-radius: 980px; background: var(--accent-soft); color: var(--accent); font-size: 10px; padding: 8px 4px; display: flex; align-items: center; justify-content: center; gap: 6px; }
 .profile-status > span { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
 </style>

@@ -22,14 +22,10 @@ const older = posts[index + 1];
     <article class="card article-detail">
       <a href={withBase("/posts/")} class="text-link"><span class="icon-[lucide--arrow-left]" aria-hidden="true"></span>返回所有文章</a>
       <header class="article-header">
-        <div class="mag-kicker">
-          <span class="mag-no">青椒的小站 · 第 {String(index + 1).padStart(2, '0')} 期</span>
-          <span class="mag-rule"></span>
-          <a href={withBase(`/posts/?category=${encodeURIComponent(post.data.category)}`)}>{post.data.category}</a>
-        </div>
+        <a class="article-kicker" href={withBase(`/posts/?category=${encodeURIComponent(post.data.category)}`)}>{post.data.category}</a>
         <h1>{post.data.title}</h1>
-        <div class="mag-deck">{post.data.description}</div>
-        <div class="article-meta"><img src={withBase("/images/avatar.webp")} alt="" width="26" height="26" /><span>青椒 · im lyy</span><span class="mag-dot">✦</span><time datetime={summary.date}>{summary.date}</time><span class="mag-dot">✦</span><span>约 {summary.minutes} 分钟</span></div>
+        <div class="article-deck">{post.data.description}</div>
+        <div class="article-meta"><img src={withBase("/images/avatar.webp")} alt="" width="28" height="28" /><span>青椒 · im lyy</span><span class="mag-dot">·</span><time datetime={summary.date}>{summary.date}</time><span class="mag-dot">·</span><span>约 {summary.minutes} 分钟</span></div>
       </header>
       <div class="article-cover"><PostCover kind={post.data.cover} featured={post.data.featured} image={post.data.coverImage} large /></div>
       <details class="mobile-toc"><summary>文章目录</summary><ol>{headings.filter(h => h.depth <= 3).map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>
@@ -95,26 +91,23 @@ const older = posts[index + 1];
 </BaseLayout>
 <style>
 .article-layout { max-width: 1130px; display: grid; grid-template-columns: minmax(0,1fr) 235px; gap: 25px; align-items: start; padding-top: 20px; padding-bottom: 45px; }
-.article-detail { padding: 35px; min-width: 0; }
-.article-header { padding-top: 8px; text-align: center; }
-.mag-kicker { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 22px; font-family: var(--font-serif-en), serif; letter-spacing: .12em; }
-.mag-no { font-size: 13px; color: var(--muted); font-style: italic; }
-.mag-rule { width: 34px; height: 1px; background: var(--accent); opacity: .6; }
-.mag-kicker a { font-size: 13px; color: var(--accent); font-weight: 600; }
-.article-header h1 { font-family: var(--font-serif-cn); font-size: 38px; line-height: 1.4; margin: 0 0 18px; font-weight: 700; letter-spacing: .02em; }
-.mag-deck { font-family: var(--font-serif-en), var(--font-serif-cn); font-style: italic; font-size: 19px; line-height: 1.7; color: var(--muted); margin: 0 auto 24px; max-width: 600px; }
-.article-meta { display:flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; color: var(--muted); font-size: 12px; font-family: var(--font-serif-cn); }
+.article-detail { padding: 40px 42px; min-width: 0; }
+.article-header { padding-top: 6px; text-align: center; }
+.article-kicker { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--accent); background: var(--accent-soft); padding: 5px 14px; border-radius: 980px; margin-bottom: 22px; }
+.article-kicker:hover { background: var(--accent); color: #fff; }
+.article-header h1 { font-family: var(--font-ui); font-size: clamp(32px, 4.6vw, 52px); line-height: 1.18; margin: 0 0 18px; font-weight: 700; letter-spacing: -.035em; }
+.article-deck { font-family: var(--font-ui); font-size: 17px; line-height: 1.7; color: var(--muted); margin: 0 auto 26px; max-width: 640px; }
+.article-meta { display:flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px; color: var(--muted); font-size: 12px; font-family: var(--font-ui); }
 .article-meta img { border-radius: 50%; }
-.mag-dot { color: var(--accent); font-size: 9px; }
-.article-header::after { content: '❧'; display: block; text-align: center; color: var(--accent); font-size: 24px; margin: 26px 0 4px; opacity: .7; }
-.article-cover { border-radius: 12px; overflow: hidden; height: 230px; }
+.mag-dot { color: var(--accent); font-size: 13px; }
+.article-cover { border-radius: 18px; overflow: hidden; height: 260px; margin-top: 8px; }
 .article-cover :global(.cover-icon) { font-size: 58px; }
 .article-cover :global(strong) { font-size: 35px; }
 .article-sidebar { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 90px; }
 .toc ol { list-style: none; padding: 0; margin: 0; }
 .toc li { margin: 11px 0; line-height: 1.8; }
 .toc a { display: flex; gap: 9px; font-size: 11px; color: var(--muted); }
-.toc a span { color: var(--accent); font: 10px/2 "Oxanium-Medium"; }
+.toc a span { color: var(--accent); font: 11px/2 var(--font-ui); }
 .toc a.active, .toc a:hover { color: var(--accent); }
 .toc .nested { margin-left: 12px; }
 .reading-progress { position: fixed; top: 70px; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 41; }
@@ -137,5 +130,5 @@ const older = posts[index + 1];
 .adjacent-posts a:hover { color: var(--accent); }
 .mobile-toc { display: none; }
 @media(max-width:900px) { .article-layout { grid-template-columns: 1fr; max-width: 800px; } .article-sidebar { display: none; } .mobile-toc { display: block; background: var(--accent-soft); padding: 15px 20px; border-radius: 12px; margin: 25px 0; color: var(--accent); font-size: 13px; } .mobile-toc summary { cursor: pointer; } .mobile-toc ol { padding-left: 18px; margin: 12px 0 0; } .mobile-toc li { margin: 8px 0; } }
-@media(max-width:760px) { .article-detail { padding: 24px 20px; } .article-header h1 { font-size: 27px; } .mag-deck { font-size: 16px; } .article-cover { height: 190px; } .reading-progress { top: 62px; } }
+@media(max-width:760px) { .article-detail { padding: 26px 20px; } .article-header h1 { font-size: 31px; } .article-deck { font-size: 15px; } .article-cover { height: 200px; border-radius: 14px; } .reading-progress { top: 62px; } }
 </style>

@@ -27,11 +27,9 @@ onUnmounted(() => {
 <template>
   <header class="nav-header" :class="{ scrolled: !isAtTop, 'menu-open': menuOpen }">
     <div class="nav-inner shell">
-      <a :href="withBase('/')" class="brand" aria-label="青椒的小站 首页"><span class="brand-flower">✿</span>{{ headerConfig.title }}<span class="brand-dot">.</span></a>
+      <a :href="withBase('/')" class="brand" aria-label="青椒的小站 首页">青椒<span class="brand-dot">.</span></a>
       <nav aria-label="主导航" :class="{ expanded: menuOpen }" id="main-navigation">
-        <a v-for="item in headerConfig.navLinks" :key="item.url" :href="item.url" :aria-current="active(item.url) ? 'page' : undefined" :class="{ active: active(item.url) }">
-          <span :class="item.icon" aria-hidden="true"></span><span>{{ item.name }}</span>
-        </a>
+        <a v-for="item in headerConfig.navLinks" :key="item.url" :href="item.url" :aria-current="active(item.url) ? 'page' : undefined" :class="{ active: active(item.url) }">{{ item.name }}</a>
       </nav>
       <div class="nav-actions">
         <button @click="openSearch" aria-label="搜索文章" title="搜索文章（Ctrl / ⌘ K）"><span class="icon-[lucide--search]"></span></button>
@@ -43,30 +41,31 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.nav-header { position: fixed; inset: 0 0 auto; height: 70px; z-index: 40; color: #fff; transition: background .25s, color .25s, box-shadow .25s; }
+.nav-header { position: fixed; inset: 0 0 auto; height: 60px; z-index: 40; color: #fff; transition: background .3s, color .3s, box-shadow .3s, border-color .3s; border-bottom: 1px solid transparent; }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; width: 100%; }
-.brand { display: flex; align-items: center; gap: 8px; font: 600 27px "Oxanium-Medium", sans-serif; letter-spacing: -.8px; }
-.brand-flower { font-size: 29px; font-family: sans-serif; font-weight: 400; }
-.brand-dot { color: #ffb4ca; margin-left: -7px; }
-nav { display: flex; gap: 15px; padding-left: 0; }
-nav a { display: flex; align-items: center; position: relative; gap: 7px; padding: 22px 13px; font-size: 15px; opacity: .85; }
-nav a:hover, nav a.active { opacity: 1; }
-nav a.active::after { content: ""; position: absolute; bottom: 13px; height: 3px; width: 19px; border-radius: 2px; background: currentColor; left: calc(50% - 9px); }
-.nav-actions { display: flex; gap: 10px; }
-.nav-actions button { width: 35px; height: 35px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 19px; }
-.nav-actions button:hover { background: #ffffff25; transform: rotate(-8deg); }
-.nav-header.scrolled, .nav-header.menu-open { background: color-mix(in srgb, var(--card) 92%, transparent); color: var(--text); backdrop-filter: blur(18px); box-shadow: 0 3px 18px #4b314511; }
-.scrolled nav a.active, .scrolled .brand-flower { color: var(--accent); }
+.brand { display: flex; align-items: center; gap: 1px; font-size: 21px; font-weight: 650; letter-spacing: -.04em; }
+.brand-dot { color: var(--accent); margin-left: 1px; }
+nav { display: flex; gap: 4px; padding-left: 0; }
+nav a { display: flex; align-items: center; position: relative; padding: 8px 15px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.82); border-radius: 980px; }
+nav a:hover { color: #fff; background: rgba(255,255,255,.14); }
+nav a.active { color: #fff; font-weight: 600; }
+.nav-actions { display: flex; gap: 4px; }
+.nav-actions button { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: rgba(255,255,255,.85); font-size: 18px; }
+.nav-actions button:hover { background: rgba(255,255,255,.14); color: #fff; transform: none; }
+.nav-header.scrolled, .nav-header.menu-open { color: var(--text); background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom-color: var(--line); }
+.scrolled nav a, .scrolled .nav-actions button { color: var(--muted); }
+.scrolled nav a:hover, .scrolled .nav-actions button:hover { color: var(--text); background: color-mix(in srgb, var(--text) 7%, transparent); }
+.scrolled nav a.active { color: var(--text); }
+.scrolled .brand-dot { color: var(--accent); }
 .nav-actions .menu-toggle { display: none; }
 @media (max-width: 760px) {
-  .nav-header { height: 62px; }
-  .brand { font-size: 25px; }
-  .nav-actions { gap: 5px; }
+  .nav-header { height: 56px; }
+  .brand { font-size: 20px; }
+  .nav-actions { gap: 2px; }
   .nav-actions .menu-toggle { display: grid; }
   nav { display: none; }
-  nav.expanded { display: flex; flex-direction: column; gap: 0; position: absolute; inset: 62px 12px auto; padding: 9px; border-radius: 0 0 16px 16px; border: 1px solid var(--line); background: var(--card); color: var(--text); box-shadow: var(--shadow); }
-  nav a { padding: 12px 18px; border-radius: 8px; }
+  nav.expanded { display: flex; flex-direction: column; gap: 2px; position: absolute; inset: 56px 14px auto; padding: 10px; border-radius: 20px; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(20px); box-shadow: var(--shadow); }
+  nav a { padding: 12px 18px; border-radius: 12px; font-size: 14px; }
   nav a.active { background: var(--accent-soft); color: var(--accent); }
-  nav a.active::after { display: none; }
 }
 </style>

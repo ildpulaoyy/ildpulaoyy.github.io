@@ -31,18 +31,18 @@ const months = [...new Set(posts.map(p => p.date.slice(0, 7)))];
 .notice-card .text-link { font-size: 11px; margin-top: 3px; }
 .recent-panel ol { list-style: none; padding: 0; margin: 0; }
 .recent-panel li { display: flex; align-items: start; gap: 10px; margin-top: 16px; }
-.recent-number { flex: 0 0 18px; white-space: nowrap; font: 13px "Oxanium-Medium"; color: #d7b1bf; line-height: 1.7; }
-.recent-panel h3 { margin: 0; font-size: 11px; line-height: 1.8; font-weight: 400; }
+.recent-number { flex: 0 0 18px; white-space: nowrap; font: 13px var(--font-ui); color: var(--accent); opacity: .6; line-height: 1.7; }
+.recent-panel h3 { margin: 0; font-size: 11px; line-height: 1.8; font-weight: 500; }
 .recent-panel a:hover h3 { color: var(--accent); }
-.recent-panel time { color: var(--muted); font: 9px "Oxanium-Medium"; }
+.recent-panel time { color: var(--muted); font: 10px var(--font-ui); }
 .archive-panel > a { display: flex; justify-content: space-between; margin-top: 14px; font-size: 11px; }
 .archive-panel > a span:last-child { color: var(--muted); font-size: 10px; }
 .archive-panel > a:hover { color: var(--accent); }
 .quote-card { position: relative; overflow: hidden; padding: 22px 25px 26px; background: linear-gradient(135deg, var(--accent-soft), var(--card)); }
-.quote-mark { font-family: Georgia, serif; font-size: 50px; line-height: 1; color: #ddb4c0; }
+.quote-mark { font-family: Georgia, serif; font-size: 50px; line-height: 1; color: var(--accent); opacity: .35; }
 .quote-card p { margin: -4px 0 15px; font-size: 16px; line-height: 2; color: var(--accent); }
-.quote-source { font: 7px "Oxanium-Medium"; letter-spacing: .14em; color: var(--muted); }
-.quote-flower { position: absolute; right: -13px; bottom: -42px; font-size: 130px; color: #e6b4c41a; line-height: 1.2; }
+.quote-source { font: 9px var(--font-ui); letter-spacing: .12em; color: var(--muted); }
+.quote-flower { display: none; }
 .site-notes { text-align: center; color: var(--muted); padding: 2px 0; }
 .site-notes > span:first-child { font-size: 18px; color: #91ae92; }
 .site-notes p { font-size: 11px; margin: 5px 0; }
