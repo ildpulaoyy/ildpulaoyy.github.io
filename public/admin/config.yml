@@ -3,7 +3,7 @@ display_url: https://imlyy.online/
 
 backend:
   name: turbo-github
-  repo: ildpulaoyy/lyy-blog
+  repo: ildpulaoyy/ildpulaoyy.github.io
   branch: main
   turbo_site_id: 70a7d597-ce9f-477a-bf7e-4dcdbf6a0079
 
