@@ -5,11 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
   <title>内容管理 · 青椒的小站</title>
+  <link rel="preload" href="./decap-cms.js" as="script" />
   <style>
-    html, body { margin: 0; height: 100%; background: #fff1f1; }
+    html, body { margin: 0; height: 100%; background: #fff; }
+    /* 首屏加载动画：脚本再慢也不会是一片空白 */
+    #cms-splash {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      background: #fff;
+      font: 14px/1.7 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #8a8a8f;
+      transition: opacity .35s ease;
+    }
+    #cms-splash.is-hidden { opacity: 0; pointer-events: none; }
+    .cms-spinner {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 3px solid #f0e1e6; border-top-color: #d85d7e;
+      animation: cms-spin .9s linear infinite;
+    }
+    @keyframes cms-spin { to { transform: rotate(360deg); } }
+    .cms-splash-note { font-size: 12px; color: #b9b9be; }
+
     #cms-fallback {
       display: none; box-sizing: border-box;
-      max-width: 760px; margin: 10vh auto 0; padding: 26px 30px;
+      max-width: 760px; margin: 8vh auto 0; padding: 26px 30px;
       font: 15px/1.8 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
       color: #5a3a44; background: #fffafb; border: 1px solid #f3d3dc;
       border-radius: 14px; box-shadow: 0 10px 30px rgba(216, 93, 126, .08);
@@ -26,9 +44,21 @@
       background: #fff1f1; padding: 1px 5px; border-radius: 4px;
       font-size: 13px; color: #c0456b;
     }
+    #cms-retry {
+      margin-top: 16px; padding: 9px 18px; cursor: pointer;
+      font: 600 14px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      color: #fff; background: #d85d7e; border: 0; border-radius: 999px;
+    }
+    #cms-retry:hover { background: #c94f70; }
   </style>
 </head>
 <body>
+  <div id="cms-splash">
+    <div class="cms-spinner"></div>
+    <div id="cms-splash-text">正在加载内容管理后台…</div>
+    <div class="cms-splash-note">编辑器脚本约 1.4 MB，网络慢时可能要等十几秒</div>
+  </div>
+
   <div id="cms-fallback">
     <h1>内容管理后台没能启动</h1>
     <p>把下面这段错误信息发给站长即可定位问题：</p>
@@ -40,14 +70,22 @@
       <li>把 <b>Admin URL</b> 设为 <code>https://ildpulaoyy.github.io</code></li>
       <li>保存后刷新本页</li>
     </ol>
+    <button id="cms-retry" onclick="location.reload()">重新加载</button>
   </div>
 
   <script>
     window.CMS_MANUAL_INIT = true;
+    window.__cmsFailed = false;
+
+    function hideSplash() {
+      var s = document.getElementById('cms-splash');
+      if (s && !s.classList.contains('is-hidden')) s.classList.add('is-hidden');
+    }
 
     function showError(msg) {
       var box = document.getElementById('cms-fallback');
       var txt = document.getElementById('cms-error-text');
+      hideSplash();
       if (!box || !txt) return;
       var text = (msg && msg.message) ? msg.message : String(msg || '未知错误');
       txt.textContent = text;
@@ -57,6 +95,7 @@
     }
 
     window.addEventListener('error', function (e) {
+      // 资源加载失败（script/img）不总能拿到 message，这里只处理脚本异常
       if (e && e.message) showError(e.message);
     });
     window.addEventListener('unhandledrejection', function (e) {
@@ -64,32 +103,57 @@
     });
   </script>
 
-  <script src="./decap-cms.js"></script>
-
   <script>
+    // 本地脚本失败时（例如 CDN/Pages 抖动），自动换一个源重试
     (function () {
-      if (!window.CMS) {
-        showError('CMS 脚本没有加载成功（window.CMS 不存在）。请确认 /admin/decap-cms.js 可以正常访问。');
-        return;
-      }
-      try {
-        var p = window.CMS.init({ config: { load_config_file: true } });
-        if (p && typeof p.catch === 'function') {
-          p.catch(function (err) { showError(err); });
+      var FALLBACK = 'https://cdn.jsdelivr.net/npm/decap-cms@3.17.1/dist/decap-cms.js';
+      var local = document.createElement('script');
+      local.src = './decap-cms.js';
+      local.onerror = function () {
+        var t = document.getElementById('cms-splash-text');
+        if (t) t.textContent = '本地脚本没加载出来，正在换备用线路…';
+        var alt = document.createElement('script');
+        alt.src = FALLBACK;
+        alt.onload = boot;
+        alt.onerror = function () {
+          showError('decap-cms.js 加载失败：本地和备用 CDN 都没能下下来。请检查网络，或稍后点“重新加载”。');
+        };
+        document.body.appendChild(alt);
+      };
+      local.onload = boot;
+      document.body.appendChild(local);
+
+      function boot() {
+        if (!window.CMS) {
+          showError('CMS 脚本已下载但 window.CMS 不存在，可能文件损坏。请重新部署 /admin/decap-cms.js。');
+          return;
         }
-      } catch (err) {
-        showError(err);
+        try {
+          var p = window.CMS.init({ config: { load_config_file: true } });
+          if (p && typeof p.catch === 'function') p.catch(function (err) { showError(err); });
+        } catch (err) {
+          showError(err);
+        }
+        // 轮询：一旦 CMS 渲染出界面就收掉加载动画
+        var tries = 0;
+        var timer = setInterval(function () {
+          tries++;
+          var root = document.querySelector('#nc-root, #root');
+          if (root && root.childElementCount > 0) { hideSplash(); clearInterval(timer); }
+          if (tries > 100 || window.__cmsFailed) clearInterval(timer);
+        }, 200);
       }
 
-      // 兜底：若 8 秒后界面仍未渲染，给出可读提示
+      // 25 秒还没界面：给提示，别一直白着
       window.setTimeout(function () {
         if (window.__cmsFailed) return;
+        var root = document.querySelector('#nc-root, #root');
+        var rendered = root && root.childElementCount > 0;
         var bodyText = (document.body.innerText || '').trim();
-        var hasUi = document.querySelector('#root, #nc-root, [class*="AppMain"], iframe');
-        if (!hasUi && bodyText.length < 60) {
-          showError('8 秒内界面没有渲染。最常见原因是 Decap Turbo 站点的 Repo 为空，或 Admin URL 未包含本页地址。');
+        if (!rendered && bodyText.length < 120) {
+          showError('25 秒内还没渲染出界面。多半是 decap-cms.js（约 1.4 MB）在这网络下太慢，或者 Decap Turbo 站点的 Repo/Admin URL 没配对。');
         }
-      }, 8000);
+      }, 25000);
     })();
   </script>
 </body>
