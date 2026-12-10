@@ -12,6 +12,7 @@ export const headerConfig = {
   navLinks: [
     { name: "首页", icon: "icon-[bx--bxs-home-circle]", url: withBase("/") },
     { name: "文章", icon: "icon-[material-symbols--article]", url: withBase("/posts/") },
+    { name: "摄影", icon: "icon-[lucide--images]", url: withBase("/photos/") },
     { name: "留言", icon: "icon-[basil--comment-solid]", url: withBase("/messages/") },
     { name: "友链", icon: "icon-[mingcute--link-3-line]", url: withBase("/friends/") },
     { name: "关于", icon: "icon-[mynaui--indifferent-ghost-solid]", url: withBase("/about/") },
