@@ -1,0 +1,125 @@
+settings:
+  content:
+    merge: true
+
+media:
+  - name: uploads
+    label: 文章图片
+    input: public/images/uploads
+    output: /images/uploads
+    categories: [image]
+    rename: safe
+  - name: photos
+    label: 摄影墙大图
+    input: public/images/photos
+    output: /images/photos
+    categories: [image]
+    rename: safe
+  - name: thumbs
+    label: 摄影墙缩略图
+    input: public/images/photos/thumb
+    output: /images/photos/thumb
+    categories: [image]
+    rename: safe
+  - name: live
+    label: Live 实况视频
+    input: public/images/photos
+    output: /images/photos
+    categories: [video]
+    extensions: [mov, mp4]
+    rename: safe
+    maxsize: 100MB
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: src/content/posts
+    filename: "{date}-{primary}.md"
+    view:
+      primary: title
+      fields: [title, date, category, tags]
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 日期
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: description
+        label: 摘要
+        type: text
+      - name: category
+        label: 分类
+        type: select
+        options:
+          values: [生活随笔, 开发笔记, 前端开发]
+        default: 生活随笔
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+        default: [日记本]
+      - name: cover
+        label: 预设封面
+        type: select
+        options:
+          values: [astro, vue, css, notes, life, typescript, git, design]
+        default: notes
+      - name: coverImage
+        label: 自定义封面图
+        type: image
+        options:
+          media: uploads
+      - name: featured
+        label: 置顶
+        type: boolean
+        default: false
+      - name: body
+        label: 正文
+        type: rich-text
+
+  - name: gallery
+    label: 摄影墙
+    type: file
+    path: src/data/photos.json
+    fields:
+      - name: photos
+        label: 照片列表
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID（留空即可）
+            type: string
+          - name: src
+            label: 大图
+            type: image
+            options:
+              media: photos
+          - name: thumb
+            label: 缩略图
+            type: image
+            options:
+              media: thumbs
+          - name: title
+            label: 标题
+            type: string
+          - name: place
+            label: 地点 / 描述
+            type: string
+          - name: date
+            label: 时间显示
+            type: string
+          - name: iso
+            label: 拍摄时间（YYYY-MM，用于排序）
+            type: string
+          - name: live
+            label: Live 实况视频
+            type: file
+            options:
+              media: live
