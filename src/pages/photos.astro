@@ -119,6 +119,7 @@ const liveCount = photos.filter(p => !!p.live).length;
 
   // 彻底卸载当前 video 的资源，避免切换照片时沿用上一张的缓存
   function resetVideo() {
+    clearLiveTimer();
     lbVideo.pause();
     lbVideo.removeAttribute("src");
     lbVideo.removeAttribute("poster");
@@ -171,7 +172,13 @@ const liveCount = photos.filter(p => !!p.live).length;
   document.getElementById("lb-close")?.addEventListener("click", hide);
   document.getElementById("lb-prev")?.addEventListener("click", (e) => { e.stopPropagation(); show(current - 1); });
   document.getElementById("lb-next")?.addEventListener("click", (e) => { e.stopPropagation(); show(current + 1); });
+  let liveTimer: number | undefined;
+  function clearLiveTimer() {
+    if (liveTimer) { clearTimeout(liveTimer); liveTimer = undefined; }
+  }
+
   function stopLive() {
+    clearLiveTimer();
     lbVideo.pause();
     lbVideo.hidden = true;
     lbImg.hidden = false;
@@ -196,6 +203,11 @@ const liveCount = photos.filter(p => !!p.live).length;
     // 静图先留着，等视频真正开始播再切换，避免中间出现黑屏
     if (lbVideo.readyState < 3) lbLiveToggle.classList.add("is-loading");
     lbVideo.play().catch(() => {});
+    // 兜底：网络极差或解码失败时不要一直转圈，退回静图
+    clearLiveTimer();
+    liveTimer = window.setTimeout(() => {
+      if (liveMode && lbVideo.readyState < 3) stopLive();
+    }, 8000);
   }
 
   lbLiveToggle?.addEventListener("click", (e) => {
@@ -207,6 +219,7 @@ const liveCount = photos.filter(p => !!p.live).length;
 
   // 视频真正开始播放时才隐藏静图（首帧就位，观感接近 iCloud）
   lbVideo.addEventListener("playing", () => {
+    clearLiveTimer();
     lbImg.hidden = true;
     lbLiveToggle.classList.remove("is-loading");
   });
