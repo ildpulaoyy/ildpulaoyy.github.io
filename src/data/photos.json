@@ -299,6 +299,16 @@
       "date": "2025 秋",
       "iso": "2025-10",
       "live": "/images/photos/41a17f03-c857-43a7-8fdc-0c286ed35981.mov"
+    },
+    {
+      "id": "p05",
+      "src": "/images/photos/talk.jpg",
+      "thumb": "/images/photos/thumb/talk.webp",
+      "title": "台上",
+      "place": "一次分享",
+      "date": "2026 春",
+      "iso": "2026-04",
+      "live": ""
     }
   ]
 }

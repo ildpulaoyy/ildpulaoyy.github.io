@@ -68,5 +68,5 @@ collections:
               - { label: "地点 / 描述", name: "place", widget: "string", required: false }
               - { label: "大图", name: "src", widget: "image", hint: "点开查看的原图" }
               - { label: "缩略图", name: "thumb", widget: "image", required: false, hint: "网格里显示的小图，不填则直接用大图" }
-              - { label: "Live 实况视频", name: "live", widget: "file", required: false, hint: "可选。上传 iOS 导出的 .mov 视频，照片会有 LIVE 标记并可播放" }
+              - { label: "视频 / Live 实况", name: "live", widget: "file", required: false, hint: "可选。上传视频（iOS 实况导出的 .mov 或 .mp4）。上传后照片会显示 LIVE 标记，并出现在摄影墙的「视频」标签页；不上传则只在「照片」里显示静态图。" }
               - { label: "ID", name: "id", widget: "string", required: false, hint: "留空即可" }

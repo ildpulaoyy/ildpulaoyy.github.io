@@ -13,6 +13,11 @@ photos.forEach((photo, index) => {
   if (!g) { g = { iso, label, items: [] }; groups.push(g); }
   g.items.push({ ...photo, index });
 });
+
+// 带 Live 视频的照片，供「视频」分区复用（index 对应灯箱里的照片序号）
+const livePhotos = photos
+  .map((p, i) => ({ ...p, index: i }))
+  .filter(p => !!p.live);
 ---
 <BaseLayout title="摄影墙" description="用镜头收藏平凡日子里的光。青椒的摄影墙。" heroTitle="摄影墙" heroSubtitle="用镜头，收藏平凡日子里的光。">
   <div class="photo-page">
@@ -22,6 +27,17 @@ photos.forEach((photo, index) => {
       <div class="photo-count"><span class="icon-[lucide--images]" aria-hidden="true"></span> 共 {photos.length} 张 · {groups.length} 个时间点</div>
     </header>
 
+    <!-- 视图切换：照片 / 视频 -->
+    <div class="view-tabs" role="tablist" aria-label="内容切换">
+      <button class="view-tab active" id="tab-photos" role="tab" aria-selected="true" aria-controls="panel-photos">
+        <span class="icon-[lucide--images]"></span> 照片 <span class="tab-count">{photos.length}</span>
+      </button>
+      <button class="view-tab" id="tab-videos" role="tab" aria-selected="false" aria-controls="panel-videos">
+        <span class="icon-[lucide--video]"></span> 视频 <span class="tab-count">{livePhotos.length}</span>
+      </button>
+    </div>
+
+    <div id="panel-photos" role="tabpanel" aria-labelledby="tab-photos">
     <!-- 时间进度条 -->
     <nav class="timeline-bar" aria-label="时间轴导航">
       <div class="timeline-track">
@@ -68,6 +84,40 @@ photos.forEach((photo, index) => {
         </section>
       ))}
     </div>
+    </div><!-- /#panel-photos -->
+
+    <!-- 视频分区：复用带 live 视频的照片 -->
+    <div id="panel-videos" role="tabpanel" aria-labelledby="tab-videos" hidden>
+      {livePhotos.length > 0 ? (
+        <div class="video-grid">
+          {livePhotos.map(p => (
+            <button class="video-item" data-index={p.index} aria-label={`播放视频：${p.title}`}>
+              <video
+                class="video-preview"
+                src={p.live}
+                poster={p.thumb || p.src}
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <span class="video-play" aria-hidden="true"><span class="icon-[lucide--play]"></span></span>
+              <span class="video-badge"><span class="icon-[lucide--video]"></span> LIVE</span>
+              <span class="video-overlay">
+                <span class="video-title">{p.title}</span>
+                {(p.place || p.date) && <span class="video-meta">{p.place || p.date}</span>}
+              </span>
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div class="video-empty">
+          <span class="icon-[lucide--video-off]"></span>
+          <p>还没有视频</p>
+          <span>在后台给照片上传 Live 实况视频，就会出现在这里。</span>
+        </div>
+      )}
+    </div>
 
     <p class="photo-note">每一张照片，都是时间留下的一个小记号。</p>
   </div>
@@ -83,7 +133,14 @@ photos.forEach((photo, index) => {
       </div>
       <figcaption><strong id="lb-title"></strong><span id="lb-meta"></span><span class="lb-actions">
         <button class="lb-download" id="lb-download"><span class="icon-[lucide--download]"></span> 保存图片</button>
-        <button class="lb-live-toggle" id="lb-live-toggle" hidden><span class="icon-[lucide--play]"></span> 播放 Live</button>
+        <button class="lb-live" id="lb-live-toggle" type="button" hidden aria-label="播放 Live Photo" aria-pressed="false">
+          <svg class="lb-live-icon" viewBox="0 0 28 28" aria-hidden="true">
+            <circle class="lb-live-ring-outer" cx="14" cy="14" r="11" />
+            <circle class="lb-live-ring-mid" cx="14" cy="14" r="7" />
+            <circle class="lb-live-core" cx="14" cy="14" r="2.6" />
+          </svg>
+          <span class="lb-live-text">LIVE</span>
+        </button>
       </span><span class="lb-counter" id="lb-counter"></span></figcaption>
     </figure>
     <button class="lb-nav lb-next" id="lb-next" aria-label="下一张"><span class="icon-[lucide--chevron-right]"></span></button>
@@ -102,20 +159,33 @@ photos.forEach((photo, index) => {
   const items = Array.from(document.querySelectorAll<HTMLButtonElement>(".photo-item"));
   let current = 0;
   let liveMode = false;
+  let currentLive = "";
+
+  // 彻底卸载当前 video 的资源，避免切换照片时沿用上一张的缓存
+  function resetVideo() {
+    lbVideo.pause();
+    lbVideo.removeAttribute("src");
+    lbVideo.removeAttribute("poster");
+    lbVideo.load();
+    lbVideo.hidden = true;
+    liveMode = false;
+    lbLiveToggle.classList.remove("is-playing");
+    lbLiveToggle.setAttribute("aria-pressed", "false");
+    lbLiveToggle.setAttribute("aria-label", "播放 Live Photo");
+  }
 
   function show(index: number) {
     current = (index + items.length) % items.length;
     const el = items[current];
     const src = el.dataset.src || "";
     const live = el.dataset.live || "";
+    // 切换任何一张照片前，先清理上一次的 Live 视频缓存
+    resetVideo();
+    currentLive = live;
     lbImg.src = src;
     lbImg.alt = el.dataset.title || "";
     lbImg.hidden = false;
-    lbVideo.hidden = true;
-    lbVideo.pause();
-    liveMode = false;
     lbLiveToggle.hidden = !live;
-    lbLiveToggle.innerHTML = '<span class="icon-[lucide--play]"></span> 播放 Live';
     lbTitle.textContent = el.dataset.title || "";
     const place = el.dataset.place || "";
     const date = el.dataset.date || "";
@@ -124,8 +194,6 @@ photos.forEach((photo, index) => {
     const fileName = src.split("/").pop() || "photo.jpg";
     lbDownload.setAttribute("href", src);
     lbDownload.setAttribute("download", `${el.dataset.title || "photo"}-${fileName}`);
-    // 记住 live 视频地址
-    lbVideo.dataset.src = live;
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
     (document.getElementById("lb-close") as HTMLButtonElement)?.focus();
@@ -133,7 +201,8 @@ photos.forEach((photo, index) => {
   function hide() {
     lightbox.hidden = true;
     lbImg.src = "";
-    lbVideo.pause();
+    resetVideo();
+    currentLive = "";
     document.body.style.overflow = "";
   }
   items.forEach((el, i) => el.addEventListener("click", () => show(i)));
@@ -142,16 +211,26 @@ photos.forEach((photo, index) => {
   document.getElementById("lb-next")?.addEventListener("click", (e) => { e.stopPropagation(); show(current + 1); });
   lbLiveToggle?.addEventListener("click", (e) => {
     e.stopPropagation();
-    const live = lbVideo.dataset.src;
+    const live = currentLive;
     if (!live) return;
     if (liveMode) {
-      lbVideo.pause(); lbVideo.hidden = true; lbImg.hidden = false; liveMode = false;
-      lbLiveToggle.innerHTML = '<span class="icon-[lucide--play]"></span> 播放 Live';
+      lbVideo.pause();
+      lbVideo.hidden = true;
+      lbImg.hidden = false;
+      liveMode = false;
+      lbLiveToggle.classList.remove("is-playing");
+      lbLiveToggle.setAttribute("aria-pressed", "false");
+      lbLiveToggle.setAttribute("aria-label", "播放 Live Photo");
     } else {
-      if (!lbVideo.src) lbVideo.src = live;
-      lbVideo.hidden = false; lbImg.hidden = true; liveMode = true;
+      // 每次播放都按当前照片的地址重新赋值，不再依赖上一次的 src
+      lbVideo.src = live;
+      lbVideo.hidden = false;
+      lbImg.hidden = true;
+      liveMode = true;
+      lbLiveToggle.classList.add("is-playing");
+      lbLiveToggle.setAttribute("aria-pressed", "true");
+      lbLiveToggle.setAttribute("aria-label", "停止播放 Live Photo");
       lbVideo.play().catch(() => {});
-      lbLiveToggle.innerHTML = '<span class="icon-[lucide--image]"></span> 显示图片';
     }
   });
   lightbox.addEventListener("click", (e) => {
@@ -180,6 +259,45 @@ photos.forEach((photo, index) => {
     e.preventDefault();
     document.getElementById(`t-${d.dataset.iso}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
+
+  // 照片 / 视频 视图切换
+  const tabPhotos = document.getElementById("tab-photos") as HTMLButtonElement;
+  const tabVideos = document.getElementById("tab-videos") as HTMLButtonElement;
+  const panelPhotos = document.getElementById("panel-photos") as HTMLElement;
+  const panelVideos = document.getElementById("panel-videos") as HTMLElement;
+
+  function switchView(view: "photos" | "videos") {
+    const isVideos = view === "videos";
+    tabPhotos.classList.toggle("active", !isVideos);
+    tabVideos.classList.toggle("active", isVideos);
+    tabPhotos.setAttribute("aria-selected", String(!isVideos));
+    tabVideos.setAttribute("aria-selected", String(isVideos));
+    panelPhotos.hidden = isVideos;
+    panelVideos.hidden = !isVideos;
+    // 离开视频视图时停掉所有预览
+    if (isVideos === false) {
+      document.querySelectorAll<HTMLVideoElement>(".video-preview").forEach(v => { v.pause(); v.currentTime = 0; });
+    }
+    // 切回照片视图时刷新时间轴高亮
+    if (!isVideos) updateActive();
+  }
+  tabPhotos.addEventListener("click", () => switchView("photos"));
+  tabVideos.addEventListener("click", () => switchView("videos"));
+
+  // 视频卡片：悬停预览，点击打开灯箱并直接播放 Live
+  document.querySelectorAll<HTMLButtonElement>(".video-item").forEach(card => {
+    const preview = card.querySelector("video") as HTMLVideoElement;
+    card.addEventListener("mouseenter", () => { preview.play().catch(() => {}); });
+    card.addEventListener("mouseleave", () => { preview.pause(); preview.currentTime = 0; });
+    card.addEventListener("click", () => {
+      const index = Number(card.dataset.index);
+      show(index);
+      // 视频分区点击即播放，等于自动按下 LIVE 按钮
+      if (currentLive && lbLiveToggle && !lbLiveToggle.hidden) {
+        lbLiveToggle.click();
+      }
+    });
+  });
 </script>
 
 <style>
@@ -188,6 +306,32 @@ photos.forEach((photo, index) => {
 .photo-head .eyebrow { font-size: 11px; }
 .photo-head p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
 .photo-count { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 12px; color: var(--accent); background: var(--accent-soft); padding: 6px 14px; border-radius: 980px; }
+
+/* 视图切换标签 */
+.view-tabs { display: inline-flex; gap: 4px; margin: 0 auto 30px; padding: 4px; border-radius: 980px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.view-tab { display: inline-flex; align-items: center; gap: 6px; padding: 8px 22px; border: 0; border-radius: 980px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; transition: background .25s, color .25s, box-shadow .25s; }
+.view-tab:hover { color: var(--text); }
+.view-tab.active { color: var(--text); background: var(--card); box-shadow: var(--shadow); }
+.view-tab .tab-count { font-size: 10px; padding: 1px 7px; border-radius: 980px; background: color-mix(in srgb, var(--text) 8%, transparent); font-variant-numeric: tabular-nums; }
+.view-tab.active .tab-count { background: var(--accent-soft); color: var(--accent); }
+#panel-photos[hidden], #panel-videos[hidden] { display: none; }
+
+/* 视频分区 */
+.video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.video-item { position: relative; overflow: hidden; border: 0; border-radius: 18px; padding: 0; aspect-ratio: 3 / 4; background: #000; box-shadow: var(--shadow); cursor: pointer; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+.video-item:hover { transform: translateY(-4px); box-shadow: 0 16px 44px rgba(0,0,0,.16); }
+.video-preview { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-play { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.9); color: #1d1d1f; font-size: 20px; padding-left: 3px; box-shadow: 0 6px 20px rgba(0,0,0,.2); transition: transform .3s, opacity .3s; }
+.video-item:hover .video-play { transform: scale(1.1); opacity: 0; }
+.video-badge { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 980px; background: rgba(0,0,0,.55); color: #fff; font-size: 10px; font-weight: 600; letter-spacing: .04em; backdrop-filter: blur(6px); }
+.video-overlay { position: absolute; inset: auto 0 0 0; display: flex; flex-direction: column; gap: 2px; padding: 36px 16px 14px; text-align: left; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.7)); opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; }
+.video-item:hover .video-overlay { opacity: 1; transform: translateY(0); }
+.video-title { font-size: 14px; font-weight: 650; }
+.video-meta { font-size: 10px; opacity: .85; }
+.video-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 320px; border: 1px dashed var(--line); border-radius: 20px; color: var(--muted); background: var(--card); }
+.video-empty > span:first-child { font-size: 40px; opacity: .5; }
+.video-empty p { margin: 4px 0 0; font-size: 16px; font-weight: 600; color: var(--text); }
+.video-empty > span:last-child { font-size: 12px; }
 
 /* 时间进度条 */
 .timeline-bar { position: sticky; top: 60px; z-index: 20; margin: 0 -8px 34px; padding: 12px 16px; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(180%) blur(20px); border-radius: 980px; }
@@ -234,13 +378,29 @@ photos.forEach((photo, index) => {
 .lb-figure figcaption strong { font-size: 17px; font-weight: 600; }
 .lb-figure figcaption > span { font-size: 12px; color: rgba(255,255,255,.65); }
 .lb-actions { display: flex; gap: 8px; margin-top: 4px; }
-.lb-download, .lb-live-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border: 1px solid rgba(255,255,255,.25); border-radius: 980px; background: rgba(255,255,255,.12); color: #fff; font-size: 12px; text-decoration: none; transition: background .2s, transform .2s; }
-.lb-download:hover, .lb-live-toggle:hover { background: rgba(255,255,255,.24); transform: translateY(-2px); }
+.lb-download, .lb-live { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border: 1px solid rgba(255,255,255,.25); border-radius: 980px; background: rgba(255,255,255,.12); color: #fff; font-size: 12px; text-decoration: none; transition: background .2s, transform .2s, border-color .2s, color .2s; cursor: pointer; }
+.lb-download:hover, .lb-live:hover { background: rgba(255,255,255,.24); transform: translateY(-2px); }
+
+/* iCloud 风格 Live Photo 按钮 */
+.lb-live { gap: 7px; padding: 5px 14px 5px 9px; font-weight: 600; letter-spacing: .06em; }
+.lb-live[hidden] { display: none; }
+.lb-live-icon { width: 20px; height: 20px; overflow: visible; }
+.lb-live-icon circle { transform-origin: 14px 14px; transition: stroke .25s, fill .25s, opacity .25s; }
+.lb-live-ring-outer { fill: none; stroke: currentColor; stroke-width: 1.6; opacity: .9; }
+.lb-live-ring-mid { fill: none; stroke: currentColor; stroke-width: 1.6; opacity: .6; }
+.lb-live-core { fill: currentColor; }
+.lb-live.is-playing { background: rgba(255,255,255,.92); border-color: #fff; color: #111; }
+.lb-live.is-playing .lb-live-icon { animation: live-spin 3.2s linear infinite; }
+.lb-live.is-playing .lb-live-ring-outer { stroke: #ff9f0a; animation: live-pulse 1.4s ease-in-out infinite; }
+.lb-live.is-playing .lb-live-ring-mid { stroke: #ff375f; animation: live-pulse 1.4s ease-in-out infinite .2s; }
+.lb-live.is-playing .lb-live-core { fill: #ff2d55; }
+@keyframes live-spin { to { transform: rotate(360deg); } }
+@keyframes live-pulse { 0%, 100% { opacity: .45; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.1); } }
 .lb-counter { font-variant-numeric: tabular-nums; margin-top: 2px; }
 .lb-close, .lb-nav { flex-shrink: 0; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; font-size: 21px; transition: background .2s, transform .2s; }
 .lb-close { position: absolute; top: 22px; right: 24px; }
 .lb-close:hover, .lb-nav:hover { background: rgba(255,255,255,.22); transform: scale(1.08); }
-@media (max-width: 900px) { .tl-photos { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .tl-photos { grid-template-columns: repeat(2, 1fr); } .video-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) {
   .photo-page { padding: 6px 14px 50px; }
   .timeline-bar { top: 56px; margin: 0 -14px 26px; padding: 10px 12px; border-radius: 16px; }
@@ -249,7 +409,10 @@ photos.forEach((photo, index) => {
   .tl-marker { position: static; width: auto; text-align: left; margin: 0 0 12px 26px; }
   .tl-dot { left: -26px; right: auto; top: 3px; }
   .tl-photos { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .photo-item { border-radius: 14px; }
+  .video-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .video-item { border-radius: 14px; aspect-ratio: 3 / 4; }
+  .video-overlay { opacity: 1; transform: none; padding: 26px 12px 12px; }
+  .video-title { font-size: 12px; }
   .photo-overlay { opacity: 1; transform: none; padding: 26px 12px 12px; }
   .photo-title { font-size: 12px; }
   .photo-expand { display: none; }
