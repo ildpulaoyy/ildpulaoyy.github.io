@@ -125,7 +125,7 @@ const liveCount = photos.filter(p => !!p.live).length;
     lbVideo.load();
     lbVideo.hidden = true;
     liveMode = false;
-    lbLiveToggle.classList.remove("is-playing");
+    lbLiveToggle.classList.remove("is-playing", "is-loading");
     lbLiveToggle.setAttribute("aria-pressed", "false");
     lbLiveToggle.setAttribute("aria-label", "播放 Live Photo");
   }
@@ -152,6 +152,12 @@ const liveCount = photos.filter(p => !!p.live).length;
     lbDownload.setAttribute("download", `${el.dataset.title || "photo"}-${fileName}`);
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
+    // 像 iCloud 那样：打开照片时就在后台把实况准备好，按下 LIVE 立刻播放
+    if (live) {
+      lbVideo.preload = "auto";
+      lbVideo.setAttribute("src", live);
+      lbVideo.load();
+    }
     (document.getElementById("lb-close") as HTMLButtonElement)?.focus();
   }
   function hide() {
@@ -165,29 +171,52 @@ const liveCount = photos.filter(p => !!p.live).length;
   document.getElementById("lb-close")?.addEventListener("click", hide);
   document.getElementById("lb-prev")?.addEventListener("click", (e) => { e.stopPropagation(); show(current - 1); });
   document.getElementById("lb-next")?.addEventListener("click", (e) => { e.stopPropagation(); show(current + 1); });
-  lbLiveToggle?.addEventListener("click", (e) => {
-    e.stopPropagation();
+  function stopLive() {
+    lbVideo.pause();
+    lbVideo.hidden = true;
+    lbImg.hidden = false;
+    liveMode = false;
+    lbLiveToggle.classList.remove("is-playing", "is-loading");
+    lbLiveToggle.setAttribute("aria-pressed", "false");
+    lbLiveToggle.setAttribute("aria-label", "播放 Live Photo");
+  }
+
+  function startLive() {
     const live = currentLive;
     if (!live) return;
-    if (liveMode) {
-      lbVideo.pause();
-      lbVideo.hidden = true;
-      lbImg.hidden = false;
-      liveMode = false;
-      lbLiveToggle.classList.remove("is-playing");
-      lbLiveToggle.setAttribute("aria-pressed", "false");
-      lbLiveToggle.setAttribute("aria-label", "播放 Live Photo");
-    } else {
-      // 每次播放都按当前照片的地址重新赋值，不再依赖上一次的 src
-      lbVideo.src = live;
-      lbVideo.hidden = false;
-      lbImg.hidden = true;
-      liveMode = true;
-      lbLiveToggle.classList.add("is-playing");
-      lbLiveToggle.setAttribute("aria-pressed", "true");
-      lbLiveToggle.setAttribute("aria-label", "停止播放 Live Photo");
-      lbVideo.play().catch(() => {});
+    if (lbVideo.getAttribute("src") !== live) {
+      lbVideo.preload = "auto";
+      lbVideo.setAttribute("src", live);
+      lbVideo.load();
     }
+    liveMode = true;
+    lbLiveToggle.classList.add("is-playing");
+    lbLiveToggle.setAttribute("aria-pressed", "true");
+    lbLiveToggle.setAttribute("aria-label", "停止播放 Live Photo");
+    // 静图先留着，等视频真正开始播再切换，避免中间出现黑屏
+    if (lbVideo.readyState < 3) lbLiveToggle.classList.add("is-loading");
+    lbVideo.play().catch(() => {});
+  }
+
+  lbLiveToggle?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!currentLive) return;
+    if (liveMode) stopLive();
+    else startLive();
+  });
+
+  // 视频真正开始播放时才隐藏静图（首帧就位，观感接近 iCloud）
+  lbVideo.addEventListener("playing", () => {
+    lbImg.hidden = true;
+    lbLiveToggle.classList.remove("is-loading");
+  });
+  lbVideo.addEventListener("waiting", () => {
+    if (liveMode) lbLiveToggle.classList.add("is-loading");
+  });
+  lbVideo.addEventListener("error", () => {
+    if (!liveMode) return;
+    // 解不了码或加载失败：退回静图，不留黑屏
+    stopLive();
   });
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox || (e.target as HTMLElement).classList.contains("lb-figure")) hide();
@@ -285,6 +314,8 @@ const liveCount = photos.filter(p => !!p.live).length;
 .lb-live.is-playing { background: rgba(255,255,255,.92); border-color: #fff; color: #111; }
 .lb-live.is-playing .lb-live-icon { animation: live-spin 3.2s linear infinite; }
 .lb-live.is-playing .lb-live-ring-outer { stroke: #ff9f0a; animation: live-pulse 1.4s ease-in-out infinite; }
+.lb-live.is-loading .lb-live-icon { animation: live-spin .9s linear infinite; }
+.lb-live.is-loading .lb-live-ring-mid { opacity: .25; }
 .lb-live.is-playing .lb-live-ring-mid { stroke: #ff375f; animation: live-pulse 1.4s ease-in-out infinite .2s; }
 .lb-live.is-playing .lb-live-core { fill: #ff2d55; }
 @keyframes live-spin { to { transform: rotate(360deg); } }
