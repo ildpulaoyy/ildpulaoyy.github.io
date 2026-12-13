@@ -32,6 +32,266 @@
     },
     {
       "id": "p04",
+      "src": "/images/photos/city-tower.jpg",
+      "thumb": "/images/photos/thumb/city-tower.webp",
+      "title": "城市之巅",
+      "place": "俯瞰，楼宇之间",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": ""
+    },
+    {
+      "id": "p05",
+      "src": "/images/photos/color-facade.jpg",
+      "thumb": "/images/photos/thumb/color-facade.webp",
+      "title": "彩色外墙",
+      "place": "街角的撞色",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": ""
+    },
+    {
+      "id": "p06",
+      "src": "/images/photos/red-sign.jpg",
+      "thumb": "/images/photos/thumb/red-sign.webp",
+      "title": "红色标牌",
+      "place": "抬头看见的街景",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": ""
+    },
+    {
+      "id": "p07",
+      "src": "/images/photos/rooftops.jpg",
+      "thumb": "/images/photos/thumb/rooftops.webp",
+      "title": "屋顶之上",
+      "place": "密集的人间烟火",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": ""
+    },
+    {
+      "id": "p08",
+      "src": "/images/photos/yellow-bus.jpg",
+      "thumb": "/images/photos/thumb/yellow-bus.webp",
+      "title": "黄色巴士",
+      "place": "城市一隅",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": ""
+    },
+    {
+      "id": "p09",
+      "src": "/images/photos/skyline.jpg",
+      "thumb": "/images/photos/thumb/skyline.webp",
+      "title": "城市天际线",
+      "place": "远处的楼群",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": ""
+    },
+    {
+      "id": "p10",
+      "src": "/images/photos/reflection.jpg",
+      "thumb": "/images/photos/thumb/reflection.webp",
+      "title": "倒影",
+      "place": "水面与绿意",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": ""
+    },
+    {
+      "id": "p11",
+      "src": "/images/photos/koi.jpg",
+      "thumb": "/images/photos/thumb/koi.webp",
+      "title": "锦鲤",
+      "place": "一池游鱼",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": ""
+    },
+    {
+      "id": "p12",
+      "src": "/images/photos/green-valley.jpg",
+      "thumb": "/images/photos/thumb/green-valley.webp",
+      "title": "青山",
+      "place": "云与山谷",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": ""
+    },
+    {
+      "id": "p13",
+      "src": "/images/photos/live-garden-cover.jpg",
+      "thumb": "/images/photos/thumb/live-garden-cover.webp",
+      "title": "菜地",
+      "place": "雨后的植物",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": "/images/photos/live-garden.mp4"
+    },
+    {
+      "id": "p14",
+      "src": "/images/photos/live-market-cover.jpg",
+      "thumb": "/images/photos/thumb/live-market-cover.webp",
+      "title": "俯瞰街市",
+      "place": "熙攘的人间",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": "/images/photos/live-market.mov"
+    },
+    {
+      "id": "p15",
+      "src": "/images/photos/live-street-cover.jpg",
+      "thumb": "/images/photos/thumb/live-street-cover.webp",
+      "title": "街",
+      "place": "红色的标牌",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": "/images/photos/live-street.mov"
+    },
+    {
+      "id": "p16",
+      "src": "/images/photos/live-river-cover.jpg",
+      "thumb": "/images/photos/thumb/live-river-cover.webp",
+      "title": "远眺",
+      "place": "城与水",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": "/images/photos/live-river.mov"
+    },
+    {
+      "id": "p17",
+      "src": "/images/photos/live-pond-cover.jpg",
+      "thumb": "/images/photos/thumb/live-pond-cover.webp",
+      "title": "池水",
+      "place": "水面的光",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": "/images/photos/live-pond.mov"
+    },
+    {
+      "id": "p18",
+      "src": "/images/photos/live-weed-cover.jpg",
+      "thumb": "/images/photos/thumb/live-weed-cover.webp",
+      "title": "田间",
+      "place": "弯腰的时刻",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": "/images/photos/live-weed.mov"
+    },
+    {
+      "id": "p19",
+      "src": "/images/photos/live-valley-cover.jpg",
+      "thumb": "/images/photos/thumb/live-valley-cover.webp",
+      "title": "山谷",
+      "place": "河流蜿蜒",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": "/images/photos/live-valley.mov"
+    },
+    {
+      "id": "p20",
+      "src": "/images/photos/live-shop-cover.jpg",
+      "thumb": "/images/photos/thumb/live-shop-cover.webp",
+      "title": "街边店",
+      "place": "城市的招牌",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": "/images/photos/live-shop.mov"
+    },
+    {
+      "id": "p21",
+      "src": "/images/photos/live-bike-cover.jpg",
+      "thumb": "/images/photos/thumb/live-bike-cover.webp",
+      "title": "电动车",
+      "place": "停放的日常",
+      "date": "2026 夏",
+      "iso": "2026-07",
+      "live": "/images/photos/live-bike.mov"
+    },
+    {
+      "id": "p22",
+      "src": "/images/photos/live-pink-cover.jpg",
+      "thumb": "/images/photos/thumb/live-pink-cover.webp",
+      "title": "暮色",
+      "place": "粉色天空",
+      "date": "2026 春",
+      "iso": "2026-05",
+      "live": "/images/photos/live-pink.mov"
+    },
+    {
+      "id": "p23",
+      "src": "/images/photos/live-sky-cover.jpg",
+      "thumb": "/images/photos/thumb/live-sky-cover.webp",
+      "title": "那片蓝",
+      "place": "云与天",
+      "date": "2026 春",
+      "iso": "2026-05",
+      "live": "/images/photos/live-sky.mov"
+    },
+    {
+      "id": "p24",
+      "src": "/images/photos/live-hill-cover.jpg",
+      "thumb": "/images/photos/thumb/live-hill-cover.webp",
+      "title": "山坡",
+      "place": "草地与远山",
+      "date": "2026 春",
+      "iso": "2026-05",
+      "live": "/images/photos/live-hill.mov"
+    },
+    {
+      "id": "p25",
+      "src": "/images/photos/live-leaf-cover.jpg",
+      "thumb": "/images/photos/thumb/live-leaf-cover.webp",
+      "title": "叶影",
+      "place": "风吹过的绿",
+      "date": "2026 春",
+      "iso": "2026-05",
+      "live": "/images/photos/live-leaf.mov"
+    },
+    {
+      "id": "p26",
+      "src": "/images/photos/live-selfie2-cover.jpg",
+      "thumb": "/images/photos/thumb/live-selfie2-cover.webp",
+      "title": "镜头里的笑",
+      "place": "一个瞬间",
+      "date": "2026 春",
+      "iso": "2026-05",
+      "live": "/images/photos/live-selfie2.mov"
+    },
+    {
+      "id": "p27",
+      "src": "/images/photos/live-suit-cover.jpg",
+      "thumb": "/images/photos/thumb/live-suit-cover.webp",
+      "title": "正装",
+      "place": "一位先生",
+      "date": "2026 春",
+      "iso": "2026-05",
+      "live": "/images/photos/live-suit.mov"
+    },
+    {
+      "id": "p28",
+      "src": "/images/photos/live-sign-cover.jpg",
+      "thumb": "/images/photos/thumb/live-sign-cover.webp",
+      "title": "杭州",
+      "place": "城市的名片",
+      "date": "2026 春",
+      "iso": "2026-05",
+      "live": "/images/photos/live-sign.mov"
+    },
+    {
+      "id": "p29",
+      "src": "/images/photos/live-crossing-cover.jpg",
+      "thumb": "/images/photos/thumb/live-crossing-cover.webp",
+      "title": "过街",
+      "place": "斑马线上",
+      "date": "2026 春",
+      "iso": "2026-05",
+      "live": "/images/photos/live-crossing.mov"
+    },
+    {
+      "id": "p30",
       "src": "/images/photos/grass.jpg",
       "thumb": "/images/photos/thumb/grass.webp",
       "title": "晴空与草地",
@@ -41,7 +301,7 @@
       "live": ""
     },
     {
-      "id": "p06",
+      "id": "p31",
       "src": "/images/photos/tree.jpg",
       "thumb": "/images/photos/thumb/tree.webp",
       "title": "老树",
@@ -51,7 +311,7 @@
       "live": ""
     },
     {
-      "id": "p07",
+      "id": "p32",
       "src": "/images/photos/cat-orange.jpg",
       "thumb": "/images/photos/thumb/cat-orange.webp",
       "title": "橘猫",
@@ -61,7 +321,7 @@
       "live": "/images/photos/66278393-1278-491b-9a8b-8f213d180f82.mov"
     },
     {
-      "id": "p08",
+      "id": "p33",
       "src": "/images/photos/flowers.jpg",
       "thumb": "/images/photos/thumb/flowers.webp",
       "title": "热烈",
@@ -71,7 +331,7 @@
       "live": ""
     },
     {
-      "id": "p09",
+      "id": "p34",
       "src": "/images/photos/river.jpg",
       "thumb": "/images/photos/thumb/river.webp",
       "title": "河与城",
@@ -81,7 +341,7 @@
       "live": "/images/photos/de540f12-023e-448f-b114-76e7f6a49106.mov"
     },
     {
-      "id": "p10",
+      "id": "p35",
       "src": "/images/photos/sunset.jpg",
       "thumb": "/images/photos/thumb/sunset.webp",
       "title": "日落大道",
@@ -91,7 +351,7 @@
       "live": ""
     },
     {
-      "id": "p11",
+      "id": "p36",
       "src": "/images/photos/cat-white.jpg",
       "thumb": "/images/photos/thumb/cat-white.webp",
       "title": "白猫",
@@ -101,7 +361,7 @@
       "live": ""
     },
     {
-      "id": "p12",
+      "id": "p37",
       "src": "/images/photos/anime-01.jpg",
       "thumb": "/images/photos/thumb/anime-01.webp",
       "title": "初音的夏天",
@@ -111,7 +371,7 @@
       "live": ""
     },
     {
-      "id": "p13",
+      "id": "p38",
       "src": "/images/photos/anime-02.jpg",
       "thumb": "/images/photos/thumb/anime-02.webp",
       "title": "像素心情",
@@ -121,7 +381,7 @@
       "live": ""
     },
     {
-      "id": "p14",
+      "id": "p39",
       "src": "/images/photos/anime-03.jpg",
       "thumb": "/images/photos/thumb/anime-03.webp",
       "title": "应援色",
@@ -131,7 +391,7 @@
       "live": ""
     },
     {
-      "id": "p15",
+      "id": "p40",
       "src": "/images/photos/anime-04.jpg",
       "thumb": "/images/photos/thumb/anime-04.webp",
       "title": "镜头里的她",
@@ -141,7 +401,7 @@
       "live": ""
     },
     {
-      "id": "p16",
+      "id": "p41",
       "src": "/images/photos/anime-05.jpg",
       "thumb": "/images/photos/thumb/anime-05.webp",
       "title": "泡泡与歌",
@@ -151,7 +411,7 @@
       "live": ""
     },
     {
-      "id": "p17",
+      "id": "p42",
       "src": "/images/photos/anime-06.jpg",
       "thumb": "/images/photos/thumb/anime-06.webp",
       "title": "青色的梦",
@@ -161,7 +421,7 @@
       "live": ""
     },
     {
-      "id": "p18",
+      "id": "p43",
       "src": "/images/photos/anime-07.jpg",
       "thumb": "/images/photos/thumb/anime-07.webp",
       "title": "蓝色频率",
@@ -171,7 +431,7 @@
       "live": ""
     },
     {
-      "id": "p19",
+      "id": "p44",
       "src": "/images/photos/anime-08.jpg",
       "thumb": "/images/photos/thumb/anime-08.webp",
       "title": "贴纸墙",
@@ -181,7 +441,7 @@
       "live": ""
     },
     {
-      "id": "p20",
+      "id": "p45",
       "src": "/images/photos/anime-09.jpg",
       "thumb": "/images/photos/thumb/anime-09.webp",
       "title": "回眸",
@@ -191,7 +451,7 @@
       "live": ""
     },
     {
-      "id": "p21",
+      "id": "p46",
       "src": "/images/photos/anime-10.jpg",
       "thumb": "/images/photos/thumb/anime-10.webp",
       "title": "青椒的夏天",
@@ -201,7 +461,77 @@
       "live": ""
     },
     {
-      "id": "p22",
+      "id": "p47",
+      "src": "/images/photos/talk.jpg",
+      "thumb": "/images/photos/thumb/talk.webp",
+      "title": "台上",
+      "place": "一次分享",
+      "date": "2026 春",
+      "iso": "2026-04",
+      "live": ""
+    },
+    {
+      "id": "p48",
+      "src": "/images/photos/moon.jpg",
+      "thumb": "/images/photos/thumb/moon.webp",
+      "title": "月亮",
+      "place": "白天的月",
+      "date": "2026 春",
+      "iso": "2026-03",
+      "live": ""
+    },
+    {
+      "id": "p49",
+      "src": "/images/photos/feast1.jpg",
+      "thumb": "/images/photos/thumb/feast1.webp",
+      "title": "一桌好菜",
+      "place": "相聚的时刻",
+      "date": "2026 春",
+      "iso": "2026-03",
+      "live": ""
+    },
+    {
+      "id": "p50",
+      "src": "/images/photos/feast2.jpg",
+      "thumb": "/images/photos/thumb/feast2.webp",
+      "title": "披萨与烤鸡",
+      "place": "分享的滋味",
+      "date": "2026 春",
+      "iso": "2026-03",
+      "live": ""
+    },
+    {
+      "id": "p51",
+      "src": "/images/photos/live-sand-cover.jpg",
+      "thumb": "/images/photos/thumb/live-sand-cover.webp",
+      "title": "土地",
+      "place": "脚下的沙",
+      "date": "2026 春",
+      "iso": "2026-03",
+      "live": "/images/photos/live-sand.mp4"
+    },
+    {
+      "id": "p52",
+      "src": "/images/photos/live-food1-cover.jpg",
+      "thumb": "/images/photos/thumb/live-food1-cover.webp",
+      "title": "美食时刻",
+      "place": "一桌好菜",
+      "date": "2026 春",
+      "iso": "2026-03",
+      "live": "/images/photos/live-food1.mov"
+    },
+    {
+      "id": "p53",
+      "src": "/images/photos/live-food2-cover.jpg",
+      "thumb": "/images/photos/thumb/live-food2-cover.webp",
+      "title": "大快朵颐",
+      "place": "丰盛的一餐",
+      "date": "2026 春",
+      "iso": "2026-03",
+      "live": "/images/photos/live-food2.mov"
+    },
+    {
+      "id": "p54",
       "src": "/images/photos/lips.jpg",
       "thumb": "/images/photos/thumb/lips.webp",
       "title": "一点红",
@@ -211,7 +541,7 @@
       "live": ""
     },
     {
-      "id": "p23",
+      "id": "p55",
       "src": "/images/photos/selfie.jpg",
       "thumb": "/images/photos/thumb/selfie.webp",
       "title": "此刻",
@@ -221,7 +551,7 @@
       "live": "/images/photos/0715d92c-d024-40d1-b69f-e90f10c40998.mov"
     },
     {
-      "id": "p24",
+      "id": "p56",
       "src": "/images/photos/pig.jpg",
       "thumb": "/images/photos/thumb/pig.webp",
       "title": "小猪",
@@ -231,7 +561,7 @@
       "live": ""
     },
     {
-      "id": "p25",
+      "id": "p57",
       "src": "/images/photos/cosplay.jpg",
       "thumb": "/images/photos/thumb/cosplay.webp",
       "title": "光影里的角色",
@@ -241,7 +571,7 @@
       "live": ""
     },
     {
-      "id": "p26",
+      "id": "p58",
       "src": "/images/photos/building.jpg",
       "thumb": "/images/photos/thumb/building.webp",
       "title": "街角",
@@ -251,7 +581,7 @@
       "live": "/images/photos/e3a8d1b8-134e-4262-9ff7-6628c213bbb7.mov"
     },
     {
-      "id": "p27",
+      "id": "p59",
       "src": "/images/photos/portrait.jpg",
       "thumb": "/images/photos/thumb/portrait.webp",
       "title": "夜晚的肖像",
@@ -261,7 +591,97 @@
       "live": ""
     },
     {
-      "id": "p28",
+      "id": "p60",
+      "src": "/images/photos/noodles.jpg",
+      "thumb": "/images/photos/thumb/noodles.webp",
+      "title": "一碗面",
+      "place": "简单的快乐",
+      "date": "2025 冬",
+      "iso": "2025-12",
+      "live": ""
+    },
+    {
+      "id": "p61",
+      "src": "/images/photos/campus-path.jpg",
+      "thumb": "/images/photos/thumb/campus-path.webp",
+      "title": "林荫小道",
+      "place": "阳光穿过树叶",
+      "date": "2025 冬",
+      "iso": "2025-12",
+      "live": ""
+    },
+    {
+      "id": "p62",
+      "src": "/images/photos/pavilion.jpg",
+      "thumb": "/images/photos/thumb/pavilion.webp",
+      "title": "小亭子",
+      "place": "午后的木廊",
+      "date": "2025 冬",
+      "iso": "2025-12",
+      "live": ""
+    },
+    {
+      "id": "p63",
+      "src": "/images/photos/sunlit-road.jpg",
+      "thumb": "/images/photos/thumb/sunlit-road.webp",
+      "title": "洒满阳光的路",
+      "place": "归途",
+      "date": "2025 冬",
+      "iso": "2025-12",
+      "live": ""
+    },
+    {
+      "id": "p64",
+      "src": "/images/photos/branches.jpg",
+      "thumb": "/images/photos/thumb/branches.webp",
+      "title": "枝桠",
+      "place": "逆光的树",
+      "date": "2025 冬",
+      "iso": "2025-12",
+      "live": ""
+    },
+    {
+      "id": "p65",
+      "src": "/images/photos/white-building.jpg",
+      "thumb": "/images/photos/thumb/white-building.webp",
+      "title": "白色建筑",
+      "place": "安静的楼",
+      "date": "2025 冬",
+      "iso": "2025-12",
+      "live": ""
+    },
+    {
+      "id": "p66",
+      "src": "/images/photos/live-noodles-cover.jpg",
+      "thumb": "/images/photos/thumb/live-noodles-cover.webp",
+      "title": "拌面",
+      "place": "舌尖的记忆",
+      "date": "2025 冬",
+      "iso": "2025-12",
+      "live": "/images/photos/live-noodles.mov"
+    },
+    {
+      "id": "p67",
+      "src": "/images/photos/wires.jpg",
+      "thumb": "/images/photos/thumb/wires.webp",
+      "title": "电线与天",
+      "place": "抬头即是风景",
+      "date": "2025 秋",
+      "iso": "2025-11",
+      "live": ""
+    },
+    {
+      "id": "p68",
+      "src": "/images/photos/ferris-wheel.jpg",
+      "thumb": "/images/photos/thumb/ferris-wheel.webp",
+      "title": "摩天轮",
+      "place": "城市游乐场",
+      "date": "2025 秋",
+      "iso": "2025-11",
+      "live": ""
+    },
+    {
+      "id": "p69",
       "src": "/images/photos/stream.jpg",
       "thumb": "/images/photos/thumb/stream.webp",
       "title": "溪畔",
@@ -271,7 +691,7 @@
       "live": "/images/photos/6f784649-1264-481d-8654-77f1486414a9.mov"
     },
     {
-      "id": "p29",
+      "id": "p70",
       "src": "/images/photos/roots.jpg",
       "thumb": "/images/photos/thumb/roots.webp",
       "title": "树与之",
@@ -281,7 +701,7 @@
       "live": "/images/photos/5dfba00c-cc4b-4709-bfc1-4ee7a2dcdbba.mov"
     },
     {
-      "id": "p30",
+      "id": "p71",
       "src": "/images/photos/ginkgo.jpg",
       "thumb": "/images/photos/thumb/ginkgo.webp",
       "title": "一碗秋色",
@@ -291,7 +711,7 @@
       "live": "/images/photos/dccbde7c-4451-408e-81b2-24a1fe63267c.mov"
     },
     {
-      "id": "p31",
+      "id": "p72",
       "src": "/images/photos/autumn.jpg",
       "thumb": "/images/photos/thumb/autumn.webp",
       "title": "秋日公园",
@@ -299,16 +719,6 @@
       "date": "2025 秋",
       "iso": "2025-10",
       "live": "/images/photos/41a17f03-c857-43a7-8fdc-0c286ed35981.mov"
-    },
-    {
-      "id": "p05",
-      "src": "/images/photos/talk.jpg",
-      "thumb": "/images/photos/thumb/talk.webp",
-      "title": "台上",
-      "place": "一次分享",
-      "date": "2026 春",
-      "iso": "2026-04",
-      "live": ""
     }
   ]
 }
