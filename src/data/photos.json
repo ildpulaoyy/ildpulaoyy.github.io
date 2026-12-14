@@ -191,26 +191,6 @@
       "live": "/images/photos/live-opt/live-shop.mp4"
     },
     {
-      "id": "p21",
-      "src": "/images/photos/live-bike-cover.jpg",
-      "thumb": "/images/photos/thumb/live-bike-cover.webp",
-      "title": "电动车",
-      "place": "停放的日常",
-      "date": "2026 夏",
-      "iso": "2026-07",
-      "live": "/images/photos/live-opt/live-bike.mp4"
-    },
-    {
-      "id": "p23",
-      "src": "/images/photos/live-sky-cover.jpg",
-      "thumb": "/images/photos/thumb/live-sky-cover.webp",
-      "title": "那片蓝",
-      "place": "云与天",
-      "date": "2026 春",
-      "iso": "2026-05",
-      "live": "/images/photos/live-opt/live-sky.mp4"
-    },
-    {
       "id": "p24",
       "src": "/images/photos/live-hill-cover.jpg",
       "thumb": "/images/photos/thumb/live-hill-cover.webp",
@@ -428,7 +408,7 @@
       "place": "相聚的时刻",
       "date": "2026 春",
       "iso": "2026-03",
-      "live": ""
+      "live": "/images/photos/live-opt/live-food2.mp4"
     },
     {
       "id": "p50",
@@ -438,7 +418,7 @@
       "place": "分享的滋味",
       "date": "2026 春",
       "iso": "2026-03",
-      "live": ""
+      "live": "/images/photos/live-opt/live-food1.mp4"
     },
     {
       "id": "p51",
@@ -449,26 +429,6 @@
       "date": "2026 春",
       "iso": "2026-03",
       "live": "/images/photos/live-opt/live-sand.mp4"
-    },
-    {
-      "id": "p52",
-      "src": "/images/photos/live-food1-cover.jpg",
-      "thumb": "/images/photos/thumb/live-food1-cover.webp",
-      "title": "美食时刻",
-      "place": "一桌好菜",
-      "date": "2026 春",
-      "iso": "2026-03",
-      "live": "/images/photos/live-opt/live-food1.mp4"
-    },
-    {
-      "id": "p53",
-      "src": "/images/photos/live-food2-cover.jpg",
-      "thumb": "/images/photos/thumb/live-food2-cover.webp",
-      "title": "大快朵颐",
-      "place": "丰盛的一餐",
-      "date": "2026 春",
-      "iso": "2026-03",
-      "live": "/images/photos/live-opt/live-food2.mp4"
     },
     {
       "id": "p54",
@@ -508,7 +468,7 @@
       "place": "简单的快乐",
       "date": "2025 冬",
       "iso": "2025-12",
-      "live": ""
+      "live": "/images/photos/live-opt/live-noodles.mp4"
     },
     {
       "id": "p61",
@@ -561,16 +521,6 @@
       "live": ""
     },
     {
-      "id": "p66",
-      "src": "/images/photos/live-noodles-cover.jpg",
-      "thumb": "/images/photos/thumb/live-noodles-cover.webp",
-      "title": "拌面",
-      "place": "舌尖的记忆",
-      "date": "2025 冬",
-      "iso": "2025-12",
-      "live": "/images/photos/live-opt/live-noodles.mp4"
-    },
-    {
       "id": "p67",
       "src": "/images/photos/wires.jpg",
       "thumb": "/images/photos/thumb/wires.webp",
@@ -578,7 +528,7 @@
       "place": "抬头即是风景",
       "date": "2025 秋",
       "iso": "2025-11",
-      "live": ""
+      "live": "/images/photos/live-opt/live-sky.mp4"
     },
     {
       "id": "p68",
@@ -588,7 +538,7 @@
       "place": "城市游乐场",
       "date": "2025 秋",
       "iso": "2025-11",
-      "live": ""
+      "live": "/images/photos/live-opt/live-bike.mp4"
     },
     {
       "id": "p69",
