@@ -125,6 +125,7 @@ const liveCount = photos.filter(p => !!p.live).length;
     lbVideo.removeAttribute("poster");
     lbVideo.load();
     lbVideo.hidden = true;
+    lbVideo.classList.remove("is-visible");
     liveMode = false;
     lbLiveToggle.classList.remove("is-playing", "is-loading");
     lbLiveToggle.setAttribute("aria-pressed", "false");
@@ -181,6 +182,7 @@ const liveCount = photos.filter(p => !!p.live).length;
     clearLiveTimer();
     lbVideo.pause();
     lbVideo.hidden = true;
+    lbVideo.classList.remove("is-visible");
     lbImg.hidden = false;
     liveMode = false;
     lbLiveToggle.classList.remove("is-playing", "is-loading");
@@ -196,18 +198,21 @@ const liveCount = photos.filter(p => !!p.live).length;
       lbVideo.setAttribute("src", live);
       lbVideo.load();
     }
+    // 关键：必须把 video 显示出来，否则浏览器不渲染帧，永远看不到画面
+    lbVideo.hidden = false;
+    lbVideo.classList.remove("is-visible");
     liveMode = true;
     lbLiveToggle.classList.add("is-playing");
     lbLiveToggle.setAttribute("aria-pressed", "true");
     lbLiveToggle.setAttribute("aria-label", "停止播放 Live Photo");
-    // 静图先留着，等视频真正开始播再切换，避免中间出现黑屏
+    // 静图先留着盖在下面，等首帧真的出来再把视频淡入
     if (lbVideo.readyState < 3) lbLiveToggle.classList.add("is-loading");
     lbVideo.play().catch(() => {});
     // 兜底：网络极差或解码失败时不要一直转圈，退回静图
     clearLiveTimer();
     liveTimer = window.setTimeout(() => {
       if (liveMode && lbVideo.readyState < 3) stopLive();
-    }, 8000);
+    }, 15000);
   }
 
   lbLiveToggle?.addEventListener("click", (e) => {
@@ -220,6 +225,7 @@ const liveCount = photos.filter(p => !!p.live).length;
   // 视频真正开始播放时才隐藏静图（首帧就位，观感接近 iCloud）
   lbVideo.addEventListener("playing", () => {
     clearLiveTimer();
+    lbVideo.classList.add("is-visible");
     lbImg.hidden = true;
     lbLiveToggle.classList.remove("is-loading");
   });
@@ -307,8 +313,10 @@ const liveCount = photos.filter(p => !!p.live).length;
 .lightbox { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 40px; background: rgba(0,0,0,.92); backdrop-filter: blur(20px); animation: apple-fade-in .25s ease both; }
 .lightbox[hidden] { display: none; }
 .lb-figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: min(90vw, 1100px); max-height: 100%; }
-.lb-media img, .lb-media video { max-width: 100%; max-height: 74vh; object-fit: contain; border-radius: 12px; display: block; }
-.lb-media video { background: #000; }
+.lb-media { position: relative; display: grid; place-items: center; }
+.lb-media img, .lb-media video { grid-area: 1 / 1; max-width: 100%; max-height: 74vh; object-fit: contain; border-radius: 12px; display: block; }
+.lb-media video { background: #000; opacity: 0; transition: opacity .18s ease; }
+.lb-media video.is-visible { opacity: 1; }
 .lb-figure figcaption { display: flex; flex-direction: column; align-items: center; gap: 5px; color: #fff; text-align: center; }
 .lb-figure figcaption strong { font-size: 17px; font-weight: 600; }
 .lb-figure figcaption > span { font-size: 12px; color: rgba(255,255,255,.65); }
