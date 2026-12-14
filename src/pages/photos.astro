@@ -226,8 +226,9 @@ const liveCount = photos.filter(p => !!p.live).length;
   lbVideo.addEventListener("playing", () => {
     clearLiveTimer();
     lbVideo.classList.add("is-visible");
-    lbImg.hidden = true;
     lbLiveToggle.classList.remove("is-loading");
+    // 等淡入完成再撤掉静图，避免中间出现一瞬间空白
+    window.setTimeout(() => { if (liveMode) lbImg.hidden = true; }, 220);
   });
   lbVideo.addEventListener("waiting", () => {
     if (liveMode) lbLiveToggle.classList.add("is-loading");
