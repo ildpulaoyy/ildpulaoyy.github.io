@@ -273,3 +273,17 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* ---------- Apple 实况照片标志（同心圆：外环 + 虚线环 + 圆心） ---------- */
+.kai-live { display: block; flex: none; width: 1.45em; height: 1.45em; overflow: visible; }
+.kai-live circle { fill: none; stroke: currentColor; stroke-width: 1.85; }
+.kai-live .kl-dash { stroke-dasharray: 2.2 2.5; stroke-linecap: round; transform-box: view-box; transform-origin: center; }
+.kai-live .kl-core { fill: currentColor; stroke: none; }
+@keyframes kai-live-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .kai-live .kl-dash { animation: none !important; } }
+
+/* ---------- 摄影墙海报页：整页暖白纸色 ---------- */
+body.poster-body { background: #f2f1ed; }
+@media (max-width: 760px) {
+  body.poster-body .kai-topbar { background: rgba(242, 241, 237, .94); border-bottom: 1px dotted rgba(25, 37, 170, .45); }
+}

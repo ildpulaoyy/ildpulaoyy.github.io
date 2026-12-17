@@ -1,0 +1,18 @@
+---
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size, class: className } = Astro.props;
+---
+<svg
+  class:list={["kai-live", className]}
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+  style={size ? `width:${size}px;height:${size}px` : undefined}
+>
+  <circle class="kl-outer" cx="12" cy="12" r="9.5" />
+  <circle class="kl-dash" cx="12" cy="12" r="5.7" />
+  <circle class="kl-core" cx="12" cy="12" r="2.15" />
+</svg>

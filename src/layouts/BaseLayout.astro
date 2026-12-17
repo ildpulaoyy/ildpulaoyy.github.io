@@ -15,8 +15,9 @@ interface Props {
   subtitle?: string;
   home?: boolean;
   article?: boolean;
+  bodyClass?: string;
 }
-const { title, description = siteInfo.description, bigTitle, kicker, heroTitle, subtitle, home = false, article = false } = Astro.props;
+const { title, description = siteInfo.description, bigTitle, kicker, heroTitle, subtitle, home = false, article = false, bodyClass } = Astro.props;
 const posts = (await getPosts()).map(summarize);
 const pageTitle = title ? `${title} · ${siteInfo.title}` : `${siteInfo.title} · 记录热爱与日常`;
 const canonical = new URL(Astro.url.pathname, siteInfo.url);
@@ -43,7 +44,7 @@ const canonical = new URL(Astro.url.pathname, siteInfo.url);
     <title>{pageTitle}</title>
     <script is:inline>document.documentElement.classList.add("kai-pre");</script>
   </head>
-  <body>
+  <body class={bodyClass}>
     <a class="skip-link" href="#main-content">跳到正文</a>
     <KaiHeader />
     <div class="kai-blur" aria-hidden="true"></div>

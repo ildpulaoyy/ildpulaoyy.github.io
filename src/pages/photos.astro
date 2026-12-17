@@ -1,53 +1,92 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import LiveIcon from "../components/kai/LiveIcon.astro";
 import { photos, type Photo } from "../data/photos";
 
 // 按月份分组（时间轴节点）
-type Group = { iso: string; label: string; items: (Photo & { index: number })[] };
+type Group = {
+  iso: string;
+  label: string;
+  en: string;
+  items: (Photo & { index: number; hasLive: boolean })[];
+  liveCount: number;
+};
+const MONTHS_EN = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 const groups: Group[] = [];
 photos.forEach((photo, index) => {
   const iso = (photo.iso || "2026-01").slice(0, 7);
   const [y, m] = iso.split("-");
   const label = `${y} 年 ${Number(m)} 月`;
+  const en = `${MONTHS_EN[Number(m) - 1] || "—"} ${y}`;
   let g = groups.find(x => x.iso === iso);
-  if (!g) { g = { iso, label, items: [] }; groups.push(g); }
-  g.items.push({ ...photo, index });
+  if (!g) { g = { iso, label, en, items: [], liveCount: 0 }; groups.push(g); }
+  g.items.push({ ...photo, index, hasLive: !!photo.live });
+  if (photo.live) g.liveCount++;
 });
 
-// 实况照片数量：只用于顶部统计，不再单独分区展示（否则同一张照片会出现两次）
+// 实况照片数量
 const liveCount = photos.filter(p => !!p.live).length;
+const pad = (n: number) => String(n).padStart(2, "0");
 ---
-<BaseLayout title="摄影墙" description="用镜头收藏平凡日子里的光。青椒的摄影墙。" bigTitle="GALLERY" kicker="THE GALLERY · 光影收藏夹" subtitle="用镜头，收藏平凡日子里的光。一些想留住的瞬间，按快门的时候，风刚好经过。">
-  <div class="photo-page">
-    <header class="photo-head animate-rise">
-      <div class="photo-count"><span class="icon-[lucide--images]" aria-hidden="true"></span> 共 {photos.length} 张 · {groups.length} 个时间点{liveCount > 0 && <span class="pc-live"> · {liveCount} 张实况</span>}</div>
+<BaseLayout title="摄影墙" description="用镜头收藏平凡日子里的光。青椒的摄影墙。" bodyClass="poster-body">
+  <div class="poster">
+    <!-- 海报刊头：点线 + 大字标 + 中英标题行 -->
+    <header class="pm-head animate-rise">
+      <div class="pm-meta">
+        <span>摄影档案 <i>PHOTO ARCHIVE</i></span>
+        <span>VOL.01</span>
+      </div>
+      <div class="pm-rule" aria-hidden="true"></div>
+      <div class="pm-brand">
+        <h1>GALLERY<sup>®</sup></h1>
+        <span class="pm-stamp">©<br />{new Date().getFullYear()}</span>
+      </div>
+      <div class="pm-rule" aria-hidden="true"></div>
+      <div class="pm-lede">
+        <span class="pm-zh">摄影</span>
+        <span class="pm-tags">日常 · 实况 · 光影</span>
+      </div>
     </header>
 
-    <!-- 照片墙：每张照片只出现一次；带实况的右上角有 LIVE 角标，点开可在灯箱里播放 -->
-    <div id="panel-photos">
-    <!-- 时间进度条 -->
-    <nav class="timeline-bar" aria-label="时间轴导航">
-      <div class="timeline-track">
-        {groups.map(g => (
-          <a href={`#t-${g.iso}`} class="timeline-dot" data-iso={g.iso} title={g.label}>
-            <span class="td-label">{g.iso.slice(2)}</span>
-            <span class="td-count">{g.items.length}</span>
+    <!-- 浅蓝导语票根 -->
+    <section class="pm-intro" aria-label="摄影墙简介">
+      <p class="pm-quote">用镜头，收藏平凡日子里的光。<br />按快门的时候，风刚好经过。</p>
+      <div class="pm-stats">
+        <div class="pm-stat"><strong>{pad(photos.length)}</strong><span>FRAMES</span></div>
+        <div class="pm-stat"><strong>{pad(liveCount)}</strong><span>LIVE</span></div>
+        <div class="pm-stat"><strong>{pad(groups.length)}</strong><span>MOMENTS</span></div>
+        <span class="pm-legend"><LiveIcon size={19} /><span>苹果实况标志 · 点开照片后按 LIVE 播放</span></span>
+      </div>
+    </section>
+
+    <!-- 时间轴索引（吸顶） -->
+    <nav class="pg-index" aria-label="时间轴导航">
+      <div class="pg-index-track">
+        {groups.map((g, gi) => (
+          <a href={`#t-${g.iso}`} class="pg-idx-item" data-iso={g.iso} title={g.label}>
+            <span class="pg-idx-iso">{g.iso.slice(2).replace("-", ".")}</span>
+            <span class="pg-idx-n">{pad(g.items.length)}</span>
           </a>
         ))}
       </div>
     </nav>
 
-    <div class="timeline">
-      {groups.map(g => (
-        <section class="tl-group" id={`t-${g.iso}`} data-iso={g.iso}>
-          <div class="tl-marker">
-            <span class="tl-dot"></span>
+    <!-- 海报照片墙：按月份成组，大圆角卡片紧密堆叠 -->
+    <div class="pg-wall">
+      {groups.map((g, gi) => (
+        <section class="pg-group" id={`t-${g.iso}`} data-iso={g.iso}>
+          <header class="pg-group-head">
+            <span class="pg-group-no">{pad(gi + 1)}</span>
             <h2>{g.label}</h2>
-            <span class="tl-count">{g.items.length} 张</span>
-          </div>
-          <div class="tl-photos">
+            <span class="pg-group-en">{g.en}</span>
+            <span class="pg-group-count">
+              {g.liveCount > 0 && <><LiveIcon size={14} /> {g.liveCount} LIVE</>}
+              <i>{g.items.length} 张</i>
+            </span>
+          </header>
+          <div class="pg-grid">
             {g.items.map(p => (
-              <div class="photo-card">
+              <article class="pg-card">
                 <button
                   class="photo-item"
                   data-index={p.index}
@@ -57,31 +96,31 @@ const liveCount = photos.filter(p => !!p.live).length;
                   data-place={p.place || ""}
                   data-date={p.date || ""}
                   data-live={p.live || ""}
-                  aria-label={`查看照片：${p.title}`}
+                  aria-label={`查看照片：${p.title}${p.hasLive ? "（实况）" : ""}`}
                 >
                   <img src={p.thumb || p.src} alt={p.title} loading="lazy" decoding="async" />
-                  <span class="photo-frost" aria-hidden="true"></span>
-                  {p.live && (
-                    <span class="photo-mark" aria-hidden="true">
-                      <svg viewBox="0 0 28 28">
-                        <circle cx="14" cy="14" r="11" />
-                        <circle cx="14" cy="14" r="7.2" />
-                        <circle class="live-core" cx="14" cy="14" r="2.6" />
-                      </svg>
+                  {p.hasLive && (
+                    <span class="live-badge" aria-hidden="true">
+                      <LiveIcon size={15} />
+                      <span class="live-word">LIVE</span>
                     </span>
                   )}
-                  <span class="icon-[lucide--expand] photo-expand" aria-hidden="true"></span>
+                  <span class="pg-shade" aria-hidden="true"></span>
+                  <span class="pg-cap"><strong>{p.title}</strong><span>© {p.date || g.label}</span></span>
                 </button>
-                <div class="photo-caption"><strong>{p.title}</strong><span>© {p.date || g.label}</span></div>
-              </div>
+              </article>
             ))}
           </div>
         </section>
       ))}
     </div>
-    </div><!-- /#panel-photos -->
 
-    <p class="photo-note">每一张照片，都是时间留下的一个小记号。</p>
+    <!-- 海报页脚 -->
+    <footer class="pm-foot">
+      <div class="pm-rule" aria-hidden="true"></div>
+      <p>每一张照片，都是时间留下的一个小记号。</p>
+      <span>Q—J® PHOTO ARCHIVE · {photos.length} FRAMES / {liveCount} LIVE</span>
+    </footer>
   </div>
 
   <!-- 灯箱 -->
@@ -96,11 +135,7 @@ const liveCount = photos.filter(p => !!p.live).length;
       <figcaption><strong id="lb-title"></strong><span id="lb-meta"></span><span class="lb-actions">
         <button class="lb-download" id="lb-download"><span class="icon-[lucide--download]"></span> 保存图片</button>
         <button class="lb-live" id="lb-live-toggle" type="button" hidden aria-label="播放 Live Photo" aria-pressed="false">
-          <svg class="lb-live-icon" viewBox="0 0 28 28" aria-hidden="true">
-            <circle class="lb-live-ring-outer" cx="14" cy="14" r="11" />
-            <circle class="lb-live-ring-mid" cx="14" cy="14" r="7" />
-            <circle class="lb-live-core" cx="14" cy="14" r="2.6" />
-          </svg>
+          <LiveIcon class="lb-live-icon" size={18} />
           <span class="lb-live-text">LIVE</span>
         </button>
       </span><span class="lb-counter" id="lb-counter"></span></figcaption>
@@ -254,15 +289,20 @@ const liveCount = photos.filter(p => !!p.live).length;
     if (e.key === "ArrowRight") show(current + 1);
   });
 
-  // 时间轴进度条：滚动高亮 + 点击平滑跳转
-  const dots = Array.from(document.querySelectorAll<HTMLAnchorElement>(".timeline-dot"));
-  const groupsEls = Array.from(document.querySelectorAll<HTMLElement>(".tl-group"));
+  // 时间轴索引：滚动高亮 + 点击平滑跳转
+  const dots = Array.from(document.querySelectorAll<HTMLAnchorElement>(".pg-idx-item"));
+  const groupsEls = Array.from(document.querySelectorAll<HTMLElement>(".pg-group"));
+  let lastActive = "";
   function updateActive() {
     let activeIso = groupsEls[0]?.dataset.iso;
     for (const g of groupsEls) {
-      if (g.getBoundingClientRect().top < 220) activeIso = g.dataset.iso;
+      if (g.getBoundingClientRect().top < 200) activeIso = g.dataset.iso;
     }
+    if (activeIso === lastActive) return;
+    lastActive = activeIso || "";
     dots.forEach(d => d.classList.toggle("active", d.dataset.iso === activeIso));
+    // 只在高亮切换时把当前月份居中，避免和用户手动横滑打架
+    dots.find(d => d.dataset.iso === activeIso)?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
   }
   window.addEventListener("scroll", updateActive, { passive: true });
   updateActive();
@@ -270,113 +310,142 @@ const liveCount = photos.filter(p => !!p.live).length;
     e.preventDefault();
     document.getElementById(`t-${d.dataset.iso}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
-
-  // 实况照片：在照片墙里点开灯箱后，按 LIVE 按钮播放实况视频（不再单独分区，避免重复）
 </script>
 
 <style>
-.photo-page { max-width: 1080px; margin: 0 auto; padding: 10px 20px 70px; }
-.photo-head { text-align: center; padding: 16px 0 30px; }
-.photo-head .eyebrow { font-size: 11px; }
-.photo-head p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
-.photo-count { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 12px; color: var(--accent); background: var(--accent-soft); padding: 6px 14px; border-radius: 980px; }
+/* ---------- 海报页基座 ---------- */
+.poster { max-width: 1400px; margin: 0 auto; padding: calc(70px + 28px) clamp(12px, 2.2vw, 32px) 8px; color: var(--accent); }
 
-/* 时间进度条 */
-.timeline-bar { position: sticky; top: 86px; z-index: 20; margin: 0 -8px 34px; padding: 12px 16px; background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-radius: 980px; }
-.timeline-track { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-.timeline-track::-webkit-scrollbar { display: none; }
-.timeline-dot { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 12px; border-radius: 14px; color: var(--muted); transition: color .25s, background .25s; min-width: 62px; }
-.timeline-dot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--line); border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--line); transition: background .25s, transform .25s; }
-.timeline-dot:hover { color: var(--text); background: color-mix(in srgb, var(--text) 5%, transparent); }
-.timeline-dot.active { color: var(--accent); }
-.timeline-dot.active::before { background: var(--accent); transform: scale(1.5); box-shadow: 0 0 0 2px var(--accent-soft); }
-.td-label { font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; }
-.td-count { font-size: 9px; opacity: .7; }
+/* 点线：印刷海报式的蓝色圆点线 */
+.pm-rule { height: 2px; background-image: radial-gradient(circle, currentColor 0.95px, transparent 1.05px); background-size: 6px 2px; background-position: 1px 50%; background-repeat: repeat-x; opacity: .74; }
 
-/* 时间轴主体 */
-.timeline { position: relative; padding-left: 130px; }
-.timeline::before { content: ''; position: absolute; left: 78px; top: 8px; bottom: 0; width: 2px; background: linear-gradient(var(--accent), var(--line) 15%, var(--line)); }
-.tl-group { position: relative; margin-bottom: 44px; scroll-margin-top: 130px; }
-.tl-marker { position: absolute; left: -130px; top: 0; width: 112px; text-align: right; }
-.tl-dot { position: absolute; right: -60px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--accent); }
-.tl-marker h2 { margin: 0; font-size: 14px; font-weight: 650; letter-spacing: -.01em; }
-.tl-count { font-size: 10px; color: var(--muted); }
-.tl-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 22px; }
-.photo-card { min-width: 0; }
+/* ---------- 海报刊头 ---------- */
+.pm-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 4px 10px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; line-height: 1; }
+.pm-meta i { font-style: normal; font-weight: 600; opacity: .55; margin-left: 8px; letter-spacing: .14em; }
+.pm-brand { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 12px 4px 12px; }
+.pm-brand h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(68px, 21vw, 208px); line-height: .82; letter-spacing: -.005em; color: var(--accent); text-transform: uppercase; }
+.pm-brand sup { font-family: var(--font-ui); font-size: .15em; font-weight: 800; letter-spacing: 0; vertical-align: top; position: relative; top: .34em; margin-left: .12em; }
+.pm-stamp { flex: none; padding-bottom: 8px; font-size: 11px; font-weight: 700; line-height: 1.5; letter-spacing: .14em; text-align: right; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.pm-lede { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 4px 14px; }
+.pm-zh { font-family: var(--font-ui); font-size: clamp(22px, 6vw, 30px); font-weight: 800; letter-spacing: .03em; line-height: 1; }
+.pm-tags { font-family: var(--font-ui); font-size: clamp(18px, 5.2vw, 28px); font-weight: 800; letter-spacing: .015em; line-height: 1; text-align: right; }
 
-.photo-item { position: relative; overflow: hidden; border: 0; border-radius: 10px; padding: 0; width: 100%; aspect-ratio: 3 / 2; background: var(--card); cursor: zoom-in; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-.photo-item::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; opacity: .28; pointer-events: none; transition: opacity .4s; }
-.photo-item:hover { transform: translateY(-3px); }
-.photo-item:hover::before { opacity: .16; }
-.photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
-.photo-item:hover img { transform: scale(1.3); }
-.photo-frost { position: absolute; inset: auto 0 0 0; height: 30%; z-index: 2; pointer-events: none; -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 100%); mask-image: linear-gradient(to top, #000 10%, transparent 100%); }
-.photo-mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 48px; height: 48px; border-radius: 50%; color: #fff; background: rgba(18, 18, 26, .28); border: 1px solid rgba(255, 255, 255, .55); display: grid; place-items: center; z-index: 3; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 6px 20px rgba(0, 0, 0, .22); transition: background .35s, scale .45s cubic-bezier(.2, .8, .2, 1); }
-.photo-mark svg { width: 24px; height: 24px; overflow: visible; }
-.photo-mark circle { fill: none; stroke: currentColor; stroke-width: 1.7; }
-.photo-mark .live-core { fill: currentColor; stroke: none; }
-.photo-item:hover .photo-mark { background: rgba(18, 18, 26, .42); scale: 1.08; }
-.photo-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 0; }
-.photo-caption strong { font-family: var(--font-display); font-size: clamp(18px, 2vw, 26px); font-weight: 400; letter-spacing: .4px; text-transform: uppercase; color: var(--accent); }
-.photo-caption > span { flex: none; font-family: var(--font-display); font-size: 15px; color: var(--accent); }
-.photo-overlay, .photo-title, .photo-meta { display: none; }
-.photo-expand { position: absolute; bottom: 14px; right: 14px; z-index: 4; width: 22px; height: 22px; display: grid; place-items: center; color: #fff; font-size: 18px; opacity: 0; transform: translateY(6px) scale(.85); transition: opacity .3s, transform .3s; }
-.photo-item:hover .photo-expand { opacity: 1; transform: none; }
-.live-badge { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 3px; padding: 3px 9px; border-radius: 980px; background: rgba(0,0,0,.55); color: #fff; font-size: 10px; font-weight: 600; letter-spacing: .04em; backdrop-filter: blur(6px); }
-.photo-note { text-align: center; color: var(--muted); font-size: 12px; margin: 50px 0 0; }
+/* ---------- 浅蓝导语票根 ---------- */
+.pm-intro { display: flex; flex-direction: column; gap: clamp(16px, 2.4vw, 26px); background: #d1e1f1; border-radius: 18px; padding: clamp(20px, 3.2vw, 42px); margin-bottom: 4px; }
+.pm-quote { margin: 0; font-family: var(--font-ui); font-size: clamp(19px, 2.2vw, 30px); font-weight: 700; line-height: 1.42; letter-spacing: .01em; }
+.pm-stats { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 26px; }
+.pm-stat { display: flex; flex-direction: column; gap: 4px; }
+.pm-stat strong { font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 4.4vw, 62px); line-height: .84; font-variant-numeric: tabular-nums; }
+.pm-stat span { font-size: 10px; font-weight: 700; letter-spacing: .18em; opacity: .8; }
+.pm-legend { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: 7px 14px 7px 10px; border: 1.5px dashed rgba(25, 37, 170, .5); border-radius: 980px; font-size: 11px; font-weight: 600; letter-spacing: .03em; line-height: 1.2; }
 
-/* 灯箱 */
-.lightbox { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 40px; background: rgba(0,0,0,.92); backdrop-filter: blur(20px); animation: apple-fade-in .25s ease both; }
+/* ---------- 吸顶时间轴索引 ---------- */
+.pg-index { position: sticky; top: 70px; z-index: 21; margin: 16px -4px 2px; background: rgba(242, 241, 237, .9); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); border-bottom: 1px dotted rgba(25, 37, 170, .55); }
+.pg-index-track { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: 8px 4px; }
+.pg-index-track::-webkit-scrollbar { display: none; }
+.pg-idx-item { flex: 1 0 auto; display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 13px; border-radius: 980px; color: var(--accent); opacity: .55; transition: opacity .25s, background .25s, color .25s; }
+.pg-idx-iso { font-size: 12px; font-weight: 700; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.pg-idx-n { font-size: 9px; font-weight: 700; opacity: .78; font-variant-numeric: tabular-nums; }
+.pg-idx-item:hover { opacity: 1; }
+.pg-idx-item.active { opacity: 1; background: var(--accent); color: #fff; }
+
+/* ---------- 月份组头 ---------- */
+.pg-wall { display: flex; flex-direction: column; }
+.pg-group { padding-top: 6px; scroll-margin-top: calc(70px + 58px); }
+.pg-group-head { display: flex; align-items: baseline; gap: 10px; padding: 14px 4px 12px; }
+.pg-group-no { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.4vw, 46px); line-height: .78; }
+.pg-group-head h2 { margin: 0; font-size: clamp(15px, 1.5vw, 19px); font-weight: 800; letter-spacing: .03em; white-space: nowrap; }
+.pg-group-en { font-size: 10px; font-weight: 700; letter-spacing: .18em; opacity: .55; white-space: nowrap; }
+.pg-group-count { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; letter-spacing: .05em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pg-group-count i { font-style: normal; font-weight: 600; opacity: .62; margin-left: 3px; }
+
+/* ---------- 海报照片卡 ---------- */
+.pg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pg-card { min-width: 0; }
+.photo-item { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; border: 0; padding: 0; overflow: hidden; border-radius: 18px; background: #d1e1f1; cursor: zoom-in; isolation: isolate; }
+.photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.001); transition: transform 1.15s cubic-bezier(.2, .8, .2, 1); }
+
+/* 实况标志：苹果 Live Photo 角标（左上角磨砂胶囊） */
+.live-badge { position: absolute; top: 12px; left: 12px; z-index: 3; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px 5px 7px; border-radius: 980px; background: rgba(12, 14, 34, .42); color: #fff; line-height: 1; -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .32), 0 4px 14px rgba(10, 12, 40, .16); transition: background .3s, scale .4s cubic-bezier(.2, .8, .2, 1); }
+.live-word { font-family: var(--font-ui); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.photo-item:hover .live-badge { background: rgba(12, 14, 34, .56); scale: 1.04; }
+:global(.photo-item:hover .live-badge .kl-dash) { animation: kai-live-spin 3.6s linear infinite; }
+
+/* 悬停：底部渐变 + 标题上浮 */
+.pg-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(10, 12, 34, .66) 0%, rgba(10, 12, 34, .22) 24%, transparent 46%); opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+.pg-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 16px 16px 14px; color: #fff; text-align: left; opacity: 0; translate: 0 8px; transition: opacity .35s ease, translate .45s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.pg-cap strong { font-size: 15px; font-weight: 600; letter-spacing: .01em; line-height: 1.3; }
+.pg-cap > span { flex: none; font-size: 11px; font-weight: 600; letter-spacing: .06em; opacity: .82; white-space: nowrap; }
+@media (hover: hover) {
+  .photo-item:hover img { transform: scale(1.055); }
+  .photo-item:hover .pg-shade { opacity: 1; }
+  .photo-item:hover .pg-cap { opacity: 1; translate: 0 0; }
+}
+
+/* ---------- 页脚 ---------- */
+.pm-foot { margin-top: 46px; padding: 0 4px 36px; text-align: center; }
+.pm-foot .pm-rule { margin-bottom: 20px; }
+.pm-foot p { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .05em; }
+.pm-foot > span { display: block; font-size: 10px; font-weight: 700; letter-spacing: .18em; opacity: .55; text-transform: uppercase; }
+
+/* ---------- 灯箱 ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 40px; background: rgba(8, 9, 22, .92); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); animation: apple-fade-in .25s ease both; }
 .lightbox[hidden] { display: none; }
 .lb-figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: min(90vw, 1100px); max-height: 100%; }
 .lb-media { position: relative; display: grid; place-items: center; }
-.lb-media img, .lb-media video { grid-area: 1 / 1; max-width: 100%; max-height: 74vh; object-fit: contain; border-radius: 12px; display: block; }
+.lb-media img, .lb-media video { grid-area: 1 / 1; max-width: 100%; max-height: 74vh; object-fit: contain; border-radius: 16px; display: block; }
 .lb-media video { background: #000; opacity: 0; transition: opacity .18s ease; }
 .lb-media video.is-visible { opacity: 1; }
 .lb-figure figcaption { display: flex; flex-direction: column; align-items: center; gap: 5px; color: #fff; text-align: center; }
 .lb-figure figcaption strong { font-size: 17px; font-weight: 600; }
-.lb-figure figcaption > span { font-size: 12px; color: rgba(255,255,255,.65); }
+.lb-figure figcaption > span { font-size: 12px; color: rgba(255, 255, 255, .65); }
 .lb-actions { display: flex; gap: 8px; margin-top: 4px; }
-.lb-download, .lb-live { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border: 1px solid rgba(255,255,255,.25); border-radius: 980px; background: rgba(255,255,255,.12); color: #fff; font-size: 12px; text-decoration: none; transition: background .2s, transform .2s, border-color .2s, color .2s; cursor: pointer; }
-.lb-download:hover, .lb-live:hover { background: rgba(255,255,255,.24); transform: translateY(-2px); }
-
-/* iCloud 风格 Live Photo 按钮 */
-.lb-live { gap: 7px; padding: 5px 14px 5px 9px; font-weight: 600; letter-spacing: .06em; }
+.lb-download, .lb-live { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 980px; background: rgba(255, 255, 255, .12); color: #fff; font-size: 12px; text-decoration: none; transition: background .2s, transform .2s, border-color .2s, color .2s; cursor: pointer; }
+.lb-download:hover, .lb-live:hover { background: rgba(255, 255, 255, .24); transform: translateY(-2px); }
+.lb-live { gap: 7px; padding: 6px 14px 6px 10px; font-weight: 700; letter-spacing: .1em; }
 .lb-live[hidden] { display: none; }
-.lb-live-icon { width: 20px; height: 20px; overflow: visible; }
-.lb-live-icon circle { transform-origin: 14px 14px; transition: stroke .25s, fill .25s, opacity .25s; }
-.lb-live-ring-outer { fill: none; stroke: currentColor; stroke-width: 1.6; opacity: .9; }
-.lb-live-ring-mid { fill: none; stroke: currentColor; stroke-width: 1.6; opacity: .6; }
-.lb-live-core { fill: currentColor; }
-.lb-live.is-playing { background: rgba(255,255,255,.92); border-color: #fff; color: #111; }
-.lb-live.is-playing .lb-live-icon { animation: live-spin 3.2s linear infinite; }
-.lb-live.is-playing .lb-live-ring-outer { stroke: #ff9f0a; animation: live-pulse 1.4s ease-in-out infinite; }
-.lb-live.is-loading .lb-live-icon { animation: live-spin .9s linear infinite; }
-.lb-live.is-loading .lb-live-ring-mid { opacity: .25; }
-.lb-live.is-playing .lb-live-ring-mid { stroke: #ff375f; animation: live-pulse 1.4s ease-in-out infinite .2s; }
-.lb-live.is-playing .lb-live-core { fill: #ff2d55; }
-@keyframes live-spin { to { transform: rotate(360deg); } }
-@keyframes live-pulse { 0%, 100% { opacity: .45; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.1); } }
+.lb-live.is-playing { background: #fff; border-color: #fff; color: #12121a; }
+.lb-live.is-playing :global(.kl-dash) { animation: kai-live-spin 3s linear infinite; }
+.lb-live.is-loading :global(.kl-dash) { animation: kai-live-spin .9s linear infinite; }
 .lb-counter { font-variant-numeric: tabular-nums; margin-top: 2px; }
-.lb-close, .lb-nav { flex-shrink: 0; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; font-size: 21px; transition: background .2s, transform .2s; }
+.lb-close, .lb-nav { flex-shrink: 0; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .22); border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; font-size: 21px; transition: background .2s, transform .2s; }
 .lb-close { position: absolute; top: 22px; right: 24px; }
-.lb-close:hover, .lb-nav:hover { background: rgba(255,255,255,.22); transform: scale(1.08); }
-@media (max-width: 900px) { .tl-photos { grid-template-columns: repeat(2, 1fr); } }
+.lb-close:hover, .lb-nav:hover { background: rgba(255, 255, 255, .22); transform: scale(1.08); }
+
+/* ---------- 自适应 ---------- */
+@media (max-width: 900px) {
+  .pg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .photo-item { border-radius: 16px; }
+}
 @media (max-width: 640px) {
-  .photo-page { padding: 6px 14px 50px; }
-  .timeline-bar { top: calc(70px + env(safe-area-inset-top, 0px)); margin: 0 -14px 26px; padding: 10px 12px; border-radius: 16px; background: rgba(245, 243, 239, .94); }
-  .tl-group { scroll-margin-top: calc(176px + env(safe-area-inset-top, 0px)); }
-  .timeline { padding-left: 0; }
-  .timeline::before { left: 8px; }
-  .tl-marker { position: static; width: auto; text-align: left; margin: 0 0 12px 26px; }
-  .tl-dot { left: -26px; right: auto; top: 3px; }
-  .tl-photos { grid-template-columns: repeat(2, 1fr); gap: 24px 10px; }
-  .photo-caption strong { font-size: 12px; }
-  .photo-caption > span { font-size: 9px; }
-  .photo-mark { width: 38px; height: 38px; }
-  .photo-mark svg { width: 19px; height: 19px; }
-  .photo-expand { display: none; }
-  .lightbox { padding: 16px; gap: 8px; }
+  .poster { padding: calc(62px + env(safe-area-inset-top, 0px) + 10px) 10px 4px; }
+  .pm-rule { background-size: 5px 2px; background-image: radial-gradient(circle, currentColor 0.85px, transparent 0.95px); }
+  .pm-meta { font-size: 10px; padding: 0 4px 8px; letter-spacing: .14em; }
+  .pm-brand { padding: 9px 4px 10px; gap: 10px; }
+  .pm-brand h1 { font-size: clamp(64px, 21.5vw, 110px); }
+  .pm-stamp { font-size: 10px; padding-bottom: 5px; }
+  .pm-lede { padding: 10px 4px 12px; }
+  .pm-zh { font-size: 21px; }
+  .pm-tags { font-size: 18px; }
+  .pm-intro { border-radius: 14px; padding: 18px 16px; gap: 16px; }
+  .pm-quote { font-size: 18px; line-height: 1.45; }
+  .pm-stats { gap: 14px 24px; }
+  .pm-stat strong { font-size: 36px; }
+  .pm-legend { margin-left: 0; font-size: 10px; padding: 6px 12px 6px 9px; }
+  .pg-index { top: calc(62px + env(safe-area-inset-top, 0px)); margin: 12px -4px 0; }
+  .pg-index-track { padding: 7px 4px; }
+  .pg-idx-item { padding: 6px 11px; }
+  .pg-group { scroll-margin-top: calc(62px + env(safe-area-inset-top, 0px) + 56px); }
+  .pg-group-head { padding: 14px 4px 10px; gap: 8px; }
+  .pg-group-no { font-size: 32px; }
+  .pg-group-head h2 { font-size: 15px; }
+  .pg-group-en { font-size: 9px; }
+  .pg-group-count { font-size: 10px; }
+  .pg-grid { grid-template-columns: 1fr; gap: 10px; }
+  .photo-item { border-radius: 16px; }
+  .live-badge { top: 12px; left: 12px; }
+  .pm-foot { margin-top: 34px; padding-bottom: 30px; }
+  .lightbox { padding: 14px; gap: 8px; }
   .lb-media img, .lb-media video { max-height: 70vh; }
   .lb-nav { width: 36px; height: 36px; font-size: 17px; }
 }

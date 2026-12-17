@@ -266,6 +266,16 @@ function initScrollFx() {
     gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
   });
 
+  // 摄影墙海报卡片：滚到视口时成批上浮
+  const pgCards = gsap.utils.toArray<HTMLElement>(".pg-card");
+  if (pgCards.length && !reduce()) {
+    gsap.set(pgCards, { y: 34, opacity: 0 });
+    ScrollTrigger.batch(pgCards, {
+      start: "top 94%",
+      onEnter: (batch) => gsap.to(batch, { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, ease: "power3.out", overwrite: true }),
+    });
+  }
+
   // 页脚大字入场
   const ft = document.querySelector<HTMLElement>(".kai-footer-title");
   if (ft) {

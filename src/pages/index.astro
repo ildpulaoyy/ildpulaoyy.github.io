@@ -4,6 +4,7 @@ import { getPosts, summarize } from "../lib/posts";
 import { photos } from "../data/photos";
 import { personalInfo } from "../config";
 import { withBase } from "../lib/urls";
+import LiveIcon from "../components/kai/LiveIcon.astro";
 const posts = (await getPosts()).map(summarize);
 const latest = posts.slice(0, 5);
 const gallery = photos.slice(0, 6);
@@ -102,13 +103,7 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
           <a class="kw-card" href={withBase(`/posts/${post.id}/`)} data-tilt>
             <div class="kw-cover">
               <img src={cover?.src || cover?.thumb || withBase("/images/hero.webp")} alt={post.title} loading="lazy" decoding="async" />
-              <span class="kw-mark" aria-hidden="true">
-                <svg viewBox="0 0 28 28">
-                  <circle cx="14" cy="14" r="11" />
-                  <circle cx="14" cy="14" r="7.2" />
-                  <circle class="live-core" cx="14" cy="14" r="2.6" />
-                </svg>
-              </span>
+              <span class="kw-mark" aria-hidden="true"><LiveIcon size={34} /></span>
             </div>
             <div class="kw-meta"><h3>{post.title}</h3><span>© {post.date.slice(0, 4)}</span></div>
           </a>
@@ -194,10 +189,8 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
 .kw-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
 .kw-card:hover .kw-cover img { transform: scale(1.06); }
 .kw-mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 66px; height: 66px; border-radius: 50%; background: rgba(245, 243, 239, .92); color: var(--accent); display: grid; place-items: center; box-shadow: 0 8px 30px rgba(0,0,0,.12); z-index: 2; transition: scale .45s cubic-bezier(.2, .8, .2, 1); }
-.kw-mark svg { width: 32px; height: 32px; overflow: visible; }
-.kw-mark circle { fill: none; stroke: currentColor; stroke-width: 1.7; }
-.kw-mark .live-core { fill: currentColor; stroke: none; }
 .kw-card:hover .kw-mark { scale: 1.08; }
+.kw-card:hover .kw-mark :global(.kl-dash) { animation: kai-live-spin 3.6s linear infinite; }
 .kw-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin: 14px 0 0; }
 .kw-meta h3 { margin: 0; font-size: clamp(20px, 2.4vw, 32px); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; text-transform: uppercase; color: var(--accent); }
 .kw-meta > span { flex: none; font-size: 12px; font-weight: 600; color: var(--muted); }
@@ -241,6 +234,5 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
   .kw-card:nth-child(3), .kw-card:nth-child(4), .kw-card:nth-child(5) { grid-column: auto; }
   .kw-cover { aspect-ratio: 4 / 3; }
   .kw-mark { width: 54px; height: 54px; }
-  .kw-mark svg { width: 26px; height: 26px; }
 }
 </style>
