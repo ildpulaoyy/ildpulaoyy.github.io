@@ -205,7 +205,17 @@ function initScrollFx() {
     gsap.to(chars, { yPercent: 0, duration: 0.6, ease: "power4.out", stagger: 0.035, scrollTrigger: { trigger: el, start: "top 92%", once: true } });
   });
 
-  // 文章卡片：遮罩揭开 + 模糊消散 + 文字上浮
+  // 文章列表卡片：逐个上浮 + 封面揭开
+  gsap.utils.toArray<HTMLElement>(".post-feed .post-card").forEach((card, i) => {
+    gsap.from(card, { y: 34, opacity: 0, duration: 0.8, delay: (i % 4) * 0.06, ease: "power3.out", scrollTrigger: { trigger: card, start: "top 92%", once: true } });
+    const cover = card.querySelector<HTMLElement>(".cover-link");
+    if (cover) gsap.fromTo(cover, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: card, start: "top 92%", once: true } });
+  });
+  gsap.utils.toArray<HTMLElement>(".post-feed .archive-intro, .post-feed .feed-tabs").forEach((el) => {
+    gsap.from(el, { y: 24, opacity: 0, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 94%", once: true } });
+  });
+
+  // 文章列表卡片上方标题微动
   gsap.utils.toArray<HTMLElement>(".kw-card").forEach((card) => {
     const cover = card.querySelector<HTMLElement>(".kw-cover");
     const img = card.querySelector<HTMLElement>(".kw-cover img");

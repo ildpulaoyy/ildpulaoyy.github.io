@@ -84,7 +84,7 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
     </div>
   </section>
 
-  <div class="kai-rounder" aria-hidden="true"><div class="kai-rounder-circle" style="background:var(--accent)"></div></div>
+  <div class="kai-rounder kai-rounder-blue" aria-hidden="true"><div class="kai-rounder-circle"></div></div>
 
   <!-- 作品 / 最新文章 -->
   <section class="kai-work shell">
@@ -156,6 +156,9 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
 
 .kai-rounder { position: relative; height: var(--curve, 100px); overflow: hidden; pointer-events: none; }
 .kai-rounder-circle { position: absolute; left: 50%; top: 0; width: 140%; height: 240px; transform: translateX(-50%); border-radius: 50%; background: var(--paper); }
+.kai-rounder:not(.kai-rounder-blue) { background: var(--bg); }
+.kai-rounder-blue { background: var(--accent); }
+.kai-rounder-blue .kai-rounder-circle { background: var(--paper); top: 0; }
 
 .kai-intro { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 7vw; align-items: center; background: var(--paper); padding-top: 70px; padding-bottom: 90px; }
 .intro-copy .eyebrow { display: block; margin-bottom: 30px; }

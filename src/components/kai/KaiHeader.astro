@@ -42,11 +42,16 @@ const links = [
 </div>
 
 <script>
+  import { gsap } from "gsap";
   (() => {
     const topbar = document.getElementById("kai-topbar");
     const burger = document.getElementById("kai-burger");
     const menu = document.getElementById("kai-menu");
     if (!topbar || !burger || !menu) return;
+    const panel = menu.querySelector<HTMLElement>(".kai-menu-panel");
+    const items = [...menu.querySelectorAll<HTMLElement>(".kai-menu-nav a, .kai-menu-foot")];
+    gsap.set(panel, { x: 0, xPercent: 100 });
+    gsap.set(items, { x: 60, opacity: 0 });
     const setOpen = (open: boolean) => {
       menu.classList.toggle("is-open", open);
       topbar.classList.toggle("is-menu-open", open);
@@ -54,7 +59,12 @@ const links = [
       menu.setAttribute("aria-hidden", String(!open));
       burger.setAttribute("aria-expanded", String(open));
       burger.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
-      document.querySelector(".kai-burger-text")!.textContent = open ? "Close" : "Menu";
+      const label = document.querySelector(".kai-burger-text");
+      if (label) label.textContent = open ? "Close" : "Menu";
+      if (!panel) return;
+      gsap.killTweensOf([panel, ...items]);
+      gsap.to(panel, { xPercent: open ? 0 : 100, duration: open ? 0.62 : 0.5, ease: "power3.inOut" });
+      gsap.to(items, { x: 0, opacity: open ? 1 : 0, duration: open ? 0.42 : 0.22, stagger: open ? 0.055 : 0, delay: open ? 0.22 : 0, ease: "power3.out" });
     };
     burger.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
     menu.querySelectorAll("[data-kai-close], .kai-menu-nav a").forEach(el => el.addEventListener("click", () => setOpen(false)));

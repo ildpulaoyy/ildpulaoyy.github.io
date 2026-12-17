@@ -14,7 +14,7 @@ import { personalInfo } from "../config";
       </div>
     </section>
 
-    <section class="ab-block">
+    <section class="ab-block" data-reveal>
       <h3 class="ab-label"><span>01</span> 关于我</h3>
       <div class="ab-body">
         <p data-fill>你好，我是青椒，你也可以叫我 im lyy。喜欢把日常写下来——日记、随笔、摘抄，还有一些没什么道理的胡言乱语。</p>
@@ -23,7 +23,7 @@ import { personalInfo } from "../config";
       </div>
     </section>
 
-    <section class="ab-block">
+    <section class="ab-block" data-reveal>
       <h3 class="ab-label"><span>02</span> 正在折腾什么</h3>
       <div class="ab-grid">
         <div class="ab-card">
@@ -39,7 +39,7 @@ import { personalInfo } from "../config";
       </div>
     </section>
 
-    <section class="ab-block">
+    <section class="ab-block" data-reveal>
       <h3 class="ab-label"><span>03</span> 关于这个小站</h3>
       <div class="ab-body">
         <p>这个小站现在换上了 bold 的作品集风格——暖石色、群青、大字，像一张安静的海报。</p>
@@ -48,12 +48,12 @@ import { personalInfo } from "../config";
       </div>
     </section>
 
-    <div class="ab-links">
+    <div class="ab-links" data-reveal>
       <a class="btn" href={personalInfo.github} target="_blank" rel="noopener noreferrer"><span class="icon-[jam--github]" aria-hidden="true"></span>GitHub</a>
       <a class="btn secondary" href={withBase("/posts/")}>读读我的文章 <span class="icon-[lucide--arrow-right]" aria-hidden="true"></span></a>
       <a class="btn secondary" href={withBase("/photos/")}>看看摄影墙 <span class="icon-[lucide--arrow-up-right]" aria-hidden="true"></span></a>
     </div>
-    <div class="ab-end">谢谢你，在互联网的某个角落找到了这里。</div>
+    <div class="ab-end" data-reveal>谢谢你，在互联网的某个角落找到了这里。</div>
   </div>
 </BaseLayout>
 <style>
