@@ -5,12 +5,12 @@ import { photos } from "../data/photos";
 import { personalInfo } from "../config";
 import { withBase } from "../lib/urls";
 import LiveIcon from "../components/kai/LiveIcon.astro";
+import { coverAt } from "../lib/covers";
 const posts = (await getPosts()).map(summarize);
 const latest = posts.slice(0, 5);
 const gallery = photos.slice(0, 6);
-// 首页文章的封面统一使用「实况 01、02…」这些照片，依次取用
-const liveCovers = photos.filter(p => /^实况\s*\d+$/.test(p.title));
-const writingCover = liveCovers[0]?.src || personalInfo.avatar;
+// 首页文章封面与文章列表/详情共用同一封面池（实况 01… 与初音未来）
+const writingCover = coverAt(0) || personalInfo.avatar;
 const services = [
   { en: "WRITING", cn: "文章", url: withBase("/posts/"), img: writingCover },
   { en: "PHOTOGRAPHY", cn: "摄影", url: withBase("/photos/"), img: gallery[0]?.thumb || gallery[0]?.src || personalInfo.avatar },
@@ -98,11 +98,10 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
     </div>
     <div class="kw-grid">
       {latest.map((post, i) => {
-        const cover = liveCovers[i % liveCovers.length];
         return (
           <a class="kw-card" href={withBase(`/posts/${post.id}/`)} data-tilt>
             <div class="kw-cover">
-              <img src={cover?.src || cover?.thumb || withBase("/images/hero.webp")} alt={post.title} loading="lazy" decoding="async" />
+              <img src={coverAt(i)} alt={post.title} loading="lazy" decoding="async" />
               <span class="kw-mark" aria-hidden="true"><LiveIcon size={34} /></span>
             </div>
             <div class="kw-meta"><h3>{post.title}</h3><span>© {post.date.slice(0, 4)}</span></div>

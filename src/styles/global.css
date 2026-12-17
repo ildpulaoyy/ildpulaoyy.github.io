@@ -354,6 +354,8 @@ body.poster-body .kai-skeleton { background: #f2f1ed; }
 .sk-postmain { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(18px, 3vh, 32px); }
 .sk-postcover-lg { width: 100%; aspect-ratio: 16 / 7; border-radius: 16px; }
 .sk-lines { display: flex; flex-direction: column; gap: 14px; padding: 0 4px; }
+.sk-postpair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sk-postmini { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 10px; }
 
 /* 摄影墙 */
 .sk-photos { padding-top: 4px; }
@@ -437,6 +439,7 @@ body.poster-body .kai-skeleton { background: #f2f1ed; }
   .sk-postmain .sk-lines .sk:nth-last-child(-n+2) { display: none; }
 }
 @media (max-width: 640px) {
+  .sk-postpair { gap: 8px; }
   .sk-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 52px; gap: 7px; }
   .sk-tile { border-radius: 12px; }
   .sk-pm-intro { border-radius: 14px; padding: 15px; }

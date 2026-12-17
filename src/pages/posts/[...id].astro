@@ -2,10 +2,9 @@
 import { withBase } from "../../lib/urls";
 import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PostCover from "../../components/posts/PostCover.vue";
 import { getPosts, summarize } from "../../lib/posts";
-import { photos } from "../../data/photos";
 import LiveIcon from "../../components/kai/LiveIcon.astro";
+import { coverAt } from "../../lib/covers";
 export async function getStaticPaths() {
   return (await getPosts()).map(post => ({ params: { id: post.id }, props: { post } }));
 }
@@ -15,7 +14,8 @@ const posts = (await getPosts()).map(summarize);
 const summary = summarize(post);
 const index = posts.findIndex(item => item.id === post.id);
 const related = [posts[index - 1], posts[index + 1]].filter(Boolean);
-const liveCovers = photos.filter(p => /^实况\s*\d+$/.test(p.title));
+const coverSrc = coverAt(index);
+const sidePhotos = [coverAt(index + 1), coverAt(index + 2)];
 ---
 <BaseLayout title={post.data.title} description={post.data.description} article skel="post">
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
@@ -37,15 +37,18 @@ const liveCovers = photos.filter(p => /^实况\s*\d+$/.test(p.title));
         </div>
       </aside>
       <div class="case-content">
-        <div class="case-cover"><PostCover kind={post.data.cover} featured={post.data.featured} image={post.data.coverImage} large /></div>
         <div class="prose" id="article-body"><Content /></div>
         <div class="article-tools">
           <div class="article-tags">{post.data.tags.map(tag => <a class="chip" href={withBase(`/posts/?tag=${encodeURIComponent(tag)}`)}># {tag}</a>)}</div>
           <button id="share-post" class="btn secondary"><span class="icon-[lucide--link]" aria-hidden="true"></span>复制文章链接</button>
         </div>
         <p id="share-status" role="status" class="share-status"></p>
+        <!-- 封面放到文后：初音未来 / 实况 01… 照片池按文章名次取图 -->
+        <figure class="case-cover">
+          <img src={coverSrc} alt={`${post.data.title} 封面`} loading="lazy" decoding="async" />
+        </figure>
         <div class="case-gallery">
-          {liveCovers.slice(0, 2).map(p => <img src={p.src} alt={p.title} loading="lazy" decoding="async" />)}
+          {sidePhotos.map(src => <img src={src} alt="" loading="lazy" decoding="async" />)}
         </div>
       </div>
     </div>
@@ -58,11 +61,11 @@ const liveCovers = photos.filter(p => /^实况\s*\d+$/.test(p.title));
       <h2 class="work-big-title">MORE WORKS</h2>
       <div class="more-grid">
         {related.map(p => {
-          const cover = liveCovers[posts.indexOf(p) % liveCovers.length];
+          const cover = coverAt(posts.indexOf(p));
           return (
             <a class="more-card" href={withBase(`/posts/${p.id}/`)}>
               <div class="more-photo">
-                <img src={cover?.src || withBase("/images/hero.webp")} alt={p.title} loading="lazy" decoding="async" />
+                <img src={cover} alt={p.title} loading="lazy" decoding="async" />
                 <span class="more-frost" aria-hidden="true"></span>
                 <span class="more-mark" aria-hidden="true"><LiveIcon size={24} /></span>
               </div>
@@ -121,9 +124,9 @@ const liveCovers = photos.filter(p => /^实况\s*\d+$/.test(p.title));
 .case-meta > div { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-top: 1px solid var(--line); }
 .case-meta span { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .case-meta strong { font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--accent); text-align: right; }
-.case-cover { height: 420px; border-radius: 10px; overflow: hidden; margin-bottom: 46px; }
-.case-cover :global(.anime-cover) { height: 100%; min-height: 0; }
-.case-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 46px; }
+.case-cover { margin: 38px 0 0; height: clamp(230px, 30vw, 430px); border-radius: 10px; overflow: hidden; background: #e6e3dc; }
+.case-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 32%; display: block; }
+.case-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
 .case-gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; display: block; }
 .article-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 26px 0 0; border-top: 1px solid var(--line); margin-top: 42px; }
 .article-tags { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -156,7 +159,7 @@ const liveCovers = photos.filter(p => /^实况\s*\d+$/.test(p.title));
 }
 @media (max-width: 640px) {
   .hero-inner { padding: calc(110px + env(safe-area-inset-top, 0px)) 0 46px; }
-  .case-cover { height: 260px; }
+  .case-cover { height: 240px; margin-top: 30px; }
   .case-gallery { grid-template-columns: 1fr 1fr; gap: 8px; }
 }
 </style>

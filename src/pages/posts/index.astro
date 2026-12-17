@@ -2,7 +2,8 @@
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import PostFeed from "../../components/posts/PostFeed.vue";
 import { getPosts, summarize } from "../../lib/posts";
-const posts = (await getPosts()).map(summarize);
+import { coverAt } from "../../lib/covers";
+const posts = (await getPosts()).map((post, i) => ({ ...summarize(post), coverImage: coverAt(i) }));
 ---
 <BlogLayout title="文章" bigTitle="POSTS" skel="list" kicker="THE ARCHIVE · 全部文章" subtitle="每一篇，都是一段旅程。关于代码、灵感，以及认真生活的痕迹。">
   <PostFeed posts={posts} archive client:load />
