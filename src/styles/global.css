@@ -293,9 +293,6 @@ body.poster-body { background: #f2f1ed; }
    ============================================================ */
 .kai-skeleton { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; padding: 0 clamp(12px, 2.2vw, 32px); background: var(--bg); overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .42s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .42s; }
 html.kai-skel-on .kai-skeleton { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .42s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
-html.kai-skel-on { scrollbar-gutter: stable; }
-html.kai-skel-on { scrollbar-gutter: stable; }
-html.kai-skel-on body { overflow: hidden; }
 body.poster-body .kai-skeleton { background: #f2f1ed; }
 
 .kai-skeleton .sk { display: block; flex: none; border-radius: 8px; background-color: var(--sk-a, #dbd8d0); background-image: linear-gradient(90deg, var(--sk-a, #dbd8d0) 25%, var(--sk-b, #f0eee9) 37%, var(--sk-a, #dbd8d0) 63%); background-size: 400% 100%; animation: kai-skel-shimmer 1.45s ease infinite; }
@@ -304,11 +301,12 @@ body.poster-body .kai-skeleton { background: #f2f1ed; }
 @keyframes kai-skel-shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 
 /* 图片未加载完：在图片盒子里显示流光 */
-.kai-img-loading { background-color: #dbd8d0; background-image: linear-gradient(90deg, #dbd8d0 25%, #f0eee9 37%, #dbd8d0 63%); background-size: 400% 100%; animation: kai-skel-shimmer 1.45s ease infinite; }
+.kai-img-loading { background-color: #dbd8d0; background-image: linear-gradient(110deg, #d7d4cc 18%, #ece9e3 42%, #d7d4cc 66%); background-size: 200% 100%; }
 /* 正文里没有预设宽高的小图：加载时先撑出一块占位骨架，避免高度为 0 看不到占位 */
 .prose img.kai-img-loading { width: 100%; min-height: min(46vw, 280px); border-radius: 8px; }
-/* 灯箱大图加载期间：给骨架一个 4:3 的展示盒，避免宽高为 0 看不到 */
-.lb-media img.kai-img-loading { width: min(64vw, 520px); height: auto; aspect-ratio: 4 / 3; max-height: 70vh; border-radius: 16px; }
+/* 骨架屏期间不锁滚动：宁可让用户先划着，也不要“拉不动”的卡顿感 */
+/* 灯箱大图加载期间：4:3 骨架盒 + 流光 */
+.lb-media img.kai-img-loading { width: min(64vw, 520px); height: auto; aspect-ratio: 4 / 3; max-height: 70vh; border-radius: 16px; background-image: linear-gradient(90deg, #dbd8d0 25%, #f0eee9 37%, #dbd8d0 63%); background-size: 400% 100%; animation: kai-skel-shimmer 1.45s ease infinite; }
 @media (max-width: 640px) { .lb-media img.kai-img-loading { width: min(82vw, 330px); border-radius: 12px; } }
 
 .sk-top { flex: none; width: 100%; max-width: 1400px; height: 70px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }

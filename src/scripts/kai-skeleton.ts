@@ -4,7 +4,7 @@
  * 2. 站内跳转：点击链接立刻切到目标页对应骨架并等待新页面；
  * 3. 图片：未加载完的正文图片显示流光占位，加载完成自动撤掉。
  */
-const REVEAL_MIN = 500;
+const REVEAL_MIN = 420;
 const REVEAL_MAX = 2800;
 
 function stripBase(pathname: string): string {
@@ -83,7 +83,8 @@ function initImageSkeleton() {
 
 /* ---------- 首屏：等字体 / 关键图 + 最短展示时长，再淡出骨架 ---------- */
 function waitImage(img: HTMLImageElement, timeout: number): Promise<void> {
-  if (img.complete) return Promise.resolve();
+  // 懒加载图片尚未开始请求时 complete 也可能是 true，需要 naturalWidth 才算真的就绪
+  if (img.complete && img.naturalWidth > 0) return Promise.resolve();
   return new Promise((resolve) => {
     let settled = false;
     const finish = () => {
@@ -129,12 +130,9 @@ function waitIslands(timeout: number): Promise<void> {
 }
 
 function scheduleReveal() {
-  const startedAt = performance.now();
-  const minWait = new Promise<void>((resolve) => {
-    const left = Math.max(0, REVEAL_MIN - startedAt);
-    if (left <= 0) resolve();
-    else window.setTimeout(resolve, left);
-  });
+  // 最短展示从脚本就绪开始算：慢设备上即使 HTML/JS 下载耗时超过最短时长，
+  // 也保证骨架屏真的被画出来过，不会“还没看见就没了”。
+  const minWait = new Promise<void>((resolve) => window.setTimeout(resolve, REVEAL_MIN));
   const fonts = new Promise<void>((resolve) => {
     const timer = window.setTimeout(resolve, 800);
     const ready = document.fonts?.ready;

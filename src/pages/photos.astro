@@ -354,33 +354,73 @@ const pad = (n: number) => String(n).padStart(2, "0");
     document.getElementById(`t-${d.dataset.iso}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
 
-  /* ---------- 划到照片附近：自动把缩略图换成原图，墙内直接看全图 ---------- */
+  /* ---------- 划到照片附近：限流队列把缩略图换成原图，墙内直接看全图 ---------- */
+  // 滚动卡顿主要来自一次性并发下载+解码几十张 1280px 原图：
+  // 这里限制同时在途数量，先 decode 再替换，离得远了就跳过，滚动优先。
   const cardImgs = Array.from(document.querySelectorAll<HTMLImageElement>(".pg-card img[data-orig]"));
-  function loadOrig(img: HTMLImageElement) {
-    const orig = img.dataset.orig;
-    if (!orig || img.dataset.origState) return;
-    img.dataset.origState = "loading";
-    const pre = new Image();
-    pre.decoding = "async";
-    pre.onload = () => {
-      img.src = orig;
-      img.classList.add("is-orig");
-      img.dataset.origState = "done";
-    };
-    pre.onerror = () => { delete img.dataset.origState; };
-    pre.src = orig;
+  const origQueue: HTMLImageElement[] = [];
+  const ORIG_MAX = window.innerWidth < 700 ? 1 : 2;
+  let origIO: IntersectionObserver | null = null;
+  let origActive = 0;
+  function loadOrig(img: HTMLImageElement): Promise<void> {
+    return new Promise((resolve) => {
+      const orig = img.dataset.orig;
+      if (!orig) { delete img.dataset.origState; resolve(); return; }
+      const pre = new Image();
+      pre.decoding = "async";
+      let settled = false;
+      const finish = (ok: boolean) => {
+        if (settled) return;
+        settled = true;
+        if (!ok) { delete img.dataset.origState; resolve(); return; }
+        const apply = () => {
+          if (img.dataset.origState === "queued") {
+            img.src = orig;
+            img.classList.add("is-orig");
+            img.dataset.origState = "done";
+          }
+          resolve();
+        };
+        // decode 完成后再替换，避免滚动中同步解码大图掉帧
+        if (typeof pre.decode === "function") pre.decode().then(apply, apply);
+        else apply();
+      };
+      pre.onload = () => finish(true);
+      pre.onerror = () => finish(false);
+      pre.src = orig;
+    });
+  }
+  function pumpOrig() {
+    while (origActive < ORIG_MAX && origQueue.length) {
+      const img = origQueue.shift()!;
+      if (!img.isConnected || img.dataset.origState !== "queued") continue;
+      const r = img.getBoundingClientRect();
+      // 快速划过去、已经远离视口的先放弃这次加载，等再次滚到附近由 IO 重新排队
+      if (r.bottom < -600 || r.top > window.innerHeight + 600) {
+        delete img.dataset.origState;
+        if (origIO) { origIO.unobserve(img); origIO.observe(img); }
+        continue;
+      }
+      origActive++;
+      loadOrig(img).finally(() => { origActive--; pumpOrig(); });
+    }
+  }
+  function enqueueOrig(img: HTMLImageElement) {
+    if (img.dataset.origState) return;
+    img.dataset.origState = "queued";
+    origQueue.push(img);
+    pumpOrig();
   }
   if ("IntersectionObserver" in window) {
-    const origIO = new IntersectionObserver((entries) => {
+    origIO = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
-        origIO.unobserve(e.target);
-        loadOrig(e.target as HTMLImageElement);
+        enqueueOrig(e.target as HTMLImageElement);
       }
-    }, { rootMargin: "420px 0px 420px 0px", threshold: 0.01 });
-    cardImgs.forEach(img => origIO.observe(img));
+    }, { rootMargin: "240px 0px 240px 0px", threshold: 0.01 });
+    cardImgs.forEach(img => origIO!.observe(img));
   } else {
-    cardImgs.forEach(loadOrig);
+    cardImgs.forEach(enqueueOrig);
   }
 
   /* ---------- 拼贴排版：大图跨列 + 小图填缝的底部左对齐装箱（高度按原图比例） ---------- */
@@ -541,7 +581,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 .pg-grid.is-packed { display: block; position: relative; }
 .pg-grid.is-packed .pg-card { position: absolute; margin: 0; }
 .pg-grid.is-packed .photo-item { aspect-ratio: auto; }
-.photo-item { position: relative; display: block; width: 100%; height: 100%; border: 0; padding: 0; overflow: hidden; border-radius: 16px; background: #d1e1f1; cursor: zoom-in; isolation: isolate; }
+.photo-item { position: relative; display: block; width: 100%; height: 100%; border: 0; padding: 0; overflow: hidden; border-radius: 16px; background: #d1e1f1; cursor: zoom-in; isolation: isolate; contain: layout paint; }
 .photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.001); transition: transform 1.15s cubic-bezier(.2, .8, .2, 1); }
 
 /* 实况标志：苹果 Live Photo 角标（左上角磨砂胶囊） */
