@@ -8,9 +8,6 @@
 @font-face { font-family: "Inter"; src: url("/fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("/fonts/inter-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-/* 思源宋体（文章正文/标题） */
-@font-face { font-family: "SourceHanSerif"; src: url("/fonts/NotoSerifSC-400.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "SourceHanSerif"; src: url("/fonts/NotoSerifSC-700.woff2") format("woff2"); font-weight: 600 900; font-style: normal; font-display: swap; }
 
 @theme {
   --color-kanadeLight: #e8e6e0;
@@ -31,7 +28,6 @@
   --shadow: none;
   --font-display: "KaiDisplay", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-ui: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-  --font-serif-cn: "SourceHanSerif", "Songti SC", "STSong", serif;
   --font-serif-en: "KaiDisplay", "Inter", sans-serif;
   color-scheme: light;
 }
@@ -175,7 +171,7 @@ body.kai-menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .kai-marquee-track { animation: none; } }
 
 /* ---------- Reading prose ---------- */
-.prose { color: var(--text); font-family: var(--font-serif-cn); font-size: 16px; line-height: 2; letter-spacing: .01em; text-align: justify; text-justify: inter-ideograph; }
+.prose { color: var(--text); font-family: var(--font-ui); font-size: 16px; line-height: 2; letter-spacing: .01em; text-align: justify; text-justify: inter-ideograph; }
 .prose > p { margin: 1.35em 0; }
 .prose > p:first-child { text-indent: 0; }
 .prose > p:first-child::first-letter { font-family: var(--font-display); font-size: 1.75em; line-height: 1; font-weight: 400; color: var(--accent); padding-right: .06em; }

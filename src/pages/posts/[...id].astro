@@ -63,7 +63,13 @@ const liveCovers = photos.filter(p => /^实况\s*\d+$/.test(p.title));
               <div class="more-photo">
                 <img src={cover?.src || withBase("/images/hero.webp")} alt={p.title} loading="lazy" decoding="async" />
                 <span class="more-frost" aria-hidden="true"></span>
-                <span class="more-mark" aria-hidden="true">LIVE</span>
+                <span class="more-mark" aria-hidden="true">
+                  <svg viewBox="0 0 28 28">
+                    <circle cx="14" cy="14" r="11" />
+                    <circle cx="14" cy="14" r="7.2" />
+                    <circle class="live-core" cx="14" cy="14" r="2.6" />
+                  </svg>
+                </span>
               </div>
               <div class="work-text-wrapper"><h3>{p.title}</h3><span>© {p.date.slice(0, 4)}</span></div>
             </a>
@@ -139,7 +145,11 @@ const liveCovers = photos.filter(p => /^实况\s*\d+$/.test(p.title));
 .more-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
 .more-card:hover .more-photo img { transform: scale(1.3); }
 .more-frost { position: absolute; inset: auto 0 0 0; height: 30%; z-index: 2; pointer-events: none; -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 100%); mask-image: linear-gradient(to top, #000 10%, transparent 100%); }
-.more-mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 3; color: #fff; font-family: var(--font-display); font-size: 15px; letter-spacing: .06em; }
+.more-mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 3; width: 48px; height: 48px; border-radius: 50%; color: #fff; display: grid; place-items: center; background: rgba(18, 18, 26, .28); border: 1px solid rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 6px 20px rgba(0, 0, 0, .22); transition: background .35s, scale .45s cubic-bezier(.2, .8, .2, 1); }
+.more-mark svg { width: 24px; height: 24px; overflow: visible; }
+.more-mark circle { fill: none; stroke: currentColor; stroke-width: 1.7; }
+.more-mark .live-core { fill: currentColor; stroke: none; }
+.more-card:hover .more-mark { background: rgba(18, 18, 26, .42); scale: 1.08; }
 .work-text-wrapper { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 0; }
 .work-text-wrapper h3 { margin: 0; font-family: var(--font-display); font-size: clamp(18px, 2vw, 26px); font-weight: 400; letter-spacing: .4px; text-transform: uppercase; }
 .work-text-wrapper > span { font-family: var(--font-display); font-size: 15px; opacity: .85; }

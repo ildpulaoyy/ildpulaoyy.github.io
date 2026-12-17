@@ -61,7 +61,15 @@ const liveCount = photos.filter(p => !!p.live).length;
                 >
                   <img src={p.thumb || p.src} alt={p.title} loading="lazy" decoding="async" />
                   <span class="photo-frost" aria-hidden="true"></span>
-                  <span class="photo-mark" aria-hidden="true">LIVE</span>
+                  {p.live && (
+                    <span class="photo-mark" aria-hidden="true">
+                      <svg viewBox="0 0 28 28">
+                        <circle cx="14" cy="14" r="11" />
+                        <circle cx="14" cy="14" r="7.2" />
+                        <circle class="live-core" cx="14" cy="14" r="2.6" />
+                      </svg>
+                    </span>
+                  )}
                   <span class="icon-[lucide--expand] photo-expand" aria-hidden="true"></span>
                 </button>
                 <div class="photo-caption"><strong>{p.title}</strong><span>© {p.date || g.label}</span></div>
@@ -303,7 +311,11 @@ const liveCount = photos.filter(p => !!p.live).length;
 .photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
 .photo-item:hover img { transform: scale(1.3); }
 .photo-frost { position: absolute; inset: auto 0 0 0; height: 30%; z-index: 2; pointer-events: none; -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 100%); mask-image: linear-gradient(to top, #000 10%, transparent 100%); }
-.photo-mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 58px; height: 58px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-size: 14px; letter-spacing: .07em; z-index: 3; }
+.photo-mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 48px; height: 48px; border-radius: 50%; color: #fff; background: rgba(18, 18, 26, .28); border: 1px solid rgba(255, 255, 255, .55); display: grid; place-items: center; z-index: 3; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 6px 20px rgba(0, 0, 0, .22); transition: background .35s, scale .45s cubic-bezier(.2, .8, .2, 1); }
+.photo-mark svg { width: 24px; height: 24px; overflow: visible; }
+.photo-mark circle { fill: none; stroke: currentColor; stroke-width: 1.7; }
+.photo-mark .live-core { fill: currentColor; stroke: none; }
+.photo-item:hover .photo-mark { background: rgba(18, 18, 26, .42); scale: 1.08; }
 .photo-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 0; }
 .photo-caption strong { font-family: var(--font-display); font-size: clamp(18px, 2vw, 26px); font-weight: 400; letter-spacing: .4px; text-transform: uppercase; color: var(--accent); }
 .photo-caption > span { flex: none; font-family: var(--font-display); font-size: 15px; color: var(--accent); }
@@ -361,7 +373,8 @@ const liveCount = photos.filter(p => !!p.live).length;
   .tl-photos { grid-template-columns: repeat(2, 1fr); gap: 24px 10px; }
   .photo-caption strong { font-size: 12px; }
   .photo-caption > span { font-size: 9px; }
-  .photo-mark { width: 42px; height: 42px; font-size: 11px; }
+  .photo-mark { width: 38px; height: 38px; }
+  .photo-mark svg { width: 19px; height: 19px; }
   .photo-expand { display: none; }
   .lightbox { padding: 16px; gap: 8px; }
   .lb-media img, .lb-media video { max-height: 70vh; }
