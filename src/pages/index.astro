@@ -5,10 +5,11 @@ import { photos } from "../data/photos";
 import { personalInfo } from "../config";
 import { withBase } from "../lib/urls";
 const posts = (await getPosts()).map(summarize);
-const latest = posts.slice(0, 1);
+const latest = posts.slice(0, 5);
 const gallery = photos.slice(0, 6);
-const coverMap: Record<string, string> = { astro: "01", vue: "02", css: "03", notes: "04", life: "05", typescript: "06", git: "07", design: "08" };
-const writingCover = latest[0]?.coverImage || withBase(`/images/anime-cover-${coverMap[latest[0]?.cover || "astro"] || "01"}.webp`);
+// 首页文章的封面统一使用「实况 01、02…」这些照片，依次取用
+const liveCovers = photos.filter(p => /^实况\s*\d+$/.test(p.title));
+const writingCover = liveCovers[0]?.src || personalInfo.avatar;
 const services = [
   { en: "WRITING", cn: "文章", url: withBase("/posts/"), img: writingCover },
   { en: "PHOTOGRAPHY", cn: "摄影", url: withBase("/photos/"), img: gallery[0]?.thumb || gallery[0]?.src || personalInfo.avatar },
@@ -16,8 +17,6 @@ const services = [
   { en: "ABOUT ME", cn: "关于", url: withBase("/about/"), img: personalInfo.avatar },
 ];
 const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
-const works = photos.filter(p => /^实况\s*\d+$/.test(p.title)).slice(0, 5);
-const workYear = works[0]?.date?.slice(0, 4) || "2026";
 ---
 <BaseLayout home>
   <!-- 首屏 -->
@@ -80,21 +79,24 @@ const workYear = works[0]?.date?.slice(0, 4) || "2026";
   <section class="kai-work shell">
     <div class="kw-head">
       <div>
-        <span class="eyebrow">WORK ({String(works.length).padStart(2, "0")})</span>
+        <span class="eyebrow">WORK ({String(latest.length).padStart(2, "0")})</span>
         <h2 class="kai-big">WORK</h2>
       </div>
-      <a class="kw-all" href={withBase("/photos/")} data-kai-flip>ALL PHOTOS <span>实况</span> ↗</a>
+      <a class="kw-all" href={withBase("/posts/")} data-kai-flip>ALL POSTS <span>文章</span> ↗</a>
     </div>
     <div class="kw-grid">
-      {works.map(work => (
-        <a class="kw-card" href={withBase("/photos/")}>
-          <div class="kw-cover">
-            <img src={work.src} alt={work.title} loading="lazy" decoding="async" />
-            <span class="kw-mark" aria-hidden="true">LIVE</span>
-          </div>
-          <div class="kw-meta"><h3>{work.title}</h3><span>© {workYear}</span></div>
-        </a>
-      ))}
+      {latest.map((post, i) => {
+        const cover = liveCovers[i % liveCovers.length];
+        return (
+          <a class="kw-card" href={withBase(`/posts/${post.id}/`)}>
+            <div class="kw-cover">
+              <img src={cover?.src || cover?.thumb || withBase("/images/hero.webp")} alt={post.title} loading="lazy" decoding="async" />
+              <span class="kw-mark" aria-hidden="true">LIVE</span>
+            </div>
+            <div class="kw-meta"><h3>{post.title}</h3><span>© {post.date.slice(0, 4)}</span></div>
+          </a>
+        );
+      })}
     </div>
   </section>
 </BaseLayout>
