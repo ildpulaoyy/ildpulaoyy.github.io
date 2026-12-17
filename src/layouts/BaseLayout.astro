@@ -46,6 +46,7 @@ const canonical = new URL(Astro.url.pathname, siteInfo.url);
   <body>
     <a class="skip-link" href="#main-content">跳到正文</a>
     <KaiHeader />
+    <div class="kai-blur" aria-hidden="true"></div>
     <Search posts={posts} client:load />
     <main id="main-content" tabindex="-1">
       {bigTitle && (
