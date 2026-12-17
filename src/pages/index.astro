@@ -9,14 +9,18 @@ const posts = (await getPosts()).map(summarize);
 const latest = posts.slice(0, 1);
 const gallery = photos.slice(0, 6);
 const coverMap: Record<string, string> = { astro: "01", vue: "02", css: "03", notes: "04", life: "05", typescript: "06", git: "07", design: "08" };
-const previews = {
-  writing: latest[0]?.coverImage || withBase(`/images/anime-cover-${coverMap[latest[0]?.cover || "astro"] || "01"}.webp`),
-  gallery: gallery[0]?.thumb || gallery[0]?.src || personalInfo.avatar,
-  about: personalInfo.avatar,
-  guestbook: gallery[2]?.thumb || gallery[2]?.src || personalInfo.avatar,
-};
+const writingCover = latest[0]?.coverImage || withBase(`/images/anime-cover-${coverMap[latest[0]?.cover || "astro"] || "01"}.webp`);
+const services = [
+  { en: "WRITING", cn: "文章", url: withBase("/posts/"), img: writingCover },
+  { en: "PHOTOGRAPHY", cn: "摄影", url: withBase("/photos/"), img: gallery[0]?.thumb || gallery[0]?.src || personalInfo.avatar },
+  { en: "GUESTBOOK", cn: "留言", url: withBase("/messages/"), img: gallery[2]?.thumb || gallery[2]?.src || personalInfo.avatar },
+  { en: "ABOUT ME", cn: "关于", url: withBase("/about/"), img: personalInfo.avatar },
+];
+const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
+const year = latest[0]?.date.slice(0, 4) || "2026";
 ---
 <BaseLayout home>
+  <!-- 首屏 -->
   <section class="kh">
     <div class="kh-names">
       <h1 class="kh-name">QING</h1>
@@ -25,14 +29,18 @@ const previews = {
     </div>
     <div class="kh-row">
       <div class="kh-meta">
-        <p>DIARY · PHOTOS · LITTLE THINGS<br />记录每一次心动与成长</p>
-        <p>FROM QINGJIAO PLANET<br />I'M 青椒 / IM LYY<br /><a href={withBase("/messages/")}>— say hi</a></p>
+        <p class="kh-small">DIARY · PHOTOS · LITTLE THINGS</p>
+        <p>记录每一次心动与成长<br />FROM QINGJIAO PLANET<br />EMAIL: <a href={withBase("/messages/")}>SAY HI ↗</a></p>
       </div>
       <ul class="kh-links">
-        <li><a href={withBase("/posts/")} data-preview={previews.writing} data-kai-flip>WRITING <span>文章</span></a></li>
-        <li><a href={withBase("/photos/")} data-preview={previews.gallery} data-kai-flip>PHOTOGRAPHY <span>摄影</span></a></li>
-        <li><a href={withBase("/about/")} data-preview={previews.about} data-kai-flip>ABOUT ME <span>关于</span></a></li>
-        <li><a href={withBase("/messages/")} data-preview={previews.guestbook} data-kai-flip>GUESTBOOK <span>留言</span></a></li>
+        {services.map(s => (
+          <li>
+            <a href={s.url} data-preview={s.img} data-kai-flip>
+              <span class="service-photo"><img src={s.img} alt="" loading="lazy" decoding="async" /></span>
+              <span class="service-title">{s.en}<span class="cn">{s.cn}</span></span>
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
     <div class="kai-rotor" aria-hidden="true">
@@ -44,45 +52,47 @@ const previews = {
     </div>
   </section>
 
-  <div class="kai-marquee" aria-hidden="true">
-    <div class="kai-marquee-track">
-      <span>DIARY<i>·</i>PHOTOS<i>·</i>LITTLE THINGS<i>·</i>QINGJIAO<i>·</i></span>
-      <span>DIARY<i>·</i>PHOTOS<i>·</i>LITTLE THINGS<i>·</i>QINGJIAO<i>·</i></span>
-    </div>
-  </div>
+  <div class="kai-rounder" aria-hidden="true"><div class="kai-rounder-circle"></div></div>
 
-  <section class="kw shell" id="posts">
+  <!-- 自我介绍 -->
+  <section class="kai-intro shell">
+    <div class="intro-copy">
+      <span class="eyebrow" data-reveal>HI! I AM QINGJIAO</span>
+      <p data-reveal>来自青椒星球 / 喜欢记录 / 保持好奇</p>
+      <p data-reveal>日记、随笔、摘抄，还有每天遇见的细小风景。这里收藏着我从 2022 年至今写下的文字与拍下的瞬间。</p>
+      <p data-reveal>不追求每篇文章都面面俱到，只希望真实地留下生活最原本的样子。</p>
+      <div class="intro-sign" data-reveal>青椒 / im lyy</div>
+    </div>
+    <div class="intro-visual">
+      <div class="kai-rotor intro-rotor" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="kai-rotor-path2" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
+          <text><textPath href="#kai-rotor-path2">LITTLE THINGS · QINGJIAO · DIARY · </textPath></text>
+        </svg>
+      </div>
+      <img src={introPhoto} alt="青椒的摄影作品" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
+  <div class="kai-rounder" aria-hidden="true"><div class="kai-rounder-circle"></div></div>
+
+  <!-- 作品 / 最新文章 -->
+  <section class="kai-work shell">
     <div class="kw-head">
       <div>
-        <span class="eyebrow">LATEST POSTS</span>
-        <h2 class="kai-big">WRITING</h2>
+        <span class="eyebrow">WORK ({String(latest.length).padStart(2, "0")})</span>
+        <h2 class="kai-big">WORK</h2>
       </div>
       <a class="kw-all" href={withBase("/posts/")} data-kai-flip>ALL POSTS <span>文章</span> ↗</a>
     </div>
     <div class="kw-grid">
-      {latest.map((post, i) => (
+      {latest.map(post => (
         <a class="kw-card" href={withBase(`/posts/${post.id}/`)}>
-          <div class="kw-cover"><PostCover kind={post.cover} featured={post.featured} image={post.coverImage} /></div>
-          <div class="kw-meta"><span>{String(i + 1).padStart(2, "0")}</span><span>{post.category}</span><span>{post.date.replaceAll("-", ".")}</span></div>
-          <h3>{post.title}</h3>
-          <p>{post.description}</p>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="kg shell">
-    <div class="kw-head">
-      <div>
-        <span class="eyebrow">GALLERY</span>
-        <h2 class="kai-big">PHOTOS</h2>
-      </div>
-      <a class="kw-all" href={withBase("/photos/")} data-kai-flip>ALL PHOTOS <span>摄影墙</span> ↗</a>
-    </div>
-    <div class="kg-strip">
-      {gallery.map(p => (
-        <a class="kg-item" href={withBase("/photos/")} aria-label={p.title}>
-          <img src={p.thumb || p.src} alt={p.title} loading="lazy" decoding="async" />
+          <div class="kw-cover">
+            <PostCover kind={post.cover} featured={post.featured} image={post.coverImage} />
+            <span class="kw-mark" aria-hidden="true">QJ</span>
+          </div>
+          <div class="kw-meta"><h3>{post.title}</h3><span>© {year}</span></div>
         </a>
       ))}
     </div>
@@ -96,49 +106,64 @@ const previews = {
 .kh-photo { flex: none; position: relative; z-index: 2; width: clamp(108px, 20vw, 340px); aspect-ratio: 3 / 4; margin: 0 -5.5vw; transform: rotate(8deg); border-radius: 12px; overflow: hidden; box-shadow: 0 22px 60px rgba(18, 18, 26, .22); background: var(--accent); }
 .kh-photo img { width: 100%; height: 100%; object-fit: cover; }
 .kh-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-top: 34px; }
-.kh-meta p { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .04em; line-height: 1.65; text-transform: uppercase; color: var(--accent); }
+.kh-meta .kh-small { font-size: 12px; letter-spacing: .16em; margin-bottom: 18px; }
+.kh-meta p { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; line-height: 1.8; text-transform: uppercase; color: var(--accent); }
 .kh-meta a { border-bottom: 1px solid currentColor; }
 .kh-links { list-style: none; margin: 0; padding: 0; text-align: right; }
-.kh-links a { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); padding: 2px 0; }
-.kh-links a span { font-size: 11px; font-weight: 500; opacity: .65; margin-left: 6px; }
-.kh-links a:hover { opacity: .7; }
+.kh-links li { margin: 6px 0; }
+.kh-links a { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.service-photo { display: block; width: 38px; height: 48px; border-radius: 4px; overflow: hidden; background: var(--accent-soft); flex: none; }
+.service-photo img { width: 100%; height: 100%; object-fit: cover; }
+.service-title { white-space: nowrap; }
+.service-title .cn { font-size: 11px; font-weight: 500; opacity: .6; margin-left: 8px; }
+.kh-links a:hover { opacity: .75; }
 
-.kw, .kg { padding-top: 90px; }
+.kai-rounder { position: relative; height: var(--curve, 100px); overflow: hidden; pointer-events: none; }
+.kai-rounder-circle { position: absolute; left: 50%; top: 0; width: 140%; height: 240px; transform: translateX(-50%); border-radius: 50%; background: var(--paper); }
+
+.kai-intro { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 7vw; align-items: center; background: var(--paper); padding-top: 70px; padding-bottom: 90px; }
+.intro-copy .eyebrow { display: block; margin-bottom: 30px; }
+.intro-copy p { margin: 0 0 22px; max-width: 470px; font-size: 14px; font-weight: 600; line-height: 1.85; letter-spacing: .03em; text-transform: uppercase; color: var(--accent); }
+.intro-sign { margin-top: 46px; font-family: var(--font-display); font-size: 42px; color: var(--accent); line-height: 1; }
+.intro-visual { position: relative; }
+.intro-visual > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; display: block; }
+.intro-rotor { right: -34px; bottom: auto; top: -60px; left: auto; margin: 0; }
+
+.kai-work { padding-top: 90px; }
 .kw-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 8px; }
 .kw-head .kai-big { font-size: clamp(64px, 15vw, 220px); margin-top: 10px; }
 .kw-all { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); padding-bottom: 12px; }
 .kw-all span { opacity: .6; margin-left: 4px; }
 .kw-all:hover { opacity: .7; }
-
-.kw-grid { display: grid; grid-template-columns: 1fr; gap: 44px 28px; margin-top: 26px; }
-.kw-card { display: block; position: relative; }
+.kw-grid { display: grid; grid-template-columns: 1fr; margin-top: 26px; }
+.kw-card { display: block; }
 .kw-cover { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--paper); }
 .kw-cover::after { content: ""; position: absolute; inset: auto 0 0 0; height: 42%; pointer-events: none; -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); -webkit-mask-image: linear-gradient(to top, #000 12%, transparent 100%); mask-image: linear-gradient(to top, #000 12%, transparent 100%); }
 .kw-cover :global(.anime-cover) { height: 100%; min-height: 0; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
 .kw-card:hover .kw-cover :global(.anime-cover) { transform: scale(1.04); }
-.kw-meta { display: flex; gap: 14px; margin: 16px 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.kw-meta span:first-child { color: var(--accent); }
-.kw-card h3 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 42px); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: var(--text); }
-.kw-card:hover h3 { color: var(--accent); }
-.kw-card p { margin: 0; max-width: 720px; font-size: 14px; line-height: 1.85; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-
-.kg-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 26px; }
-.kg-item { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 8px; background: var(--paper); }
-.kg-item::after { content: ""; position: absolute; inset: auto 0 0 0; height: 34%; pointer-events: none; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 100%); mask-image: linear-gradient(to top, #000 10%, transparent 100%); }
-.kg-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-.kg-item:hover img { transform: scale(1.06); }
+.kw-mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 74px; height: 74px; border-radius: 50%; background: rgba(245, 243, 239, .92); color: var(--accent); display: grid; place-items: center; font-family: var(--font-display); font-size: 24px; letter-spacing: .04em; box-shadow: 0 8px 30px rgba(0,0,0,.12); z-index: 2; }
+.kw-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin: 14px 0 0; }
+.kw-meta h3 { margin: 0; font-size: clamp(20px, 2.4vw, 32px); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; text-transform: uppercase; color: var(--accent); }
+.kw-meta > span { flex: none; font-size: 12px; font-weight: 600; color: var(--muted); }
+.kw-card:hover h3 { opacity: .75; }
 
 @media (max-width: 760px) {
   .kh { padding: calc(96px + env(safe-area-inset-top, 0px)) 16px 20px; }
   .kh-name { font-size: 21.5vw; }
   .kh-photo { width: 24vw; margin: 0 -4vw; }
-  .kh-row { flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 24px; }
+  .kh-row { flex-direction: column; align-items: flex-start; gap: 22px; margin-top: 24px; }
   .kh-links { text-align: left; }
-  .kh-links li { display: inline-block; margin-right: 16px; }
-  .kw, .kg { padding-top: 62px; }
+  .kh-links li { display: inline-block; margin-right: 14px; }
+  .service-photo { width: 26px; height: 34px; }
+  .service-title { font-size: 11px; }
+  .service-title .cn { display: none; }
+  .kai-rounder { height: var(--curve, 60px); }
+  .kai-intro { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; padding-bottom: 64px; }
+  .intro-rotor { width: 72px; height: 72px; right: -6px; top: -38px; }
+  .kai-work { padding-top: 62px; }
   .kw-head { flex-direction: column; align-items: flex-start; gap: 8px; }
   .kw-all { padding-bottom: 0; }
-  .kw-grid { grid-template-columns: 1fr; gap: 34px; }
-  .kg-strip { grid-template-columns: repeat(3, 1fr); }
+  .kw-cover { aspect-ratio: 4 / 3; }
+  .kw-mark { width: 56px; height: 56px; font-size: 18px; }
 }
 </style>

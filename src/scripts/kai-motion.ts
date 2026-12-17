@@ -183,7 +183,7 @@ function initFollow() {
 /* ---------- 滚动相关动效 ---------- */
 function initScrollFx() {
   // 弧形边缘随滚动压平
-  document.querySelectorAll<HTMLElement>(".kai-footer, .kai-curve").forEach((el) => {
+  document.querySelectorAll<HTMLElement>(".kai-footer, .kai-curve, .kai-rounder").forEach((el) => {
     const start = getComputedStyle(el).getPropertyValue("--curve").trim() || "60px";
     gsap.fromTo(el, { "--curve": start }, {
       "--curve": "0px", ease: "none",
