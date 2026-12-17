@@ -31,96 +31,6 @@
       "live": "/images/photos/live-opt/b67da537-e054-4921-b7c2-33ca1e988d28.mp4"
     },
     {
-      "id": "p04",
-      "src": "/images/photos/city-tower.jpg",
-      "thumb": "/images/photos/thumb/city-tower.webp",
-      "title": "城市之巅",
-      "place": "俯瞰，楼宇之间",
-      "date": "2026 夏",
-      "iso": "2026-07",
-      "live": ""
-    },
-    {
-      "id": "p05",
-      "src": "/images/photos/color-facade.jpg",
-      "thumb": "/images/photos/thumb/color-facade.webp",
-      "title": "彩色外墙",
-      "place": "街角的撞色",
-      "date": "2026 夏",
-      "iso": "2026-07",
-      "live": ""
-    },
-    {
-      "id": "p06",
-      "src": "/images/photos/red-sign.jpg",
-      "thumb": "/images/photos/thumb/red-sign.webp",
-      "title": "红色标牌",
-      "place": "抬头看见的街景",
-      "date": "2026 夏",
-      "iso": "2026-07",
-      "live": ""
-    },
-    {
-      "id": "p07",
-      "src": "/images/photos/rooftops.jpg",
-      "thumb": "/images/photos/thumb/rooftops.webp",
-      "title": "屋顶之上",
-      "place": "密集的人间烟火",
-      "date": "2026 夏",
-      "iso": "2026-07",
-      "live": ""
-    },
-    {
-      "id": "p08",
-      "src": "/images/photos/yellow-bus.jpg",
-      "thumb": "/images/photos/thumb/yellow-bus.webp",
-      "title": "黄色巴士",
-      "place": "城市一隅",
-      "date": "2026 夏",
-      "iso": "2026-07",
-      "live": ""
-    },
-    {
-      "id": "p09",
-      "src": "/images/photos/skyline.jpg",
-      "thumb": "/images/photos/thumb/skyline.webp",
-      "title": "城市天际线",
-      "place": "远处的楼群",
-      "date": "2026 夏",
-      "iso": "2026-07",
-      "live": ""
-    },
-    {
-      "id": "p10",
-      "src": "/images/photos/reflection.jpg",
-      "thumb": "/images/photos/thumb/reflection.webp",
-      "title": "倒影",
-      "place": "水面与绿意",
-      "date": "2026 夏",
-      "iso": "2026-07",
-      "live": ""
-    },
-    {
-      "id": "p11",
-      "src": "/images/photos/koi.jpg",
-      "thumb": "/images/photos/thumb/koi.webp",
-      "title": "锦鲤",
-      "place": "一池游鱼",
-      "date": "2026 夏",
-      "iso": "2026-07",
-      "live": ""
-    },
-    {
-      "id": "p12",
-      "src": "/images/photos/green-valley.jpg",
-      "thumb": "/images/photos/thumb/green-valley.webp",
-      "title": "青山",
-      "place": "云与山谷",
-      "date": "2026 夏",
-      "iso": "2026-07",
-      "live": ""
-    },
-    {
       "id": "p13",
       "src": "/images/photos/live-garden-cover.jpg",
       "thumb": "/images/photos/thumb/live-garden-cover.webp",
@@ -221,16 +131,6 @@
       "live": "/images/photos/live-opt/live-crossing.mp4"
     },
     {
-      "id": "p30",
-      "src": "/images/photos/grass.jpg",
-      "thumb": "/images/photos/thumb/grass.webp",
-      "title": "晴空与草地",
-      "place": "一棵树，一片蓝天",
-      "date": "2026 春",
-      "iso": "2026-04",
-      "live": ""
-    },
-    {
       "id": "p31",
       "src": "/images/photos/tree.jpg",
       "thumb": "/images/photos/thumb/tree.webp",
@@ -251,16 +151,6 @@
       "live": "/images/photos/live-opt/66278393-1278-491b-9a8b-8f213d180f82.mp4"
     },
     {
-      "id": "p33",
-      "src": "/images/photos/flowers.jpg",
-      "thumb": "/images/photos/thumb/flowers.webp",
-      "title": "热烈",
-      "place": "一丛红花",
-      "date": "2026 春",
-      "iso": "2026-04",
-      "live": ""
-    },
-    {
       "id": "p34",
       "src": "/images/photos/river.jpg",
       "thumb": "/images/photos/thumb/river.webp",
@@ -269,26 +159,6 @@
       "date": "2026 春",
       "iso": "2026-04",
       "live": "/images/photos/live-opt/de540f12-023e-448f-b114-76e7f6a49106.mp4"
-    },
-    {
-      "id": "p35",
-      "src": "/images/photos/sunset.jpg",
-      "thumb": "/images/photos/thumb/sunset.webp",
-      "title": "日落大道",
-      "place": "橘色的黄昏",
-      "date": "2026 春",
-      "iso": "2026-04",
-      "live": ""
-    },
-    {
-      "id": "p36",
-      "src": "/images/photos/cat-white.jpg",
-      "thumb": "/images/photos/thumb/cat-white.webp",
-      "title": "白猫",
-      "place": "窗边的白猫",
-      "date": "2026 春",
-      "iso": "2026-04",
-      "live": ""
     },
     {
       "id": "p37",
@@ -388,16 +258,6 @@
       "place": " Dreamy blue",
       "date": "2026 春",
       "iso": "2026-04",
-      "live": ""
-    },
-    {
-      "id": "p48",
-      "src": "/images/photos/moon.jpg",
-      "thumb": "/images/photos/thumb/moon.webp",
-      "title": "月亮",
-      "place": "白天的月",
-      "date": "2026 春",
-      "iso": "2026-03",
       "live": ""
     },
     {
