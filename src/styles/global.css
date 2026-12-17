@@ -194,3 +194,55 @@ body.kai-menu-open { overflow: hidden; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- Kai 交互补充 ---------- */
+html.kai-pre .kh-photo, html.kai-pre .kh-name, html.kai-pre .kh-meta, html.kai-pre .kh-links,
+html.kai-pre .kai-topbar .kai-logo, html.kai-pre .kai-topbar .kai-burger { opacity: 0; }
+.k-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .06em; margin-bottom: -.06em; }
+.k-char { display: inline-block; will-change: transform; }
+.k-fill-char { display: inline; }
+.kw-all[data-kai-flip], .kh-links a[data-kai-flip], .kai-footer-sub a[data-kai-flip] { display: inline-block; }
+
+.k-follow { position: fixed; left: 0; top: 0; width: 176px; height: 222px; border-radius: 10px; overflow: hidden; pointer-events: none; z-index: 70; opacity: 0; box-shadow: 0 22px 50px rgba(18, 18, 26, .28); will-change: transform; background: var(--paper); }
+.k-follow img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.k-flip-char { display: inline-block; position: relative; overflow: hidden; height: 1.25em; line-height: 1.25; vertical-align: bottom; }
+.k-flip-a, .k-flip-b { display: block; transition: transform .5s cubic-bezier(.76, 0, .24, 1); transition-delay: calc(var(--i, 0) * 22ms); }
+.k-flip-b { position: absolute; left: 0; top: 100%; }
+[data-kai-flip]:hover .k-flip-a, [data-kai-flip]:hover .k-flip-b, [data-kai-flip]:focus-visible .k-flip-a, [data-kai-flip]:focus-visible .k-flip-b { transform: translateY(-100%); }
+
+/* 菜单大链接：箭头 + 下划线扫入 */
+.kai-menu-nav a { position: relative; }
+.kai-menu-nav a::after { content: "↗"; font-family: var(--font-ui); font-size: .38em; position: absolute; right: 52px; top: 50%; translate: 0 -50%; opacity: 0; transform: rotate(40deg) scale(.6); transition: opacity .2s ease, transform .3s cubic-bezier(.2, .8, .2, 1); }
+.kai-menu-nav a:hover::after { opacity: 1; transform: rotate(0deg) scale(1); }
+.kai-menu-nav a .en-wrap { display: inline-block; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.kai-menu-nav a:hover .en-wrap { transform: translateX(-12px); }
+.kai-menu-nav a small { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.kai-menu-nav a:hover small { transform: translateY(-8px); }
+
+/* 社交图标 tooltip */
+.kai-menu-foot .socials a { position: relative; }
+.kai-menu-foot .socials a[data-tip]::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 10px); left: 50%; translate: -50% 4px; background: #fff; color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; border-radius: 4px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s, translate .2s; }
+.kai-menu-foot .socials a[data-tip]:hover::after { opacity: 1; translate: -50% 0; }
+
+/* 旋转圆形文字徽章 */
+.kai-rotor { position: absolute; left: 50%; bottom: 0; width: 112px; height: 112px; margin-left: -56px; color: var(--accent); opacity: .9; pointer-events: none; }
+@media (max-width: 760px) { .kai-rotor { display: none; } }
+.kai-rotor svg { width: 100%; height: 100%; animation: kai-rotate 15s linear infinite; }
+.kai-rotor text { font-family: var(--font-ui); font-size: 10.5px; font-weight: 600; letter-spacing: .14em; fill: currentColor; text-transform: uppercase; }
+.kai-rotor .kai-rotor-core { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; }
+@keyframes kai-rotate { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .kai-rotor svg { animation: none; } }
+
+/* 青色弧形页脚随滚动压平 */
+.kai-footer { --curve: 70px; border-top-left-radius: 50% var(--curve); border-top-right-radius: 50% var(--curve); }
+@media (max-width: 640px) { .kai-footer { --curve: 40px; } }
+.kai-curve { --curve: 60px; border-top-left-radius: 50% var(--curve); border-top-right-radius: 50% var(--curve); }
+@media (max-width: 640px) { .kai-curve { --curve: 34px; } }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth iframe { pointer-events: none; }

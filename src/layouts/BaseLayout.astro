@@ -41,6 +41,7 @@ const canonical = new URL(Astro.url.pathname, siteInfo.url);
     <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <title>{pageTitle}</title>
+    <script is:inline>document.documentElement.classList.add("kai-pre");</script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到正文</a>
@@ -50,7 +51,7 @@ const canonical = new URL(Astro.url.pathname, siteInfo.url);
       {bigTitle && (
         <header class="kai-pagehead shell">
           {kicker && <div class="kicker">{kicker}</div>}
-          <h1 class="kai-big">{bigTitle}</h1>
+          <h1 class="kai-big" data-reveal-chars>{bigTitle}</h1>
           {(subtitle || heroTitle) && <p>{subtitle || heroTitle}</p>}
         </header>
       )}
@@ -64,6 +65,10 @@ const canonical = new URL(Astro.url.pathname, siteInfo.url);
       window.addEventListener("scroll", update, { passive: true });
       button?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }));
       update();
+    </script>
+    <script>
+      import { initKaiMotion } from "../scripts/kai-motion";
+      initKaiMotion();
     </script>
   </body>
 </html>

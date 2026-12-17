@@ -6,7 +6,7 @@ import { personalInfo } from "../config";
 <BaseLayout title="关于" bigTitle="ABOUT" kicker="WHO IS QINGJIAO" subtitle="来自青椒星球的一只青椒，认真记录生活。">
   <div class="shell ab">
     <section class="ab-intro">
-      <div class="ab-photo"><img src={personalInfo.avatar} alt="青椒" width="300" height="300" /></div>
+      <div class="ab-photo"><img src={personalInfo.avatar} alt="青椒" width="300" height="300" data-parallax /></div>
       <div class="ab-intro-text">
         <span class="eyebrow">HELLO, I'M QINGJIAO</span>
         <h2>你好，<br />很高兴和你相遇。</h2>
@@ -17,7 +17,7 @@ import { personalInfo } from "../config";
     <section class="ab-block">
       <h3 class="ab-label"><span>01</span> 关于我</h3>
       <div class="ab-body">
-        <p>你好，我是青椒，你也可以叫我 im lyy。喜欢把日常写下来——日记、随笔、摘抄，还有一些没什么道理的胡言乱语。</p>
+        <p data-fill>你好，我是青椒，你也可以叫我 im lyy。喜欢把日常写下来——日记、随笔、摘抄，还有一些没什么道理的胡言乱语。</p>
         <p>这里是我的个人博客，从原来的 Hexo 小站迁移而来。不追求每篇文章都面面俱到，只希望真实地留下生活最原本的样子。</p>
         <blockquote>遇到艰难险阻的时候，我常会想起这个世界怎么还不毁灭。——青椒</blockquote>
       </div>
@@ -60,7 +60,7 @@ import { personalInfo } from "../config";
 .ab { padding-bottom: 20px; }
 .ab-intro { display: flex; align-items: center; gap: 44px; padding: 12px 0 46px; border-bottom: 1px solid var(--line); }
 .ab-photo { flex: none; width: clamp(140px, 22vw, 260px); aspect-ratio: 1; transform: rotate(-4deg); border-radius: 10px; overflow: hidden; background: var(--accent); box-shadow: 18px 18px 0 var(--accent-soft); }
-.ab-photo img { width: 100%; height: 100%; object-fit: cover; }
+.ab-photo img { width: 100%; height: 112%; object-fit: cover; position: relative; top: -6%; will-change: transform; }
 .ab-intro-text h2 { font-size: clamp(30px, 4.4vw, 60px); line-height: 1.05; font-weight: 700; letter-spacing: -.03em; margin: 12px 0 14px; }
 .ab-intro-text p { margin: 0; color: var(--muted); font-size: 14px; letter-spacing: .04em; }
 .ab-block { padding: 44px 0 6px; }
