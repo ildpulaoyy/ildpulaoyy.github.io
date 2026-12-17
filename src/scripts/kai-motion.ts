@@ -184,10 +184,10 @@ function initFollow() {
 function initScrollFx() {
   // 弧形边缘随滚动压平
   document.querySelectorAll<HTMLElement>(".kai-footer, .kai-curve, .kai-rounder").forEach((el) => {
-    const start = getComputedStyle(el).getPropertyValue("--curve").trim() || "60px";
+    const start = getComputedStyle(el).getPropertyValue("--curve").trim() || `${Math.round(el.getBoundingClientRect().height)}px`;
     gsap.fromTo(el, { "--curve": start }, {
       "--curve": "0px", ease: "none",
-      scrollTrigger: { trigger: el, start: "top bottom", end: "top 55%", scrub: 0.8 },
+      scrollTrigger: { trigger: el, start: "top 40%", end: "top -10%", scrub: 0.8 },
     });
   });
 
