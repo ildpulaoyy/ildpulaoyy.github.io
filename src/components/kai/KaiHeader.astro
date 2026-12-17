@@ -22,6 +22,8 @@ const links = [
 <div class="kai-menu" id="kai-menu" aria-hidden="true">
   <div class="kai-menu-backdrop" data-kai-close></div>
   <div class="kai-menu-panel" role="dialog" aria-modal="true" aria-label="站点导航">
+    <div class="navbar-circle-fixed" aria-hidden="true"><div class="navbar-circle-wrapper"><div class="circle-line-div"></div></div></div>
+    <div class="kai-menu-inner">
     <nav class="kai-menu-nav" aria-label="主导航">
       {links.map(l => (
         <a href={l.url}>
@@ -38,6 +40,7 @@ const links = [
       </div>
       <div class="copy">© 2026 青椒的小站<br />DIARY · PHOTOS · LITTLE THINGS</div>
     </div>
+    </div>
   </div>
 </div>
 
@@ -49,8 +52,11 @@ const links = [
     const menu = document.getElementById("kai-menu");
     if (!topbar || !burger || !menu) return;
     const panel = menu.querySelector<HTMLElement>(".kai-menu-panel");
+    const circle = menu.querySelector<HTMLElement>(".navbar-circle-wrapper");
+    const circleWidth = circle?.getBoundingClientRect().width || 100;
     const items = [...menu.querySelectorAll<HTMLElement>(".kai-menu-nav a, .kai-menu-foot")];
     gsap.set(panel, { x: 0, xPercent: 100 });
+    if (circle) gsap.set(circle, { width: circleWidth });
     gsap.set(items, { x: 60, opacity: 0 });
     const setOpen = (open: boolean) => {
       menu.classList.toggle("is-open", open);
@@ -62,8 +68,9 @@ const links = [
       const label = document.querySelector(".kai-burger-text");
       if (label) label.textContent = open ? "Close" : "Menu";
       if (!panel) return;
-      gsap.killTweensOf([panel, ...items]);
+      gsap.killTweensOf([panel, circle, ...items]);
       gsap.to(panel, { xPercent: open ? 0 : 100, duration: open ? 0.62 : 0.5, ease: "power3.inOut" });
+      if (circle) gsap.to(circle, { width: open ? 0 : circleWidth, duration: open ? 0.62 : 0.5, ease: "power3.inOut" });
       gsap.to(items, { x: 0, opacity: open ? 1 : 0, duration: open ? 0.42 : 0.22, stagger: open ? 0.055 : 0, delay: open ? 0.22 : 0, ease: "power3.out" });
     };
     burger.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));

@@ -62,7 +62,6 @@ const liveCount = photos.filter(p => !!p.live).length;
                   <img src={p.thumb || p.src} alt={p.title} loading="lazy" decoding="async" />
                   <span class="photo-frost" aria-hidden="true"></span>
                   <span class="photo-mark" aria-hidden="true">LIVE</span>
-                  {p.live && <span class="live-badge"><span class="icon-[lucide--play-circle]"></span> LIVE</span>}
                   <span class="icon-[lucide--expand] photo-expand" aria-hidden="true"></span>
                 </button>
                 <div class="photo-caption"><strong>{p.title}</strong><span>© {p.date || g.label}</span></div>
@@ -297,18 +296,20 @@ const liveCount = photos.filter(p => !!p.live).length;
 .tl-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 22px; }
 .photo-card { min-width: 0; }
 
-.photo-item { position: relative; overflow: hidden; border: 0; border-radius: 10px; padding: 0; width: 100%; aspect-ratio: 3 / 2; background: var(--card); box-shadow: 5px 5px 0 var(--accent-soft); cursor: zoom-in; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
-.photo-item:hover { transform: translateY(-4px); box-shadow: 8px 8px 0 rgba(25,37,170,.22); }
-.photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-.photo-item:hover img { transform: scale(1.06); }
-.photo-frost { position: absolute; inset: auto 0 0 0; height: 42%; pointer-events: none; background: linear-gradient(to top, rgba(245,243,239,.42), transparent); -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); -webkit-mask-image: linear-gradient(to top, #000 12%, transparent 100%); mask-image: linear-gradient(to top, #000 12%, transparent 100%); }
-.photo-mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 58px; height: 58px; border-radius: 50%; background: rgba(245, 243, 239, .92); color: var(--accent); display: grid; place-items: center; font-family: var(--font-display); font-size: 14px; letter-spacing: .07em; box-shadow: 0 8px 26px rgba(0,0,0,.16); z-index: 2; }
-.photo-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 10px; }
-.photo-caption strong { font-size: 15px; font-weight: 700; letter-spacing: -.01em; text-transform: uppercase; color: var(--accent); }
-.photo-caption > span { flex: none; font-size: 11px; color: var(--muted); }
+.photo-item { position: relative; overflow: hidden; border: 0; border-radius: 10px; padding: 0; width: 100%; aspect-ratio: 3 / 2; background: var(--card); cursor: zoom-in; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.photo-item::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; opacity: .28; pointer-events: none; transition: opacity .4s; }
+.photo-item:hover { transform: translateY(-3px); }
+.photo-item:hover::before { opacity: .16; }
+.photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+.photo-item:hover img { transform: scale(1.3); }
+.photo-frost { position: absolute; inset: auto 0 0 0; height: 30%; z-index: 2; pointer-events: none; -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 100%); mask-image: linear-gradient(to top, #000 10%, transparent 100%); }
+.photo-mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 58px; height: 58px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-size: 14px; letter-spacing: .07em; z-index: 3; }
+.photo-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 0; }
+.photo-caption strong { font-family: var(--font-display); font-size: clamp(18px, 2vw, 26px); font-weight: 400; letter-spacing: .4px; text-transform: uppercase; color: var(--accent); }
+.photo-caption > span { flex: none; font-family: var(--font-display); font-size: 15px; color: var(--accent); }
 .photo-overlay, .photo-title, .photo-meta { display: none; }
-.photo-expand { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.88); color: #1d1d1f; font-size: 14px; opacity: 0; transform: scale(.85); transition: opacity .3s, transform .3s; }
-.photo-item:hover .photo-expand { opacity: 1; transform: scale(1); }
+.photo-expand { position: absolute; bottom: 14px; right: 14px; z-index: 4; width: 22px; height: 22px; display: grid; place-items: center; color: #fff; font-size: 18px; opacity: 0; transform: translateY(6px) scale(.85); transition: opacity .3s, transform .3s; }
+.photo-item:hover .photo-expand { opacity: 1; transform: none; }
 .live-badge { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 3px; padding: 3px 9px; border-radius: 980px; background: rgba(0,0,0,.55); color: #fff; font-size: 10px; font-weight: 600; letter-spacing: .04em; backdrop-filter: blur(6px); }
 .photo-note { text-align: center; color: var(--muted); font-size: 12px; margin: 50px 0 0; }
 

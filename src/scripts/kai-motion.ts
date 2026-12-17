@@ -278,6 +278,17 @@ function initScrollFx() {
 /* ---------- 顶部毛玻璃条：指针进入时放大、加厚模糊 ---------- */
 function initBlurBar() {
   const bar = document.querySelector<HTMLElement>(".kai-blur");
+  const top = document.querySelector<HTMLElement>(".kai-topbar");
+  if (top) {
+    const darks = [...document.querySelectorAll<HTMLElement>(".kai-statement, .more-works, .kai-footer")];
+    const sync = () => {
+      const y = 32;
+      const onDark = darks.some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom >= y; });
+      top.classList.toggle("on-dark", onDark);
+    };
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
+  }
   if (!bar || coarse()) return;
   let inside = false;
   window.addEventListener("pointermove", (e) => {
