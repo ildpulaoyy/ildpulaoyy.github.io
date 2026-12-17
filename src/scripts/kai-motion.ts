@@ -251,6 +251,25 @@ function initScrollFx() {
   }
 }
 
+/* ---------- 顶部毛玻璃条：指针进入时放大、加厚模糊 ---------- */
+function initBlurBar() {
+  const bar = document.querySelector<HTMLElement>(".kai-blur");
+  if (!bar || coarse()) return;
+  let inside = false;
+  window.addEventListener("pointermove", (e) => {
+    const limit = inside ? bar.offsetHeight : 76;
+    const hit = e.clientY <= limit;
+    if (hit === inside) return;
+    inside = hit;
+    bar.classList.toggle("is-hover", hit);
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => {
+    if (!inside) return;
+    inside = false;
+    bar.classList.remove("is-hover");
+  });
+}
+
 /* ---------- 链接翻字 / 菜单字符动画 ---------- */
 function initMicro() {
   document.querySelectorAll<HTMLElement>("[data-kai-flip]").forEach(splitFlipText);
@@ -269,6 +288,7 @@ export function initKaiMotion() {
     initMicro();
     initHeroIntro();
     initFollow();
+    initBlurBar();
     initScrollFx();
     window.addEventListener("load", () => ScrollTrigger.refresh());
   } catch (err) {

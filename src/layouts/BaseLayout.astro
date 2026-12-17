@@ -50,10 +50,12 @@ const canonical = new URL(Astro.url.pathname, siteInfo.url);
     <Search posts={posts} client:load />
     <main id="main-content" tabindex="-1">
       {bigTitle && (
-        <header class="kai-pagehead shell">
-          {kicker && <div class="kicker">{kicker}</div>}
-          <h1 class="kai-big" data-reveal-chars>{bigTitle}</h1>
-          {(subtitle || heroTitle) && <p>{subtitle || heroTitle}</p>}
+        <header class="kai-pagehead">
+          <div class="kai-pagehead-inner shell">
+            {kicker && <div class="kicker">{kicker}</div>}
+            <h1 class="kai-big" data-reveal-chars>{bigTitle}</h1>
+            {(subtitle || heroTitle) && <p>{subtitle || heroTitle}</p>}
+          </div>
         </header>
       )}
       <slot />
