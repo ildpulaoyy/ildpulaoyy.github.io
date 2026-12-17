@@ -48,7 +48,7 @@ photos.forEach((photo, index) => {
 const liveCount = photos.filter(p => !!p.live).length;
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
-<BaseLayout title="摄影墙" description="用镜头收藏平凡日子里的光。青椒的摄影墙。" bodyClass="poster-body">
+<BaseLayout title="摄影墙" description="用镜头收藏平凡日子里的光。青椒的摄影墙。" bodyClass="poster-body" skel="photos">
   <div class="poster">
     <!-- 海报刊头：点线 + 大字标 + 中英标题行 -->
     <header class="pm-head animate-rise">
@@ -218,6 +218,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
     // 切换任何一张照片前，先清理上一次的 Live 视频缓存
     resetVideo();
     currentLive = live;
+    // 灯箱大图加载期间也显示流光骨架，加载完自动撤掉
+    lbImg.classList.remove("kai-img-ready");
+    lbImg.classList.add("kai-img-loading");
     lbImg.src = src;
     lbImg.alt = el.dataset.title || "";
     lbImg.hidden = false;
@@ -242,6 +245,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
   function hide() {
     lightbox.hidden = true;
+    lbImg.classList.remove("kai-img-loading");
     lbImg.src = "";
     resetVideo();
     currentLive = "";
@@ -316,6 +320,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
     // 解不了码或加载失败：退回静图，不留黑屏
     stopLive();
   });
+  lbImg.addEventListener("load", () => lbImg.classList.remove("kai-img-loading"));
+  lbImg.addEventListener("error", () => lbImg.classList.remove("kai-img-loading"));
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox || (e.target as HTMLElement).classList.contains("lb-figure")) hide();
   });

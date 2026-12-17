@@ -341,17 +341,41 @@ function initMicro() {
   });
 }
 
+/** 等全站骨架屏淡出（kai:reveal）后再播放首屏/滚动动效，避免动画在骨架后面提前播完 */
+function whenRevealed(fn: () => void) {
+  const root = document.documentElement;
+  const w = window as unknown as { __kaiRevealed?: boolean };
+  if (w.__kaiRevealed || !root.classList.contains("kai-skel-on")) { fn(); return; }
+  let done = false;
+  const run = () => {
+    if (done) return;
+    done = true;
+    window.removeEventListener("kai:reveal", run);
+    fn();
+  };
+  window.addEventListener("kai:reveal", run);
+  window.setTimeout(run, 4500);
+}
+
 export function initKaiMotion() {
-  // 安全网：若脚本异常，3 秒后强制显示首屏内容
-  window.setTimeout(() => document.documentElement.classList.remove("kai-pre"), 3200);
+  // 安全网：若脚本异常，稍后强制显示首屏内容
+  window.setTimeout(() => document.documentElement.classList.remove("kai-pre"), 5200);
   try {
     initSmoothScroll();
     initMicro();
-    initHeroIntro();
     initFollow();
     initCardTilt();
     initBlurBar();
-    initScrollFx();
+    whenRevealed(() => {
+      try {
+        initHeroIntro();
+        initScrollFx();
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+      } catch (err) {
+        document.documentElement.classList.remove("kai-pre");
+        console.error("[kai-motion]", err);
+      }
+    });
     window.addEventListener("load", () => ScrollTrigger.refresh());
   } catch (err) {
     document.documentElement.classList.remove("kai-pre");

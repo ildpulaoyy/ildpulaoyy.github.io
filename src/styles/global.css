@@ -287,3 +287,167 @@ body.poster-body { background: #f2f1ed; }
 @media (max-width: 760px) {
   body.poster-body .kai-topbar { background: rgba(242, 241, 237, .94); border-bottom: 1px dotted rgba(25, 37, 170, .45); }
 }
+
+/* ============================================================
+   全站骨架屏（首屏加载 / 站内跳转 / 图片懒加载占位）
+   ============================================================ */
+.kai-skeleton { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; padding: 0 clamp(12px, 2.2vw, 32px); background: var(--bg); overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .42s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .42s; }
+html.kai-skel-on .kai-skeleton { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .42s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+html.kai-skel-on { scrollbar-gutter: stable; }
+html.kai-skel-on { scrollbar-gutter: stable; }
+html.kai-skel-on body { overflow: hidden; }
+body.poster-body .kai-skeleton { background: #f2f1ed; }
+
+.kai-skeleton .sk { display: block; flex: none; border-radius: 8px; background-color: var(--sk-a, #dbd8d0); background-image: linear-gradient(90deg, var(--sk-a, #dbd8d0) 25%, var(--sk-b, #f0eee9) 37%, var(--sk-a, #dbd8d0) 63%); background-size: 400% 100%; animation: kai-skel-shimmer 1.45s ease infinite; }
+.kai-skeleton .sk-blue { --sk-a: rgba(25, 37, 170, .13); --sk-b: rgba(25, 37, 170, .26); }
+.kai-skeleton .sk-inv { --sk-a: rgba(255, 255, 255, .14); --sk-b: rgba(255, 255, 255, .32); }
+@keyframes kai-skel-shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+/* 图片未加载完：在图片盒子里显示流光 */
+.kai-img-loading { background-color: #dbd8d0; background-image: linear-gradient(90deg, #dbd8d0 25%, #f0eee9 37%, #dbd8d0 63%); background-size: 400% 100%; animation: kai-skel-shimmer 1.45s ease infinite; }
+/* 正文里没有预设宽高的小图：加载时先撑出一块占位骨架，避免高度为 0 看不到占位 */
+.prose img.kai-img-loading { width: 100%; min-height: min(46vw, 280px); border-radius: 8px; }
+/* 灯箱大图加载期间：给骨架一个 4:3 的展示盒，避免宽高为 0 看不到 */
+.lb-media img.kai-img-loading { width: min(64vw, 520px); height: auto; aspect-ratio: 4 / 3; max-height: 70vh; border-radius: 16px; }
+@media (max-width: 640px) { .lb-media img.kai-img-loading { width: min(82vw, 330px); border-radius: 12px; } }
+
+.sk-top { flex: none; width: 100%; max-width: 1400px; height: 70px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.sk-logo { width: 52px; height: 16px; border-radius: 4px; }
+.sk-burger { width: 76px; height: 12px; border-radius: 4px; }
+.sk-stage { flex: 1; min-height: 0; width: 100%; max-width: 1400px; margin: 0 auto; overflow: hidden; }
+.sk-view { display: none; width: 100%; height: 100%; }
+.kai-skeleton[data-skel="home"] .sk-view[data-v="home"],
+.kai-skeleton[data-skel="list"] .sk-view[data-v="list"],
+.kai-skeleton[data-skel="post"] .sk-view[data-v="post"],
+.kai-skeleton[data-skel="photos"] .sk-view[data-v="photos"],
+.kai-skeleton[data-skel="about"] .sk-view[data-v="about"],
+.kai-skeleton[data-skel="friends"] .sk-view[data-v="friends"],
+.kai-skeleton[data-skel="messages"] .sk-view[data-v="messages"],
+.kai-skeleton[data-skel="default"] .sk-view[data-v="default"] { display: block; }
+.sk-txt { height: 12px; border-radius: 5px; }
+
+/* 通用页头（列表 / 友链 / 留言 / 404） */
+.sk-head { max-width: 1200px; margin: 0 auto; padding: clamp(20px, 5vh, 56px) 0 clamp(16px, 3vh, 32px); display: flex; flex-direction: column; gap: 14px; }
+.sk-head .sk-title { height: clamp(56px, 10vw, 128px); border-radius: clamp(10px, 1.6vw, 22px); }
+
+/* 首页 */
+.sk-home-hero { display: flex; align-items: center; justify-content: space-between; gap: 2vw; padding-top: clamp(14px, 3.6vh, 48px); }
+.sk-home-hero .sk-name { height: clamp(76px, 19vw, 260px); border-radius: clamp(12px, 2vw, 26px); }
+.sk-home-hero .sk-photo { width: clamp(108px, 20vw, 330px); aspect-ratio: 3 / 4; border-radius: clamp(10px, 1.2vw, 16px); transform: rotate(8deg); --sk-a: #ccd2e6; --sk-b: #e6e9f5; box-shadow: 0 22px 60px rgba(18, 18, 26, .10); }
+.sk-home-row { display: flex; justify-content: space-between; gap: 24px; margin-top: clamp(20px, 4vh, 42px); }
+.sk-home-meta, .sk-home-links { display: flex; flex-direction: column; gap: 12px; }
+.sk-home-links { align-items: flex-end; }
+.sk-home-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); margin-top: clamp(22px, 4.4vh, 46px); }
+.sk-wcard { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sk-wcard .sk-cover { width: 100%; aspect-ratio: 3 / 4; border-radius: 12px; }
+
+/* 文章列表 */
+.sk-pills { max-width: 1200px; margin: 0 auto 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.sk-pill { height: 36px; width: 84px; border-radius: 999px; }
+.sk-postlist { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.sk-post { display: grid; grid-template-columns: 31% minmax(0, 1fr); gap: clamp(14px, 2vw, 26px); padding: clamp(10px, 1.4vw, 18px); border-radius: 16px; background: var(--paper); }
+.sk-post .sk-pcover { width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; align-self: center; }
+.sk-post-body { min-width: 0; padding: 8px 4px; display: flex; flex-direction: column; gap: 12px; }
+.sk-post-body .sk-h3 { height: clamp(20px, 2.4vw, 30px); border-radius: 8px; }
+
+/* 文章详情 */
+.sk-posthead { max-width: 1000px; margin: 0 auto; padding: clamp(24px, 6vh, 64px) 0 clamp(16px, 3vh, 30px); display: flex; flex-direction: column; gap: 14px; }
+.sk-posthead .sk-ptitle { height: clamp(30px, 5vw, 68px); border-radius: 10px; }
+.sk-postmain { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(18px, 3vh, 32px); }
+.sk-postcover-lg { width: 100%; aspect-ratio: 16 / 7; border-radius: 16px; }
+.sk-lines { display: flex; flex-direction: column; gap: 14px; padding: 0 4px; }
+
+/* 摄影墙 */
+.sk-photos { padding-top: 4px; }
+.sk-pm-meta { display: flex; justify-content: space-between; align-items: center; padding: 0 4px 10px; }
+.sk-rule { width: 100%; height: 2px; border-radius: 2px; --sk-a: rgba(25, 37, 170, .26); --sk-b: rgba(25, 37, 170, .46); }
+.sk-pm-brand { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: clamp(8px, 1.6vh, 16px) 4px; }
+.sk-gallery { width: min(74%, 900px); height: clamp(58px, 15.5vw, 176px); border-radius: clamp(8px, 1.4vw, 18px); }
+.sk-stamp { width: 44px; height: 34px; border-radius: 6px; margin-bottom: 6px; }
+.sk-pm-lede { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 4px 12px; }
+.sk-pm-intro { margin-top: 4px; padding: clamp(16px, 2.4vw, 32px); border-radius: 18px; background: #d1e1f1; display: flex; flex-direction: column; gap: 12px; }
+.sk-pm-intro .sk { --sk-a: #b6cae2; --sk-b: #dce9f6; }
+.sk-pm-stats { display: flex; align-items: flex-end; gap: 24px; margin-top: 4px; }
+.sk-stat { width: 58px; height: 42px; border-radius: 8px; }
+.sk-stat:nth-child(2) { width: 66px; }
+.sk-pm-index { display: flex; gap: 8px; margin: 14px 0 4px; overflow: hidden; }
+.sk-pm-index .sk { width: 72px; height: 28px; border-radius: 999px; }
+.sk-pm-group { display: flex; align-items: baseline; gap: 10px; padding: 12px 4px 10px; }
+.sk-wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(44px, 6.2vw, 84px); gap: 8px; }
+.sk-tile { width: 100%; height: 100%; border-radius: 12px; }
+
+/* 关于 */
+.sk-ab-hero { position: relative; height: clamp(200px, 40vh, 380px); margin: 4px 0 10px; }
+.sk-ab-name { position: absolute; height: clamp(68px, 17vw, 230px); border-radius: clamp(10px, 1.8vw, 24px); }
+.sk-ab-name._01 { left: 0; top: 6%; width: 46%; }
+.sk-ab-name._02 { right: 0; bottom: 8%; width: 36%; }
+.sk-stack { position: absolute; left: 50%; top: 50%; width: clamp(92px, 17vw, 240px); aspect-ratio: 3 / 4.6; transform: translate(-50%, -50%) rotate(9deg); border-radius: 12px; z-index: 2; --sk-a: #ccd2e6; --sk-b: #e6e9f5; }
+.sk-ab-blue { margin: 0 calc(clamp(12px, 2.2vw, 32px) * -1); padding: clamp(42px, 8vh, 100px) clamp(20px, 6vw, 80px); background: var(--accent); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.sk-ab-blue .sk { border-radius: 8px; }
+.sk-ab-body { max-width: 1120px; margin: 0 auto; padding: clamp(24px, 4vh, 44px) 0; display: flex; flex-direction: column; gap: clamp(22px, 4vh, 42px); }
+.sk-ab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 80px); align-items: start; }
+.sk-ab-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.sk-ab-rows { display: flex; flex-direction: column; }
+.sk-ab-row { padding: clamp(12px, 2vh, 20px) 0; border-bottom: 1px solid var(--line); }
+.sk-ab-row:first-child { padding-top: 0; }
+.sk-fcard { padding: 16px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sk-fcard .sk-ic { width: 34px; height: 34px; border-radius: 10px; }
+.sk-fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* 友链 */
+.sk-friend-box { max-width: 1200px; margin: 0 auto; padding: clamp(18px, 3vw, 34px); border-radius: 16px; background: var(--paper); display: flex; flex-direction: column; gap: 18px; }
+
+/* 留言墙 */
+.sk-msg-layout { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: clamp(16px, 2.4vw, 28px); align-items: start; }
+.sk-form { padding: clamp(16px, 2vw, 26px); border-radius: 16px; background: var(--paper); display: flex; flex-direction: column; gap: 12px; }
+.sk-field { width: 100%; height: 44px; border-radius: 8px; }
+.sk-field.tall { height: clamp(92px, 16vh, 140px); }
+.sk-btn { width: 150px; height: 44px; border-radius: 10px; --sk-a: rgba(25, 37, 170, .28); --sk-b: rgba(25, 37, 170, .48); }
+.sk-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sk-note { min-height: 118px; padding: 15px; border-radius: 6px; display: flex; flex-direction: column; gap: 9px; box-shadow: 0 8px 20px rgba(18, 18, 26, .06); }
+.sk-note .sk { --sk-a: rgba(60, 55, 40, .14); --sk-b: rgba(255, 255, 255, .55); }
+
+/* 默认 / 404 */
+.sk-default-card { max-width: 760px; margin: 8px auto 0; padding: clamp(24px, 4vw, 46px); border-radius: 16px; background: var(--paper); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.sk-bignum { width: 150px; height: 76px; border-radius: 12px; }
+.sk-default-btns { display: flex; gap: 10px; margin-top: 6px; }
+
+@media (max-width: 900px) {
+  .sk-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .sk-top { height: 62px; }
+  .sk-stack { display: none; }
+  .sk-home-hero { padding-top: 8px; }
+  .sk-home-hero .sk-name { height: 21.5vw; }
+  .sk-home-row { flex-direction: column; gap: 14px; margin-top: 20px; }
+  .sk-home-links { align-items: flex-start; }
+  .sk-home-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sk-wcard:nth-child(n+4) { display: none; }
+  .sk-head { padding-top: 24px; }
+  .sk-post { grid-template-columns: 29% minmax(0, 1fr); }
+  .sk-post:nth-child(n+4) { display: none; }
+  .sk-ab-hero { height: 210px; }
+  .sk-ab-name { height: 21.5vw; }
+  .sk-ab-blue { padding: 46px 18px; }
+  .sk-ab-blue .sk { height: 17px !important; }
+  .sk-ab-grid { grid-template-columns: 1fr; gap: 22px; }
+  .sk-ab-body { padding-bottom: 10px; }
+  .sk-ab-rows { display: none; }
+  .sk-msg-layout { grid-template-columns: 1fr; }
+  .sk-fgrid { gap: 10px; }
+  .sk-postmain .sk-lines .sk:nth-last-child(-n+2) { display: none; }
+}
+@media (max-width: 640px) {
+  .sk-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 52px; gap: 7px; }
+  .sk-tile { border-radius: 12px; }
+  .sk-pm-intro { border-radius: 14px; padding: 15px; }
+  .sk-pm-intro .sk { height: 15px !important; }
+  .sk-pm-stats .sk-stat { width: 42px; height: 28px; }
+  .sk-pm-stats .sk-stat:nth-child(2) { width: 48px; }
+  .sk-pm-lede .sk { height: 20px !important; }
+  .sk-pm-index .sk:nth-child(n+5) { display: none; }
+  .sk-notes { gap: 9px; }
+  .sk-note { min-height: 96px; padding: 11px; }
+  .sk-postlist .sk-post:nth-child(n+3) { display: none; }
+}

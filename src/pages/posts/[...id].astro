@@ -17,7 +17,7 @@ const index = posts.findIndex(item => item.id === post.id);
 const related = [posts[index - 1], posts[index + 1]].filter(Boolean);
 const liveCovers = photos.filter(p => /^实况\s*\d+$/.test(p.title));
 ---
-<BaseLayout title={post.data.title} description={post.data.description} article>
+<BaseLayout title={post.data.title} description={post.data.description} article skel="post">
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 
   <div class="hero-inner"><div class="shell"><h1 class="work-big-title" data-reveal-chars>{post.data.title}</h1></div></div>

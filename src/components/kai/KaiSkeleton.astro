@@ -1,0 +1,259 @@
+---
+// 全站骨架屏：所有页面变体都随 HTML 一起下发，切换只用 data-skel，
+// 这样首屏加载和站内跳转都能立刻显示与目标页面结构一致的骨架。
+interface Props { variant?: string }
+const raw = Astro.props.variant || "default";
+const KNOWN = ["home", "list", "post", "photos", "about", "friends", "messages", "default"];
+const variant = KNOWN.includes(raw) ? raw : "default";
+---
+<div id="kai-skeleton" class="kai-skeleton" data-skel={variant} aria-hidden="true">
+  <div class="sk-top">
+    <span class="sk sk-logo"></span>
+    <span class="sk sk-burger"></span>
+  </div>
+  <div class="sk-stage">
+
+    <!-- 首页 -->
+    <div class="sk-view sk-home" data-v="home">
+      <div class="sk-home-hero">
+        <span class="sk sk-blue sk-name" style="width:46%"></span>
+        <span class="sk sk-photo"></span>
+        <span class="sk sk-blue sk-name" style="width:38%"></span>
+      </div>
+      <div class="sk-home-row">
+        <div class="sk-home-meta">
+          <span class="sk sk-txt" style="width:190px"></span>
+          <span class="sk sk-txt" style="width:128px"></span>
+          <span class="sk sk-txt" style="width:156px"></span>
+        </div>
+        <div class="sk-home-links">
+          <span class="sk sk-txt" style="width:112px;height:15px"></span>
+          <span class="sk sk-txt" style="width:112px;height:15px"></span>
+          <span class="sk sk-txt" style="width:112px;height:15px"></span>
+          <span class="sk sk-txt" style="width:112px;height:15px"></span>
+        </div>
+      </div>
+      <div class="sk-home-cards">
+        {[1, 2, 3, 4, 5].map(() => (
+          <div class="sk-wcard">
+            <span class="sk sk-cover"></span>
+            <span class="sk sk-txt" style="width:72%;height:14px"></span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- 文章列表 -->
+    <div class="sk-view" data-v="list">
+      <div class="sk-head">
+        <span class="sk sk-txt" style="width:132px"></span>
+        <span class="sk sk-blue sk-title" style="width:44%"></span>
+        <span class="sk sk-txt" style="width:min(430px,72%);height:14px"></span>
+      </div>
+      <div class="sk-pills">
+        <span class="sk sk-pill" style="width:96px"></span>
+        <span class="sk sk-pill" style="width:78px"></span>
+        <span class="sk sk-pill" style="width:86px"></span>
+        <span class="sk sk-pill" style="width:72px"></span>
+        <span class="sk sk-pill" style="width:92px"></span>
+      </div>
+      <div class="sk-postlist">
+        {[1, 2, 3, 4].map(() => (
+          <div class="sk-post">
+            <span class="sk sk-pcover"></span>
+            <div class="sk-post-body">
+              <span class="sk sk-txt" style="width:34%"></span>
+              <span class="sk sk-blue sk-h3" style="width:76%"></span>
+              <span class="sk sk-txt" style="width:100%;height:13px"></span>
+              <span class="sk sk-txt" style="width:86%;height:13px"></span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- 文章详情 -->
+    <div class="sk-view" data-v="post">
+      <div class="sk-posthead">
+        <span class="sk sk-txt" style="width:118px"></span>
+        <span class="sk sk-blue sk-ptitle" style="width:88%"></span>
+        <span class="sk sk-blue sk-ptitle" style="width:54%"></span>
+      </div>
+      <div class="sk-postmain">
+        <span class="sk sk-postcover-lg"></span>
+        <div class="sk-lines">
+          <span class="sk sk-txt" style="width:100%;height:13px"></span>
+          <span class="sk sk-txt" style="width:96%;height:13px"></span>
+          <span class="sk sk-txt" style="width:99%;height:13px"></span>
+          <span class="sk sk-txt" style="width:72%;height:13px"></span>
+          <span class="sk sk-txt" style="width:100%;height:13px;margin-top:8px"></span>
+          <span class="sk sk-txt" style="width:90%;height:13px"></span>
+          <span class="sk sk-txt" style="width:58%;height:13px"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 摄影墙 -->
+    <div class="sk-view sk-photos" data-v="photos">
+      <div class="sk-pm-meta">
+        <span class="sk sk-txt" style="width:190px;height:10px"></span>
+        <span class="sk sk-txt" style="width:54px;height:10px"></span>
+      </div>
+      <span class="sk sk-rule"></span>
+      <div class="sk-pm-brand">
+        <span class="sk sk-blue sk-gallery"></span>
+        <span class="sk sk-stamp"></span>
+      </div>
+      <span class="sk sk-rule"></span>
+      <div class="sk-pm-lede">
+        <span class="sk sk-blue" style="width:76px;height:26px"></span>
+        <span class="sk sk-blue" style="width:168px;height:26px"></span>
+      </div>
+      <div class="sk-pm-intro">
+        <span class="sk sk-txt" style="width:58%;height:19px"></span>
+        <span class="sk sk-txt" style="width:44%;height:19px"></span>
+        <div class="sk-pm-stats">
+          <span class="sk sk-stat"></span>
+          <span class="sk sk-stat"></span>
+          <span class="sk sk-stat"></span>
+        </div>
+      </div>
+      <div class="sk-pm-index">
+        <span class="sk" style="--sk-a:rgba(25,37,170,.34);--sk-b:rgba(25,37,170,.5)"></span>
+        <span class="sk"></span>
+        <span class="sk"></span>
+        <span class="sk"></span>
+        <span class="sk"></span>
+        <span class="sk"></span>
+      </div>
+      <div class="sk-pm-group">
+        <span class="sk sk-blue" style="width:34px;height:30px;border-radius:6px"></span>
+        <span class="sk sk-txt" style="width:128px;height:14px"></span>
+        <span class="sk sk-txt" style="width:66px;height:10px;margin-left:auto"></span>
+      </div>
+      <div class="sk-wall">
+        <span class="sk sk-tile" style="grid-column:span 1;grid-row:span 4"></span>
+        <span class="sk sk-tile" style="grid-column:span 1;grid-row:span 3"></span>
+        <span class="sk sk-tile" style="grid-column:span 2;grid-row:span 4"></span>
+        <span class="sk sk-tile" style="grid-column:span 2;grid-row:span 3"></span>
+        <span class="sk sk-tile" style="grid-column:span 1;grid-row:span 3"></span>
+        <span class="sk sk-tile" style="grid-column:span 1;grid-row:span 4"></span>
+      </div>
+    </div>
+
+    <!-- 关于 -->
+    <div class="sk-view" data-v="about">
+      <div class="sk-ab-hero">
+        <span class="sk sk-blue sk-ab-name _01"></span>
+        <span class="sk sk-stack"></span>
+        <span class="sk sk-blue sk-ab-name _02"></span>
+      </div>
+      <div class="sk-ab-blue">
+        <span class="sk sk-inv" style="width:88%;height:22px"></span>
+        <span class="sk sk-inv" style="width:76%;height:22px"></span>
+        <span class="sk sk-inv" style="width:58%;height:22px"></span>
+      </div>
+      <div class="sk-ab-body">
+        <div class="sk-ab-grid">
+          <div class="sk-ab-col">
+            <span class="sk sk-blue" style="width:74%;height:22px"></span>
+            <span class="sk sk-txt" style="width:100%;height:12px;margin-top:6px"></span>
+            <span class="sk sk-txt" style="width:92%;height:12px"></span>
+            <span class="sk sk-txt" style="width:64%;height:12px"></span>
+          </div>
+          <div class="sk-ab-rows">
+            {[70, 56, 48, 62].map((w) => (
+              <div class="sk-ab-row"><span class="sk" style={`width:${w}%;height:24px`}></span></div>
+            ))}
+          </div>
+        </div>
+        <div class="sk-ab-grid">
+          <div class="sk-ab-col">
+            <span class="sk sk-blue" style="width:60%;height:22px"></span>
+            <span class="sk sk-txt" style="width:96%;height:12px;margin-top:6px"></span>
+            <span class="sk sk-txt" style="width:70%;height:12px"></span>
+          </div>
+          <div class="sk-fgrid">
+            {[1, 2, 3, 4].map(() => (
+              <div class="sk-fcard">
+                <span class="sk sk-ic"></span>
+                <span class="sk sk-txt" style="width:56%;height:14px"></span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 友链 -->
+    <div class="sk-view" data-v="friends">
+      <div class="sk-head">
+        <span class="sk sk-txt" style="width:150px"></span>
+        <span class="sk sk-blue sk-title" style="width:52%"></span>
+        <span class="sk sk-txt" style="width:min(420px,70%);height:14px"></span>
+      </div>
+      <div class="sk-friend-box">
+        <div class="sk-ab-col">
+          <span class="sk sk-blue" style="width:38%;height:22px"></span>
+          <span class="sk sk-txt" style="width:62%;height:12px"></span>
+        </div>
+        <div class="sk-fgrid">
+          {[1, 2, 3, 4].map(() => (
+            <div class="sk-fcard">
+              <span class="sk sk-ic"></span>
+              <span class="sk sk-txt" style="width:44%;height:16px"></span>
+              <span class="sk sk-txt" style="width:92%;height:10px"></span>
+              <span class="sk sk-txt" style="width:58%;height:10px"></span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- 留言墙 -->
+    <div class="sk-view" data-v="messages">
+      <div class="sk-head">
+        <span class="sk sk-txt" style="width:140px"></span>
+        <span class="sk sk-blue sk-title" style="width:58%"></span>
+        <span class="sk sk-txt" style="width:min(430px,72%);height:14px"></span>
+      </div>
+      <div class="sk-msg-layout">
+        <div class="sk-form">
+          <span class="sk sk-txt" style="width:42%;height:18px"></span>
+          <span class="sk sk-txt" style="width:26%;height:10px"></span>
+          <span class="sk sk-field"></span>
+          <span class="sk sk-txt" style="width:26%;height:10px"></span>
+          <span class="sk sk-field tall"></span>
+          <span class="sk sk-field" style="width:56%"></span>
+          <span class="sk sk-btn"></span>
+        </div>
+        <div class="sk-notes">
+          <div class="sk-note" style="background:#fbf1c4"><span class="sk sk-txt" style="width:46%;height:11px"></span><span class="sk sk-txt" style="width:94%;height:10px"></span><span class="sk sk-txt" style="width:78%;height:10px"></span><span class="sk sk-txt" style="width:34%;height:9px;margin-top:auto"></span></div>
+          <div class="sk-note" style="background:#f6d9d5"><span class="sk sk-txt" style="width:52%;height:11px"></span><span class="sk sk-txt" style="width:88%;height:10px"></span><span class="sk sk-txt" style="width:66%;height:10px"></span><span class="sk sk-txt" style="width:34%;height:9px;margin-top:auto"></span></div>
+          <div class="sk-note" style="background:#d9ebd5"><span class="sk sk-txt" style="width:40%;height:11px"></span><span class="sk sk-txt" style="width:92%;height:10px"></span><span class="sk sk-txt" style="width:70%;height:10px"></span><span class="sk sk-txt" style="width:34%;height:9px;margin-top:auto"></span></div>
+          <div class="sk-note" style="background:#d7e3f4"><span class="sk sk-txt" style="width:50%;height:11px"></span><span class="sk sk-txt" style="width:84%;height:10px"></span><span class="sk sk-txt" style="width:72%;height:10px"></span><span class="sk sk-txt" style="width:34%;height:9px;margin-top:auto"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 默认 / 404 -->
+    <div class="sk-view" data-v="default">
+      <div class="sk-head">
+        <span class="sk sk-txt" style="width:126px"></span>
+        <span class="sk sk-blue sk-title" style="width:48%"></span>
+        <span class="sk sk-txt" style="width:min(380px,66%);height:14px"></span>
+      </div>
+      <div class="sk-default-card">
+        <span class="sk sk-blue sk-bignum"></span>
+        <span class="sk sk-txt" style="width:56%;height:18px"></span>
+        <span class="sk sk-txt" style="width:74%;height:12px"></span>
+        <span class="sk sk-txt" style="width:46%;height:12px"></span>
+        <div class="sk-default-btns">
+          <span class="sk sk-btn" style="width:128px"></span>
+          <span class="sk sk-btn" style="width:112px"></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

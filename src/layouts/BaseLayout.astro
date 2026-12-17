@@ -4,6 +4,7 @@ import { siteInfo } from "../config";
 import "../styles/global.css";
 import KaiHeader from "../components/kai/KaiHeader.astro";
 import KaiFooter from "../components/kai/KaiFooter.astro";
+import KaiSkeleton from "../components/kai/KaiSkeleton.astro";
 import Search from "../components/header/Search.vue";
 import { getPosts, summarize } from "../lib/posts";
 interface Props {
@@ -16,8 +17,9 @@ interface Props {
   home?: boolean;
   article?: boolean;
   bodyClass?: string;
+  skel?: string;
 }
-const { title, description = siteInfo.description, bigTitle, kicker, heroTitle, subtitle, home = false, article = false, bodyClass } = Astro.props;
+const { title, description = siteInfo.description, bigTitle, kicker, heroTitle, subtitle, home = false, article = false, bodyClass, skel = "default" } = Astro.props;
 const posts = (await getPosts()).map(summarize);
 const pageTitle = title ? `${title} · ${siteInfo.title}` : `${siteInfo.title} · 记录热爱与日常`;
 const canonical = new URL(Astro.url.pathname, siteInfo.url);
@@ -42,9 +44,20 @@ const canonical = new URL(Astro.url.pathname, siteInfo.url);
     <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <title>{pageTitle}</title>
-    <script is:inline>document.documentElement.classList.add("kai-pre");</script>
+    <script is:inline>
+      document.documentElement.classList.add("kai-pre", "kai-skel-on");
+      window.setTimeout(function () {
+        var r = document.documentElement;
+        if (r.classList.contains("kai-skel-on")) {
+          r.classList.remove("kai-skel-on");
+          window.__kaiRevealed = true;
+          window.dispatchEvent(new Event("kai:reveal"));
+        }
+      }, 9000);
+    </script>
   </head>
   <body class={bodyClass}>
+    <KaiSkeleton variant={skel} />
     <a class="skip-link" href="#main-content">跳到正文</a>
     <KaiHeader />
     <div class="kai-blur" aria-hidden="true"></div>
@@ -71,7 +84,9 @@ const canonical = new URL(Astro.url.pathname, siteInfo.url);
       update();
     </script>
     <script>
+      import { initKaiSkeleton } from "../scripts/kai-skeleton";
       import { initKaiMotion } from "../scripts/kai-motion";
+      initKaiSkeleton();
       initKaiMotion();
     </script>
   </body>
