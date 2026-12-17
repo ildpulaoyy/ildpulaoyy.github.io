@@ -16,7 +16,7 @@ const index = posts.findIndex(item => item.id === post.id);
 const newer = posts[index - 1];
 const older = posts[index + 1];
 ---
-<BaseLayout title={post.data.title} description={post.data.description} heroTitle="读一段文字，留一点时光" heroSubtitle="认真记录的每个瞬间，都有自己的光。" article>
+<BaseLayout title={post.data.title} description={post.data.description} article>
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
   <div class="shell article-layout">
     <article class="card article-detail">
@@ -90,7 +90,7 @@ const older = posts[index + 1];
   </script>
 </BaseLayout>
 <style>
-.article-layout { max-width: 1130px; display: grid; grid-template-columns: minmax(0,1fr) 235px; gap: 25px; align-items: start; padding-top: 20px; padding-bottom: 45px; }
+.article-layout { max-width: 1130px; display: grid; grid-template-columns: minmax(0,1fr) 235px; gap: 25px; align-items: start; padding-top: 108px; padding-bottom: 45px; }
 .article-detail { padding: 40px 42px; min-width: 0; }
 .article-header { padding-top: 6px; text-align: center; }
 .article-kicker { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--accent); background: var(--accent-soft); padding: 5px 14px; border-radius: 980px; margin-bottom: 22px; }
@@ -110,7 +110,7 @@ const older = posts[index + 1];
 .toc a span { color: var(--accent); font: 11px/2 var(--font-ui); }
 .toc a.active, .toc a:hover { color: var(--accent); }
 .toc .nested { margin-left: 12px; }
-.reading-progress { position: fixed; top: 70px; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 41; }
+.reading-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 61; }
 .article-ending { margin: 40px 0 28px; text-align: center; color: var(--muted); font-size: 11px; }
 .article-ending > span { color: var(--accent); font-size: 26px; }
 .article-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 20px 0; border-top: 1px solid var(--line); }

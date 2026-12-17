@@ -1,0 +1,64 @@
+---
+import { withBase } from "../../lib/urls";
+import { personalInfo } from "../../config";
+
+const links = [
+  { en: "HOME", cn: "首页", no: "01", url: withBase("/") },
+  { en: "POSTS", cn: "文章", no: "02", url: withBase("/posts/") },
+  { en: "GALLERY", cn: "摄影", no: "03", url: withBase("/photos/") },
+  { en: "GUESTBOOK", cn: "留言", no: "04", url: withBase("/messages/") },
+  { en: "FRIENDS", cn: "友链", no: "05", url: withBase("/friends/") },
+  { en: "ABOUT", cn: "关于", no: "06", url: withBase("/about/") },
+];
+---
+<header class="kai-topbar" id="kai-topbar">
+  <a class="kai-logo" href={withBase("/")} aria-label="青椒的小站 首页">Q—J<sup>©</sup></a>
+  <button class="kai-burger" id="kai-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="kai-menu">
+    <span class="kai-burger-text">Menu</span>
+    <span class="kai-burger-lines" aria-hidden="true"><i></i><i></i></span>
+  </button>
+</header>
+
+<div class="kai-menu" id="kai-menu" aria-hidden="true">
+  <div class="kai-menu-backdrop" data-kai-close></div>
+  <div class="kai-menu-panel" role="dialog" aria-modal="true" aria-label="站点导航">
+    <nav class="kai-menu-nav" aria-label="主导航">
+      {links.map(l => (
+        <a href={l.url}>
+          <span>{l.en}<span class="cn">{l.cn}</span></span>
+          <small>{l.no}</small>
+        </a>
+      ))}
+    </nav>
+    <div class="kai-menu-foot">
+      <div class="socials">
+        <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span class="icon-[jam--github]"></span></a>
+        <a href={withBase("/rss.xml")} aria-label="RSS"><span class="icon-[lucide--rss]"></span></a>
+        <a href={withBase("/messages/")} aria-label="留言板"><span class="icon-[lucide--mail]"></span></a>
+      </div>
+      <div class="copy">© 2026 青椒的小站<br />DIARY · PHOTOS · LITTLE THINGS</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const topbar = document.getElementById("kai-topbar");
+    const burger = document.getElementById("kai-burger");
+    const menu = document.getElementById("kai-menu");
+    if (!topbar || !burger || !menu) return;
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle("is-open", open);
+      topbar.classList.toggle("is-menu-open", open);
+      document.body.classList.toggle("kai-menu-open", open);
+      menu.setAttribute("aria-hidden", String(!open));
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
+      document.querySelector(".kai-burger-text")!.textContent = open ? "Close" : "Menu";
+    };
+    burger.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+    menu.querySelectorAll("[data-kai-close], .kai-menu-nav a").forEach(el => el.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
+    if (menu.classList.contains("is-open")) setOpen(false);
+  })();
+</script>

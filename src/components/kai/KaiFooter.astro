@@ -1,0 +1,21 @@
+---
+import { withBase } from "../../lib/urls";
+import { personalInfo } from "../../config";
+const year = new Date().getFullYear();
+---
+<footer class="kai-footer">
+  <div class="kai-footer-inner">
+    <p class="kai-footer-title">LET'S TALK</p>
+    <div class="kai-footer-sub">
+      <a href={withBase("/messages/")}>留个言</a>
+      <a href={personalInfo.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={withBase("/rss.xml")}>RSS 订阅</a>
+      <a href={withBase("/about/")}>关于我</a>
+    </div>
+    <div class="kai-footer-bottom">
+      <span>© {year} 青椒的小站 · im lyy</span>
+      <span>记录每一次心动与成长</span>
+      <a href="#main-content">回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>

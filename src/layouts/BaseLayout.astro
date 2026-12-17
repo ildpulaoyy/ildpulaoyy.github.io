@@ -2,13 +2,21 @@
 import { withBase } from "../lib/urls";
 import { siteInfo } from "../config";
 import "../styles/global.css";
-import Navigation from "../components/header/Navigation.vue";
-import Welcome from "../components/header/Welcome.astro";
+import KaiHeader from "../components/kai/KaiHeader.astro";
+import KaiFooter from "../components/kai/KaiFooter.astro";
 import Search from "../components/header/Search.vue";
-import MainContainer from "../components/MainContainer.vue";
 import { getPosts, summarize } from "../lib/posts";
-interface Props { title?: string; description?: string; heroTitle?: string; heroSubtitle?: string; home?: boolean; article?: boolean }
-const { title, description = siteInfo.description, heroTitle, heroSubtitle, home = false, article = false } = Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+  bigTitle?: string;
+  kicker?: string;
+  heroTitle?: string;
+  subtitle?: string;
+  home?: boolean;
+  article?: boolean;
+}
+const { title, description = siteInfo.description, bigTitle, kicker, heroTitle, subtitle, home = false, article = false } = Astro.props;
 const posts = (await getPosts()).map(summarize);
 const pageTitle = title ? `${title} · ${siteInfo.title}` : `${siteInfo.title} · 记录热爱与日常`;
 const canonical = new URL(Astro.url.pathname, siteInfo.url);
@@ -22,7 +30,7 @@ const canonical = new URL(Astro.url.pathname, siteInfo.url);
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="keywords" content={siteInfo.keywords.join(", ")} />
-    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="theme-color" content="#e8e6e0" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={article ? "article" : "website"} />
@@ -30,28 +38,25 @@ const canonical = new URL(Astro.url.pathname, siteInfo.url);
     <meta property="og:image" content={new URL(withBase("/images/hero.webp"), siteInfo.url)} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title="青椒的小站 RSS" href={withBase("/rss.xml")} />
+    <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <title>{pageTitle}</title>
-    <script is:inline>
-      (() => {
-        let theme;
-        try { theme = localStorage.getItem("theme"); } catch {}
-        document.documentElement.classList.toggle("dark", theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches));
-      })();
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到正文</a>
-    <Navigation pathname={Astro.url.pathname} client:load />
+    <KaiHeader />
     <Search posts={posts} client:load />
-    <Welcome compact={!home} title={heroTitle} subtitle={heroSubtitle} />
-    <MainContainer>
-      <main id="main-content" tabindex="-1"><slot /></main>
-    </MainContainer>
-    <footer class="site-footer">
-      <a href={withBase("/")} class="footer-mark">青椒<span class="accent">.</span></a>
-      <p>记录每一次心动与成长。</p>
-      <p>© {new Date().getFullYear()} 青椒 (im lyy) · Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> &amp; <span class="accent">♥</span> · <a href={withBase("/rss.xml")}>RSS 订阅</a> · <a href={withBase("/about/")}>关于本站</a></p>
-    </footer>
+    <main id="main-content" tabindex="-1">
+      {bigTitle && (
+        <header class="kai-pagehead shell">
+          {kicker && <div class="kicker">{kicker}</div>}
+          <h1 class="kai-big">{bigTitle}</h1>
+          {(subtitle || heroTitle) && <p>{subtitle || heroTitle}</p>}
+        </header>
+      )}
+      <slot />
+    </main>
+    <KaiFooter />
     <button class="back-top" id="back-top" aria-label="回到顶部" hidden><span class="icon-[lucide--arrow-up]"></span></button>
     <script>
       const button = document.querySelector<HTMLButtonElement>("#back-top");

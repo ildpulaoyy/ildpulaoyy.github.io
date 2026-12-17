@@ -17,11 +17,9 @@ photos.forEach((photo, index) => {
 // 实况照片数量：只用于顶部统计，不再单独分区展示（否则同一张照片会出现两次）
 const liveCount = photos.filter(p => !!p.live).length;
 ---
-<BaseLayout title="摄影墙" description="用镜头收藏平凡日子里的光。青椒的摄影墙。" heroTitle="摄影墙" heroSubtitle="用镜头，收藏平凡日子里的光。">
+<BaseLayout title="摄影墙" description="用镜头收藏平凡日子里的光。青椒的摄影墙。" bigTitle="GALLERY" kicker="THE GALLERY · 光影收藏夹" subtitle="用镜头，收藏平凡日子里的光。一些想留住的瞬间，按快门的时候，风刚好经过。">
   <div class="photo-page">
     <header class="photo-head animate-rise">
-      <span class="eyebrow">THE GALLERY · 光影收藏夹</span>
-      <p>一些想留住的瞬间，按快门的时候，风刚好经过。</p>
       <div class="photo-count"><span class="icon-[lucide--images]" aria-hidden="true"></span> 共 {photos.length} 张 · {groups.length} 个时间点{liveCount > 0 && <span class="pc-live"> · {liveCount} 张实况</span>}</div>
     </header>
 
