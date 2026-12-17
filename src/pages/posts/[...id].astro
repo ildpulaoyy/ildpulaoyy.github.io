@@ -130,5 +130,5 @@ const older = posts[index + 1];
 .adjacent-posts a:hover { color: var(--accent); }
 .mobile-toc { display: none; }
 @media(max-width:900px) { .article-layout { grid-template-columns: 1fr; max-width: 800px; } .article-sidebar { display: none; } .mobile-toc { display: block; background: var(--accent-soft); padding: 15px 20px; border-radius: 12px; margin: 25px 0; color: var(--accent); font-size: 13px; } .mobile-toc summary { cursor: pointer; } .mobile-toc ol { padding-left: 18px; margin: 12px 0 0; } .mobile-toc li { margin: 8px 0; } }
-@media(max-width:760px) { .article-detail { padding: 26px 20px; } .article-header h1 { font-size: 31px; } .article-deck { font-size: 15px; } .article-cover { height: 200px; border-radius: 14px; } .reading-progress { top: 62px; } }
+@media(max-width:760px) { .article-layout { padding-top: calc(104px + env(safe-area-inset-top, 0px)); } .article-detail { padding: 26px 20px; } .article-header h1 { font-size: 31px; } .article-deck { font-size: 15px; } .article-cover { height: 200px; border-radius: 14px; } .reading-progress { top: calc(62px + env(safe-area-inset-top, 0px)); } }
 </style>
