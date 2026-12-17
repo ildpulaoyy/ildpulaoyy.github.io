@@ -230,11 +230,25 @@ function initScrollFx() {
   gsap.utils.toArray<HTMLElement>("[data-fill]").forEach((el) => {
     const chars = splitFillChars(el);
     if (!chars.length) return;
-    gsap.set(chars, { color: "#b9b4a6" });
+    const from = el.dataset.fillFrom || "#b9b4a6";
+    const to = el.dataset.fillTo || "#12121a";
+    gsap.set(chars, { color: from });
     gsap.to(chars, {
-      color: "#12121a", ease: "none", duration: 0.4, stagger: 0.035,
-      scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 52%", scrub: 0.7 },
+      color: to, ease: "none", duration: 0.4, stagger: 0.035,
+      scrollTrigger: { trigger: el, start: el.dataset.fillStart || "top 82%", end: el.dataset.fillEnd || "bottom 52%", scrub: 0.7 },
     });
+  });
+
+  // 签名路径描绘
+  gsap.utils.toArray<SVGPathElement>("[data-draw]").forEach((path) => {
+    const len = path.getTotalLength();
+    gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+    gsap.to(path, { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut", scrollTrigger: { trigger: path, start: "top 88%", once: true } });
+  });
+
+  // 文章正文逐段浮现
+  gsap.utils.toArray<HTMLElement>(".article-detail .prose > p, .article-detail .prose > h2, .article-detail .prose > h3, .article-detail .prose > blockquote").forEach((el) => {
+    gsap.from(el, { y: 22, opacity: 0, duration: 0.75, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 93%", once: true } });
   });
 
   // 图片视差
@@ -270,6 +284,22 @@ function initBlurBar() {
   });
 }
 
+/* ---------- 卡片随鼠标轻微位移 ---------- */
+function initCardTilt() {
+  if (coarse() || reduce()) return;
+  document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((card) => {
+    const target = card.querySelector<HTMLElement>(".kw-cover") || card;
+    const xTo = gsap.quickTo(target, "x", { duration: 0.6, ease: "power3" });
+    const yTo = gsap.quickTo(target, "y", { duration: 0.6, ease: "power3" });
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      xTo(((e.clientX - r.left) / r.width - 0.5) * 24);
+      yTo(((e.clientY - r.top) / r.height - 0.5) * 18);
+    }, { passive: true });
+    card.addEventListener("pointerleave", () => { xTo(0); yTo(0); });
+  });
+}
+
 /* ---------- 链接翻字 / 菜单字符动画 ---------- */
 function initMicro() {
   document.querySelectorAll<HTMLElement>("[data-kai-flip]").forEach(splitFlipText);
@@ -288,6 +318,7 @@ export function initKaiMotion() {
     initMicro();
     initHeroIntro();
     initFollow();
+    initCardTilt();
     initBlurBar();
     initScrollFx();
     window.addEventListener("load", () => ScrollTrigger.refresh());

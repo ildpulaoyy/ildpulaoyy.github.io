@@ -60,7 +60,10 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
       <p data-reveal>来自青椒星球 / 喜欢记录 / 保持好奇</p>
       <p data-reveal>日记、随笔、摘抄，还有每天遇见的细小风景。这里收藏着我从 2022 年至今写下的文字与拍下的瞬间。</p>
       <p data-reveal>不追求每篇文章都面面俱到，只希望真实地留下生活最原本的样子。</p>
-      <div class="intro-sign" data-reveal>青椒 / im lyy</div>
+      <div class="intro-sign" data-reveal>
+        <span>青椒 / im lyy</span>
+        <svg viewBox="0 0 240 90" aria-hidden="true"><path data-draw d="M8,66 C34,18 52,72 72,50 C88,32 94,14 106,38 C118,60 130,70 142,46 C155,20 166,54 180,50 C198,45 210,26 230,20" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </div>
     </div>
     <div class="intro-visual">
       <div class="kai-rotor intro-rotor" aria-hidden="true">
@@ -73,14 +76,22 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
     </div>
   </section>
 
-  <div class="kai-rounder" aria-hidden="true"><div class="kai-rounder-circle"></div></div>
+  <!-- 蓝底大字：随滚动逐字浮现 -->
+  <section class="kai-statement">
+    <div class="shell">
+      <p class="statement-lead" data-reveal>FROM QINGJIAO PLANET / 记录每一次心动与成长</p>
+      <p class="statement-fill" data-fill data-fill-from="rgba(255,255,255,.20)" data-fill-to="#ffffff" data-fill-start="top 76%" data-fill-end="bottom 42%">日记、随笔、摘抄，还有每天遇见的细小风景。这里收藏着我从 2022 年至今写下的文字与拍下的瞬间。把它们串起来，就是这几年的我。谢谢你，在互联网的某个角落找到了这里。</p>
+    </div>
+  </section>
+
+  <div class="kai-rounder" aria-hidden="true"><div class="kai-rounder-circle" style="background:var(--accent)"></div></div>
 
   <!-- 作品 / 最新文章 -->
   <section class="kai-work shell">
     <div class="kw-head">
       <div>
         <span class="eyebrow">WORK ({String(latest.length).padStart(2, "0")})</span>
-        <h2 class="kai-big">WORK</h2>
+        <h2 class="kai-big" data-reveal-chars>WORK</h2>
       </div>
       <a class="kw-all" href={withBase("/posts/")} data-kai-flip>ALL POSTS <span>文章</span> ↗</a>
     </div>
@@ -88,7 +99,7 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
       {latest.map((post, i) => {
         const cover = liveCovers[i % liveCovers.length];
         return (
-          <a class="kw-card" href={withBase(`/posts/${post.id}/`)}>
+          <a class="kw-card" href={withBase(`/posts/${post.id}/`)} data-tilt>
             <div class="kw-cover">
               <img src={cover?.src || cover?.thumb || withBase("/images/hero.webp")} alt={post.title} loading="lazy" decoding="async" />
               <span class="kw-mark" aria-hidden="true">LIVE</span>
@@ -97,6 +108,29 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
           </a>
         );
       })}
+    </div>
+  </section>
+
+  <section class="kai-skills shell">
+    <div class="kw-head">
+      <div>
+        <span class="eyebrow">SKILLS AND MORE</span>
+        <h2 class="kai-big" data-reveal-chars>SKILLS</h2>
+      </div>
+    </div>
+    <div class="skills-grid">
+      {[
+        ["01", "Astro / Vue / TypeScript", "把灵感变成小小的作品"],
+        ["02", "写作 / 日记 / 摘抄", "留下生活原本的样子"],
+        ["03", "摄影 / 实况 / 光影", "收藏平凡日子里的亮光"],
+        ["04", "记录 / 分享 / 保持好奇", "慢慢做喜欢的事"],
+      ].map(([no, title, desc]) => (
+        <div class="skill-row" data-reveal>
+          <span class="skill-no">{no}</span>
+          <div><strong>{title}</strong><p>{desc}</p></div>
+          <span class="skill-arrow" aria-hidden="true">↗</span>
+        </div>
+      ))}
     </div>
   </section>
 </BaseLayout>
@@ -126,7 +160,9 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
 .kai-intro { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 7vw; align-items: center; background: var(--paper); padding-top: 70px; padding-bottom: 90px; }
 .intro-copy .eyebrow { display: block; margin-bottom: 30px; }
 .intro-copy p { margin: 0 0 22px; max-width: 470px; font-size: 14px; font-weight: 600; line-height: 1.85; letter-spacing: .03em; text-transform: uppercase; color: var(--accent); }
-.intro-sign { margin-top: 46px; font-family: var(--font-display); font-size: 42px; color: var(--accent); line-height: 1; }
+.intro-sign { margin-top: 46px; color: var(--accent); }
+.intro-sign > span { font-family: var(--font-display); font-size: 42px; line-height: 1; display: block; }
+.intro-sign svg { width: 200px; height: 76px; margin-top: 4px; display: block; }
 .intro-visual { position: relative; }
 .intro-visual > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; display: block; }
 .intro-rotor { right: -34px; bottom: auto; top: -60px; left: auto; margin: 0; }
@@ -152,6 +188,20 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
 .kw-meta > span { flex: none; font-size: 12px; font-weight: 600; color: var(--muted); }
 .kw-card:hover h3 { opacity: .75; }
 
+.kai-statement { background: var(--accent); color: #fff; padding: 120px 0 110px; }
+.statement-lead { margin: 0 0 38px; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.9); }
+.statement-fill { margin: 0 auto; max-width: 1080px; text-align: center; font-family: var(--font-ui); font-size: clamp(26px, 4.4vw, 64px); line-height: 1.28; font-weight: 700; letter-spacing: -.01em; }
+
+.kai-skills { padding-top: 40px; }
+.skills-grid { margin-top: 22px; border-top: 1px solid var(--line); }
+.skill-row { display: grid; grid-template-columns: 72px 1fr 30px; gap: 20px; align-items: center; padding: 22px 4px; border-bottom: 1px solid var(--line); transition: padding .35s cubic-bezier(.2,.8,.2,1), color .35s; }
+.skill-row:hover { padding-left: 18px; color: var(--accent); }
+.skill-no { font-family: var(--font-display); font-size: 26px; color: var(--accent); line-height: 1; }
+.skill-row strong { font-size: clamp(18px, 2.4vw, 30px); font-weight: 700; letter-spacing: -.01em; }
+.skill-row p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+.skill-arrow { font-size: 22px; opacity: 0; transform: translate(-8px, 8px); transition: opacity .3s, transform .3s; }
+.skill-row:hover .skill-arrow { opacity: 1; transform: none; }
+
 @media (max-width: 760px) {
   .kh { padding: calc(96px + env(safe-area-inset-top, 0px)) 16px 20px; }
   .kh-name { font-size: 21.5vw; }
@@ -165,6 +215,10 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
   .kai-rounder { height: var(--curve, 60px); }
   .kai-intro { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; padding-bottom: 64px; }
   .intro-rotor { width: 72px; height: 72px; right: -6px; top: -38px; }
+  .intro-sign svg { width: 150px; height: 58px; }
+  .kai-statement { padding: 80px 0 70px; }
+  .statement-fill { font-size: clamp(23px, 6.6vw, 34px); }
+  .skill-row { grid-template-columns: 44px 1fr 20px; gap: 12px; padding: 18px 0; }
   .kai-work { padding-top: 62px; }
   .kw-head { flex-direction: column; align-items: flex-start; gap: 8px; }
   .kw-all { padding-bottom: 0; }
