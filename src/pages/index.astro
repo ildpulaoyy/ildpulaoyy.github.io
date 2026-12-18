@@ -9,6 +9,12 @@ import { coverAt } from "../lib/covers";
 const posts = (await getPosts()).map(summarize);
 const latest = posts.slice(0, 5);
 const gallery = photos.slice(0, 6);
+// 首页文章卡片：封面图对应的实况视频（划入视口自动播放一遍）
+const latestCards = latest.map((post, i) => {
+  const cover = coverAt(i);
+  const live = photos.find(p => p.src === cover)?.live || "";
+  return { post, cover, live };
+});
 // 首页文章封面与文章列表/详情共用同一封面池（实况 01… 与初音未来）
 const writingCover = coverAt(0) || personalInfo.avatar;
 const services = [
@@ -97,17 +103,16 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
       <a class="kw-all" href={withBase("/posts/")} data-kai-flip>ALL POSTS <span>文章</span> ↗</a>
     </div>
     <div class="kw-grid">
-      {latest.map((post, i) => {
-        return (
-          <a class="kw-card" href={withBase(`/posts/${post.id}/`)} data-tilt>
-            <div class="kw-cover">
-              <img src={coverAt(i)} alt={post.title} loading="lazy" decoding="async" />
-              <span class="kw-mark" aria-hidden="true"><LiveIcon size={34} /></span>
-            </div>
-            <div class="kw-meta"><h3>{post.title}</h3><span>© {post.date.slice(0, 4)}</span></div>
-          </a>
-        );
-      })}
+      {latestCards.map(({ post, cover, live }) => (
+        <a class="kw-card" href={withBase(`/posts/${post.id}/`)} data-tilt>
+          <div class="kw-cover" data-live={live || undefined}>
+            <img src={cover} alt={post.title} loading="lazy" decoding="async" />
+            {live && <video class="kw-live" data-src={live} muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>}
+            <span class="kw-mark" aria-hidden="true"><LiveIcon size={34} /></span>
+          </div>
+          <div class="kw-meta"><h3>{post.title}</h3><span>© {post.date.slice(0, 4)}</span></div>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -133,6 +138,78 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
       ))}
     </div>
   </section>
+  <script>
+    // 首页实况封面：靠近才加载视频，划入视口自动播放一遍后暂停回到封面
+    const covers = Array.from(document.querySelectorAll<HTMLElement>(".kw-cover[data-live]"));
+    if (covers.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const videos = new Map<HTMLElement, HTMLVideoElement>();
+      covers.forEach((cover) => {
+        const video = cover.querySelector<HTMLVideoElement>("video.kw-live");
+        if (!video) return;
+        video.muted = true;
+        video.playsInline = true;
+        videos.set(cover, video);
+        video.addEventListener("playing", () => {
+          // 异步 play() 返回前已经划走：不显示
+          if (cover.dataset.kwIn !== "1") { video.pause(); return; }
+          cover.classList.add("is-live-playing");
+        });
+        video.addEventListener("ended", () => {
+          cover.classList.remove("is-live-playing");
+          try { video.currentTime = 0; } catch { /* 某些浏览器在未缓冲完时不允许归零 */ }
+        });
+        video.addEventListener("error", () => {
+          cover.classList.remove("is-live-playing");
+          cover.dataset.kwDead = "1";
+        });
+      });
+      const ensureLoaded = (cover: HTMLElement, video: HTMLVideoElement) => {
+        if (cover.dataset.kwDead === "1" || cover.dataset.kwLoaded === "1") return;
+        const src = video.dataset.src;
+        if (!src) return;
+        cover.dataset.kwLoaded = "1";
+        video.src = src;
+        video.load();
+      };
+      const playCover = (cover: HTMLElement) => {
+        const video = videos.get(cover);
+        if (!video || cover.dataset.kwDead === "1") return;
+        cover.dataset.kwIn = "1";
+        ensureLoaded(cover, video);
+        if (video.ended) { try { video.currentTime = 0; } catch { /* ignore */ } }
+        const p = video.play();
+        if (p && typeof p.catch === "function") p.catch(() => cover.classList.remove("is-live-playing"));
+      };
+      const stopCover = (cover: HTMLElement) => {
+        const video = videos.get(cover);
+        cover.dataset.kwIn = "0";
+        cover.classList.remove("is-live-playing");
+        if (!video) return;
+        if (!video.paused) video.pause();
+        // 划走时回到开头：下次再划到又是完整的一次
+        try { if (video.currentTime > 0) video.currentTime = 0; } catch { /* ignore */ }
+      };
+      if ("IntersectionObserver" in window) {
+        const preIO = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            const cover = e.target as HTMLElement;
+            const video = videos.get(cover);
+            if (video) ensureLoaded(cover, video);
+            preIO.unobserve(cover);
+          }
+        }, { rootMargin: window.innerWidth < 700 ? "160px 0px" : "280px 0px" });
+        const playIO = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            const cover = e.target as HTMLElement;
+            if (e.isIntersecting) playCover(cover);
+            else stopCover(cover);
+          }
+        }, { threshold: 0.45 });
+        covers.forEach((cover) => { preIO.observe(cover); playIO.observe(cover); });
+      }
+    }
+  </script>
 </BaseLayout>
 
 <style>
@@ -184,12 +261,14 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
 .kw-card:nth-child(4) { grid-column: 1; }
 .kw-card:nth-child(5) { grid-column: 1 / -1; }
 .kw-cover { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 3 / 2; background: var(--paper); }
-.kw-cover::after { content: ""; position: absolute; inset: auto 0 0 0; height: 42%; pointer-events: none; -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); -webkit-mask-image: linear-gradient(to top, #000 12%, transparent 100%); mask-image: linear-gradient(to top, #000 12%, transparent 100%); }
-.kw-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
-.kw-card:hover .kw-cover img { transform: scale(1.06); }
-.kw-mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 66px; height: 66px; border-radius: 50%; background: rgba(245, 243, 239, .92); color: var(--accent); display: grid; place-items: center; box-shadow: 0 8px 30px rgba(0,0,0,.12); z-index: 2; transition: scale .45s cubic-bezier(.2, .8, .2, 1); }
+.kw-cover::after { content: ""; position: absolute; z-index: 2; inset: auto 0 0 0; height: 42%; pointer-events: none; -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); -webkit-mask-image: linear-gradient(to top, #000 12%, transparent 100%); mask-image: linear-gradient(to top, #000 12%, transparent 100%); }
+.kw-cover img { position: relative; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.kw-live { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; opacity: 0; pointer-events: none; transition: opacity .35s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
+.kw-cover.is-live-playing .kw-live { opacity: 1; }
+.kw-card:hover .kw-cover img, .kw-card:hover .kw-live { transform: scale(1.06); }
+.kw-mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 66px; height: 66px; border-radius: 50%; background: rgba(245, 243, 239, .92); color: var(--accent); display: grid; place-items: center; box-shadow: 0 8px 30px rgba(0,0,0,.12); z-index: 3; transition: scale .45s cubic-bezier(.2, .8, .2, 1); }
 .kw-card:hover .kw-mark { scale: 1.08; }
-.kw-card:hover .kw-mark :global(.kl-dash) { animation: kai-live-spin 3.6s linear infinite; }
+.kw-cover.is-live-playing .kw-mark :global(.kl-dash), .kw-card:hover .kw-mark :global(.kl-dash) { animation: kai-live-spin 3.6s linear infinite; }
 .kw-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin: 14px 0 0; }
 .kw-meta h3 { margin: 0; font-size: clamp(20px, 2.4vw, 32px); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; text-transform: uppercase; color: var(--accent); }
 .kw-meta > span { flex: none; font-size: 12px; font-weight: 600; color: var(--muted); }
