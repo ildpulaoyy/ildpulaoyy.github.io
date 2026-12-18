@@ -302,6 +302,9 @@ body.poster-body .kai-skeleton { background: #f2f1ed; }
 
 /* 图片未加载完：在图片盒子里显示流光 */
 .kai-img-loading { background-color: #dbd8d0; background-image: linear-gradient(110deg, #d7d4cc 18%, #ece9e3 42%, #d7d4cc 66%); background-size: 200% 100%; }
+/* 摄影墙照片加载中：在占位块上扫过一道高光（只动 transform，合成层播放不重绘） */
+.photo-item:has(> img.kai-img-loading)::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(105deg, transparent 28%, rgba(255, 255, 255, .52) 48%, transparent 68%); transform: translateX(-110%); animation: kai-tile-sweep 1.5s cubic-bezier(.4, 0, .2, 1) infinite; }
+@keyframes kai-tile-sweep { 0% { transform: translateX(-110%); } 55%, 100% { transform: translateX(110%); } }
 /* 正文里没有预设宽高的小图：加载时先撑出一块占位骨架，避免高度为 0 看不到占位 */
 .prose img.kai-img-loading { width: 100%; min-height: min(46vw, 280px); border-radius: 8px; }
 /* 骨架屏期间不锁滚动：宁可让用户先划着，也不要“拉不动”的卡顿感 */
