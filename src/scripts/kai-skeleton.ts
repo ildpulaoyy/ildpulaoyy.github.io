@@ -52,13 +52,16 @@ function reveal() {
 function trackImage(img: HTMLImageElement) {
   if ((img as HTMLImageElement & { __kaiTracked?: boolean }).__kaiTracked) return;
   (img as HTMLImageElement & { __kaiTracked?: boolean }).__kaiTracked = true;
+  const tile = img.closest<HTMLElement>(".photo-item");
   const done = () => {
     img.classList.remove("kai-img-loading");
     img.classList.add("kai-img-ready");
+    tile?.classList.remove("is-loading");
   };
   // 懒加载图片还没开始请求时 complete 也可能为 true，要同时看 naturalWidth
   if (img.complete && img.naturalWidth > 0) { done(); return; }
   img.classList.add("kai-img-loading");
+  tile?.classList.add("is-loading");
   img.addEventListener("load", done, { once: true });
   img.addEventListener("error", done, { once: true });
 }
@@ -143,9 +146,11 @@ function scheduleReveal() {
       resolve();
     }
   });
-  const images = Promise.all(criticalImages().map((img) => waitImage(img, 1200)));
+  // 摄影墙首屏缩略图加载最慢：骨架多留一会儿，等首屏照片真的出来再淡出
+  const isPhotos = skeletonEl()?.dataset.skel === "photos";
+  const images = Promise.all(criticalImages().map((img) => waitImage(img, isPhotos ? 2600 : 1200)));
   const islands = waitIslands(1600);
-  const cap = new Promise<void>((resolve) => window.setTimeout(resolve, REVEAL_MAX));
+  const cap = new Promise<void>((resolve) => window.setTimeout(resolve, isPhotos ? 4200 : REVEAL_MAX));
   Promise.race([Promise.all([minWait, fonts, images, islands]), cap]).then(() => {
     requestAnimationFrame(() => reveal());
   });
