@@ -213,7 +213,7 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
 </BaseLayout>
 
 <style>
-.kh { padding: 128px 24px 30px; overflow: hidden; position: relative; }
+.kh { padding: 128px clamp(16px, 1.8vw, 28px) 30px; overflow: hidden; position: relative; }
 .kh-names { display: flex; align-items: center; justify-content: space-between; position: relative; }
 .kh-name { font-family: var(--font-display); font-weight: 400; font-size: clamp(72px, 20.5vw, 352px); line-height: .82; letter-spacing: -.01em; color: var(--accent); margin: 0; }
 .kh-photo { flex: none; position: relative; z-index: 2; width: clamp(108px, 20vw, 340px); aspect-ratio: 3 / 4; margin: 0 -5.5vw; transform: rotate(8deg); border-radius: 12px; overflow: hidden; box-shadow: 0 22px 60px rgba(18, 18, 26, .22); background: var(--accent); }
@@ -226,9 +226,10 @@ const introPhoto = gallery[3]?.src || gallery[0]?.src || personalInfo.avatar;
 .kh-links li { margin: 6px 0; }
 .kh-links a { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
 .service-photo { display: block; width: 38px; height: 48px; border-radius: 4px; overflow: hidden; background: var(--accent-soft); flex: none; }
-.service-photo img { width: 100%; height: 100%; object-fit: cover; }
+.service-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.95) contrast(1.03); transition: transform .5s cubic-bezier(.2, .8, .2, 1), filter .5s; }
+.kh-links a:hover .service-photo img { transform: scale(1.09); filter: saturate(1.04) contrast(1.02); }
 .service-title { white-space: nowrap; }
-.service-title .cn { font-size: 11px; font-weight: 500; opacity: .6; margin-left: 8px; }
+.service-title .cn { font-size: 12px; font-weight: 500; opacity: .72; margin-left: 8px; letter-spacing: .04em; }
 .kh-links a:hover { opacity: .75; }
 
 .kai-rounder { position: relative; height: var(--curve, 100px); overflow: hidden; pointer-events: none; }

@@ -261,6 +261,16 @@ function initScrollFx() {
     gsap.from(el, { y: 22, opacity: 0, duration: 0.75, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 93%", once: true } });
   });
 
+  // 图片入视口：轻微放大 + 去模糊，营造高级的“对焦”感
+  gsap.utils.toArray<HTMLElement>(".intro-visual > img, .case-cover img, .case-gallery img, .more-photo img, .prose img").forEach((img) => {
+    if (img.closest(".pg-grid") || reduce()) return;
+    gsap.from(img, {
+      opacity: 0, scale: 1.06, filter: "blur(12px)", duration: 1.1, ease: "power3.out",
+      clearProps: "filter,transform",
+      scrollTrigger: { trigger: img, start: "top 90%", once: true },
+    });
+  });
+
   // 图片视差
   gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
     gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });

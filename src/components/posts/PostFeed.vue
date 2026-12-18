@@ -118,6 +118,8 @@ onUnmounted(() => window.removeEventListener("popstate", readUrl));
 .archive-intro h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -.03em; margin: 6px 0; }
 .archive-intro p { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
 .archive-search { display: flex; align-items: center; gap: 10px; color: var(--accent); padding: 11px 15px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }
+.archive-search input { color: var(--text); }
+.archive-search input::placeholder { color: var(--muted); opacity: .8; }
 .archive-search:focus-within { outline: 2px solid var(--accent); }
 .archive-search input { min-width: 0; flex: 1; border: 0; outline: 0; background: none; color: var(--text); font-size: 13px; }
 .filter-summary { display:flex; justify-content: space-between; color: var(--accent); font-size: 12px; margin: 0 5px 14px; }
